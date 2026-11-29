@@ -1,3 +1,9 @@
+## [1.2.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+* Read the missions as an array so finished missions get claimed ([7456b2a](https://github.com/smtgpm/morphe-patches-smtgpm/commit/7456b2a374a893877e4c4a648b53c2656976eb28))
+
 ## [1.2.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-11-29)
 
 ### 🐛 Bug Fixes
