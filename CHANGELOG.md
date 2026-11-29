@@ -1,3 +1,9 @@
+## [1.2.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.1.0...v1.2.0-dev.1) (2026-11-29)
+
+### ✨ New Features
+
+* Claim missions automatically, fast game end ([6ef0610](https://github.com/smtgpm/morphe-patches-smtgpm/commit/6ef06106a9d393a424974d9d12d4885895eebbc1))
+
 ## [1.1.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.0.0...v1.1.0) (2026-11-26)
 
 ### ✨ New Features
