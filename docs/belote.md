@@ -1,6 +1,6 @@
 # Belote.com patches: technical notes
 
-Target: **Belote.com 2.12.9 (versionCode 2216), arm64-v8a**, package `com.gameduell.mobile.belote`.
+Tested: **Belote.com 2.12.9 (versionCode 2216), arm64-v8a**; newer versions are resolved by name, package `com.gameduell.mobile.belote`.
 Input is the Play Store split set (`base.apk` + `split_config.arm64_v8a.apk`) as an `.apkm`.
 
 | Item | Value |
@@ -37,35 +37,49 @@ reports a successful sign-out instead (nobody can be signed in to Amazon with th
 
 ## Native code
 
-`shared/NativeLibrary.kt` checks the library hash once (`verifyNativeLibraryPatch`), then every
-edit checks the original instruction before writing (`applyNativeEdits`).
-File offset = virtual address − `0x4000` in the executable LOAD segment.
+Nothing is tied to one game version: every native patch finds its targets by **name**, from
+[`targets.txt`](../patches/src/main/resources/belote/targets.txt), at patch time.
 
-[`native/belote`](../native/belote) holds the hook code:
+- `shared/il2cpp/` reads `libil2cpp.so` (ELF, relocations, exports) and `global-metadata.dat`
+  (IL2CPP metadata v29/v31), and resolves each target: method addresses (method token →
+  CodeGenModule method pointers), field offsets (metadata registration), lazy-init flags,
+  hook sites, and instruction edits found by pattern (a float literal loaded into a register,
+  a `movz` of a float, the conditional branch after a call).
+- `shared/NativeLibrary.kt` resolves everything once (`resolveTargetsPatch`), then each patch
+  installs its hooks (`installHooks`) or edit group (`applyEditGroup`). Every edit checks the
+  original instruction first; a missing target stops only the patches that need it, with the reason.
+- `tools/belote_targets.py` is the same resolver in Python, and `tools/check_update.py` runs it
+  on a new game version. See [UPDATING.md](UPDATING.md).
 
-- `hooks.c`: the hooks, freestanding C.
-- `hooks.S`: trampolines. Each hooked method starts with a PC-independent stack store; the
-  trampoline replays it and jumps to the second instruction.
-- `link.ld`: absolute addresses of the game methods, exported IL2CPP API functions and the cave.
-- `build.py`: compiles and links at the cave and regenerates `shared/NativeData.kt` (payload,
-  hook branches and all instruction edits with their expected originals). Needs `clang-18` and
-  `ld.lld`.
+[`native/belote`](../native/belote) holds the hook payload:
 
-The payload is compiled with normal floating-point registers: game methods take `float` arguments in `s0`–`s7` (a soft-float build passed `0.5f` as a pointer and crashed).
+- `hooks.c`: the hooks, freestanding C. It reaches the game only through `belote_table`: one
+  slot per `method`/`export`/`flag`/`field`/`const` line of `targets.txt`, filled at patch time
+  (addresses relative to their slot, offsets as numbers). Field offsets therefore follow updates too.
+- `build.py`: generates the table and the trampolines (`orig_<id>`, two words written at patch
+  time: the hooked method's first instruction, then a branch back to the second) from
+  `targets.txt`, compiles position-independent code (`-fPIC -mcmodel=tiny`, hidden symbols, no
+  `adrp`), links it at two different addresses and refuses it unless the bytes are identical.
+  It regenerates `shared/NativeData.kt`. Needs `clang-18` and `ld.lld`.
 
-The cave is `StartupManagerFsmWeb::DefineFsm` (`0x1cf6d54`, 39 844 bytes), the startup flow of
-the WebGL build that never runs on Android. Its lazy-init flag byte (`0x402980b`, `.bss`) stores
-the claim state. IL2CPP calls are `(this, args..., MethodInfo*)` and the hooks pass `null` for
-`MethodInfo*`.
+The payload is compiled with normal floating-point registers: game methods take `float` arguments
+in `s0`–`s7` (a soft-float build passed `0.5f` as a pointer and crashed).
 
-## Finding the addresses
+The cave is `StartupManagerFsmWeb::DefineFsm`, the startup flow of the WebGL build that never runs
+on Android; the payload goes at its first 8-byte aligned address. Its lazy-init flag byte (`.bss`)
+stores the daily claim state. IL2CPP calls are `(this, args..., MethodInfo*)` and the hooks pass
+`null` for `MethodInfo*`.
 
-Method addresses come from the IL2CPP metadata (method token → `Assembly-CSharp.dll`
-CodeGenModule method pointers) and field offsets from the metadata registration. Metadata usage
-slots are pointers to `TypeInfo` variables (two dereferences to reach the class). String literal
-usages are encoded as `(5 << 29) | (index << 1) | 1` before first use.
+For 2.12.9 the resolver reproduces exactly the addresses, field offsets and 38 instruction edits
+that were found by hand; nothing outside the cave and the 9 hook sites differs from the earlier
+fixed-address build.
 
-All addresses are valid for this exact build only. A game update needs them derived again.
+## Notes on IL2CPP
+
+Metadata usage slots are pointers to `TypeInfo` variables (two dereferences to reach the class).
+String literal usages are encoded as `(5 << 29) | (index << 1) | 1` before first use. Fields of a
+generic base class have no offset in the metadata registration; `const` lines keep them, checked
+against the code of a method that reads them.
 
 ## Installing
 

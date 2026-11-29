@@ -9,8 +9,7 @@ package app.smtgpm.patches.belote.dailybonus
 
 import app.morphe.patcher.patch.rawResourcePatch
 import app.smtgpm.patches.belote.shared.Constants.COMPATIBILITY_BELOTE
-import app.smtgpm.patches.belote.shared.NativeData
-import app.smtgpm.patches.belote.shared.applyNativeEdits
+import app.smtgpm.patches.belote.shared.installHooks
 import app.smtgpm.patches.belote.shared.nativeHookPayloadPatch
 import app.smtgpm.patches.belote.shared.resignFixPatch
 
@@ -29,12 +28,6 @@ val autoCollectDailyWheelPatch = rawResourcePatch(
     dependsOn(resignFixPatch, nativeHookPayloadPatch)
 
     execute {
-        applyNativeEdits(
-            listOf(
-                NativeData.HOOK_WHEEL_SHOW,
-                NativeData.HOOK_WHEEL_FREE_SPIN_COMPLETED,
-                NativeData.HOOK_WHEEL_COLLECT_DONE,
-            ),
-        )
+        installHooks(listOf("wheel_show", "wheel_free_spin_completed", "wheel_collect_done"))
     }
 }

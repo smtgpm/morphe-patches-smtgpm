@@ -9,8 +9,7 @@ package app.smtgpm.patches.belote.dailybonus
 
 import app.morphe.patcher.patch.rawResourcePatch
 import app.smtgpm.patches.belote.shared.Constants.COMPATIBILITY_BELOTE
-import app.smtgpm.patches.belote.shared.NativeData
-import app.smtgpm.patches.belote.shared.applyNativeEdits
+import app.smtgpm.patches.belote.shared.installHooks
 import app.smtgpm.patches.belote.shared.nativeHookPayloadPatch
 import app.smtgpm.patches.belote.shared.resignFixPatch
 
@@ -32,12 +31,6 @@ val claimDailyBonusPatch = rawResourcePatch(
     dependsOn(resignFixPatch, nativeHookPayloadPatch)
 
     execute {
-        applyNativeEdits(
-            listOf(
-                NativeData.HOOK_MENU_SHOW,
-                NativeData.HOOK_MENU_REFRESH_DAILY_BONUS,
-                NativeData.HOOK_MENU_REFRESH_SHOP,
-            ),
-        )
+        installHooks(listOf("menu_show", "menu_refresh_daily_bonus", "menu_refresh_shop"))
     }
 }

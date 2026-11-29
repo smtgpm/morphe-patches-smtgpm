@@ -9,10 +9,9 @@ package app.smtgpm.patches.belote.collections
 
 import app.morphe.patcher.patch.rawResourcePatch
 import app.smtgpm.patches.belote.shared.Constants.COMPATIBILITY_BELOTE
-import app.smtgpm.patches.belote.shared.NativeData
-import app.smtgpm.patches.belote.shared.applyNativeEdits
+import app.smtgpm.patches.belote.shared.applyEditGroup
 import app.smtgpm.patches.belote.shared.resignFixPatch
-import app.smtgpm.patches.belote.shared.verifyNativeLibraryPatch
+import app.smtgpm.patches.belote.shared.resolveTargetsPatch
 
 /**
  * Turns on the game's debug auto pack opening: CollectionManager.IsDebugAutoPackOpeningActive
@@ -27,9 +26,9 @@ val autoOpenPacksPatch = rawResourcePatch(
 ) {
     compatibleWith(COMPATIBILITY_BELOTE)
 
-    dependsOn(resignFixPatch, verifyNativeLibraryPatch)
+    dependsOn(resignFixPatch, resolveTargetsPatch)
 
     execute {
-        applyNativeEdits(NativeData.AUTO_OPEN_PACKS)
+        applyEditGroup("auto_open_packs")
     }
 }

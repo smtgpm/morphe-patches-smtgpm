@@ -25,10 +25,11 @@ Every patch can be selected on its own in Morphe Manager.
 
 ### Supported version
 
-**Belote.com 2.12.9 (versionCode 2216), arm64-v8a.** The game logic is compiled native code,
-so most patches change instructions at fixed addresses of this exact build. The patches check
-the version and the native library's SHA-256 first and stop with a clear error on any other
-build. A game update needs the addresses to be derived again (see [docs/belote.md](docs/belote.md)).
+**Tested on Belote.com 2.12.9 (versionCode 2216), arm64-v8a.** Newer versions are allowed as
+experimental: the game logic is compiled native code, and the patches find every method, field
+and instruction they change **by name** at patch time. If the game changed something a patch
+needs, that patch stops with the reason instead of changing the wrong code. To check a new
+version before patching, see [docs/UPDATING.md](docs/UPDATING.md).
 
 ## 🚀 How to use
 
@@ -77,6 +78,8 @@ build. A game update needs the addresses to be derived again (see [docs/belote.m
 - The native hook code lives in [native/belote](native/belote). After changing it, run
   `python3 native/belote/build.py` (needs `clang-18` and `ld.lld`) to regenerate
   `patches/src/main/kotlin/app/smtgpm/patches/belote/shared/NativeData.kt`, and commit both.
+- **New game version?** The patches find their targets by name. Run
+  `python3 tools/check_update.py belote-NEW.apkm` and follow [docs/UPDATING.md](docs/UPDATING.md).
 
 How the patches work, the addresses they use and how each one was tested are described in
 [docs/belote.md](docs/belote.md).
