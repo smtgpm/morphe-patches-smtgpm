@@ -5,6 +5,7 @@
  * Belote.com 2.12.9 (2216) arm64 hooks for the daily bonus patches:
  *  - "Auto-collect daily wheel": spin, collect and close an opened wheel.
  *  - "Claim daily bonus automatically": claim the free spin from the menu, no wheel.
+ *  - "Claim missions automatically": claim daily missions as soon as they are done.
  *
  * Linked at a fixed address inside libil2cpp.so (the unused web-only
  * StartupManagerFsmWeb::DefineFsm body). Game functions are absolute symbols
@@ -20,6 +21,8 @@ void orig_wheel_collect_done(u8 *self, void *mi);
 void orig_menu_show(u8 *self, u8 instant, void *mi);
 void orig_menu_refresh_daily_bonus(u8 *self, void *mi);
 void orig_menu_refresh_shop(u8 *self, void *mi);
+void orig_mission_notification_a(u8 *self, void *value, void *mi);
+void orig_mission_notification_b(u8 *self, void *value, void *mi);
 
 /* Game functions */
 u8   ActivityBonusManager_IsAvailable(void *mgr, int type, void *mi);
@@ -32,6 +35,7 @@ void ActivityBonusManager_Claim(void *mgr, int type, int slot, void *source,
 void System_Action_ctor(void *self, void *target, void *method, void *mi);
 void InventoryManager_FetchServerData(void *inventory, void *mi);
 void VirtualCurrency_set_Amount(void *element, long long amount, void *mi);
+void MissionManager_ClaimMission(void *manager, void *id, void *mi);
 void VirtualCurrency_AnimateAmount(void *element, long long amount, float delay, void *on_done, void *mi);
 
 /* Public IL2CPP API (exported by libil2cpp.so) */
@@ -179,4 +183,49 @@ void hook_menu_refresh_daily_bonus(u8 *self, void *mi) {
     orig_menu_refresh_daily_bonus(self, mi);
     refresh_after_claim(self);
     try_claim(self);
+}
+
+/*
+ * Daily missions. MissionManager.<Missions> is a List<MissionModel>; MissionModel+0x10 is the
+ * GraphQlMissionModel. During a game the server sends progress notifications, and
+ * OnNotificationManagerMessage writes the new progress into the stored mission. Right after
+ * it, claim every finished mission with the game's own ClaimMission(id), the request behind the
+ * mission's claim button. The reply brings the next mission. Marking it claimed locally keeps a
+ * second notification from sending the same claim twice; the reply replaces the model anyway.
+ */
+#define MM_MISSIONS      0x20
+#define MISSION_GQL      0x10
+#define GQL_CLAIMED      0x10   /* bool */
+#define GQL_GOAL         0x1c   /* int */
+#define GQL_ID           0x28   /* string */
+#define GQL_PROGRESS     0x30   /* int */
+#define LIST_ITEMS       0x10
+#define LIST_SIZE        0x18
+#define ARRAY_DATA       0x20
+
+static void claim_finished_missions(u8 *manager) {
+    u8 *list = manager ? *(u8 **)(manager + MM_MISSIONS) : 0;
+    u8 *items = list ? *(u8 **)(list + LIST_ITEMS) : 0;
+    if (!items) return;
+    int size = *(int *)(list + LIST_SIZE);
+    for (int i = 0; i < size; i++) {
+        u8 *mission = *(u8 **)(items + ARRAY_DATA + 8 * i);
+        u8 *gql = mission ? *(u8 **)(mission + MISSION_GQL) : 0;
+        if (!gql || gql[GQL_CLAIMED]) continue;
+        int goal = *(int *)(gql + GQL_GOAL);
+        void *id = *(void **)(gql + GQL_ID);
+        if (goal <= 0 || *(int *)(gql + GQL_PROGRESS) < goal || !id) continue;
+        gql[GQL_CLAIMED] = 1;
+        MissionManager_ClaimMission(manager, id, 0);
+    }
+}
+
+void hook_mission_notification_a(u8 *self, void *value, void *mi) {
+    orig_mission_notification_a(self, value, mi);
+    claim_finished_missions(self);
+}
+
+void hook_mission_notification_b(u8 *self, void *value, void *mi) {
+    orig_mission_notification_b(self, value, mi);
+    claim_finished_missions(self);
 }
