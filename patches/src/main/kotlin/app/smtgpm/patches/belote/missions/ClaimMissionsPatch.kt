@@ -18,7 +18,8 @@ import app.smtgpm.patches.belote.shared.resignFixPatch
  * Hooks (native/belote/hooks.c) after both MissionManager.OnNotificationManagerMessage overloads,
  * which store the progress the server sends during a game. Every finished, unclaimed mission is
  * then claimed with the game's own MissionManager.ClaimMission(id); the reply brings the next
- * mission, which counts for the rest of the game.
+ * mission, which counts for the rest of the game. The same check runs after UpdateDataMissions,
+ * for missions finished earlier (claimed at the next launch).
  */
 @Suppress("unused")
 val claimMissionsPatch = rawResourcePatch(
@@ -31,6 +32,12 @@ val claimMissionsPatch = rawResourcePatch(
     dependsOn(resignFixPatch, nativeHookPayloadPatch)
 
     execute {
-        applyNativeEdits(listOf(NativeData.HOOK_MISSION_NOTIFICATION_A, NativeData.HOOK_MISSION_NOTIFICATION_B))
+        applyNativeEdits(
+            listOf(
+                NativeData.HOOK_MISSION_NOTIFICATION_A,
+                NativeData.HOOK_MISSION_NOTIFICATION_B,
+                NativeData.HOOK_MISSION_UPDATE_DATA,
+            ),
+        )
     }
 }

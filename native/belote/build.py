@@ -54,6 +54,7 @@ HOOKS = {
     'menu_refresh_shop':          (0x1e21404, 0xf81d0ffe),  # str x30, [sp, #-0x30]!
     'mission_notification_a':     (0x1c5459c, 0xd10183ff),  # sub sp, sp, #0x60
     'mission_notification_b':     (0x1c54a20, 0xd10183ff),  # sub sp, sp, #0x60
+    'mission_update_data':        (0x1c55988, 0xa9bd5ffe),  # stp x30, x23, [sp, #-0x30]!
 }
 hooks = {k: {'address': a, 'original': o, 'patched': b_to(a, syms['hook_' + k])} for k, (a, o) in HOOKS.items()}
 # Plain instruction edits: (address, original word, replacement word).
