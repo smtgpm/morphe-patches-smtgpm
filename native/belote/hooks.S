@@ -34,6 +34,11 @@ orig_mission_notification_b:
     sub sp, sp, #0x60
     b   MissionManager_OnNotificationB + 4
 
+.global orig_mission_update_data
+orig_mission_update_data:
+    stp x30, x23, [sp, #-0x30]!
+    b   MissionManager_UpdateDataMissions + 4
+
 .global orig_menu_refresh_shop
 orig_menu_refresh_shop:
     str x30, [sp, #-0x30]!

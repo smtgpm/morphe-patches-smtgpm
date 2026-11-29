@@ -18,6 +18,7 @@ Menu_RefreshShop                  = 0x1e21404;
 MissionManager_OnNotificationA    = 0x1c5459c; /* OnNotificationManagerMessage(value) */
 MissionManager_OnNotificationB    = 0x1c54a20; /* second overload */
 MissionManager_ClaimMission       = 0x1c53e84; /* ClaimMission(string id) */
+MissionManager_UpdateDataMissions = 0x1c55988; /* UpdateDataMissions(value) */
 VirtualCurrency_set_Amount        = 0x1c07de8;
 VirtualCurrency_AnimateAmount     = 0x1c07e98; /* (value, delay, onDone) */
 ActivityBonusManager_GetRewardSlot = 0x1c2c05c;
