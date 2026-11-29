@@ -63,6 +63,10 @@ field  GQL_CLAIMED           Belote.Models.GraphQlMissionModel claimed
 field  GQL_GOAL              Belote.Models.GraphQlMissionModel goal
 field  GQL_ID                Belote.Models.GraphQlMissionModel id
 field  GQL_PROGRESS          Belote.Models.GraphQlMissionModel progress
+field  ASSET_INIT_STATE      Belote.Boot.StartupSpi/<AssetManagerInitialize>d__* <>1__state
+field  ASSET_INIT_ONLINE     Belote.Boot.StartupSpi/<AssetManagerInitialize>d__* online
+field  ASSET_INIT_CLOSURE    Belote.Boot.StartupSpi/<AssetManagerInitialize>d__* <>8__1
+field  ASSET_INIT_IS_ERROR   Belote.Boot.StartupSpi/<>c__DisplayClass42_0 isError
 
 # --- Hooked methods (trampoline orig_<id>, hook function hook_<id>) --------
 hook   wheel_show                 Belote.UI.UIViewControllers.FortuneWheelUIViewController Show 0
@@ -74,15 +78,16 @@ hook   menu_refresh_shop          Belote.UI.UIViewControllers.MenuUIViewControll
 hook   mission_notification_a     Belote.Managers.MissionManager OnNotificationManagerMessage 1 1
 hook   mission_notification_b     Belote.Managers.MissionManager OnNotificationManagerMessage 1 2
 hook   mission_update_data        Belote.Managers.MissionManager UpdateDataMissions 1
+hook   asset_init_step            Belote.Boot.StartupSpi/<AssetManagerInitialize>d__* MoveNext 0
 
 # --- Where the payload lives: the WebGL-only startup flow ------------------
 cave   payload                    Belote.Framework.Startup.StartupManagerFsmWeb DefineFsm 1
 
-# --- Auto-open packs ---------------------------------------------------------
+# --- Open packs automatically: auto open --------------------------------------
 entry  auto_open_packs  Belote.Managers.CollectionManager IsDebugAutoPackOpeningActive 0  0x52800020 0xd65f03c0
 movzf  auto_open_packs  Belote.Managers.CollectionManager .ctor 0  3.0 0.25
 
-# --- Fast pack opening -------------------------------------------------------
+# --- Open packs automatically: no pauses --------------------------------------
 float  fast_pack_opening  Belote.UI.UIViewControllers.CollectionPackRewardsViewController/<ShowGrantedItems>d__* MoveNext 0  0 0.35  0     1 1
 float  fast_pack_opening  Belote.UI.UIViewControllers.CollectionPackRewardsViewController/<ShowGrantedItems>d__* MoveNext 0  0 0.1   0     1 1
 float  fast_pack_opening  Belote.UI.UIViewControllers.CollectionPackRewardsViewController/<ShowGrantedItems>d__* MoveNext 0  0 0.5   0     1 1

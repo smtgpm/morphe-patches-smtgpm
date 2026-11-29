@@ -12,10 +12,8 @@ Every patch can be selected on its own in Morphe Manager.
 
 | Patch | What it does |
 |---|---|
-| Claim daily bonus automatically | Claims the free daily wheel spin in the background when it is ready; the chip counter counts up. |
-| Auto-collect daily wheel | Opening the daily wheel with a free spin spins it, collects the chips and closes it. |
-| Auto-open packs | Opening "My packs" opens every unopened collection pack one after another. |
-| Fast pack opening | Shows all cards of a pack at once and skips the pauses between packs, star packs included. |
+| Claim daily wheel automatically | Claims the free daily wheel spin in the background when it is ready, and the chip counter counts up. A wheel opened with a free spin spins, collects and closes by itself. |
+| Open packs automatically | Opening "My packs" opens every unopened pack one after another, all cards at once and without pauses, star packs included. |
 | Remove full-screen ads | Removes every full-screen ad in the game. Optional reward videos stay. |
 | Fast startup on VPN | Stops the loading screen from hanging when a download stalls, e.g. behind a VPN. |
 | Rotate in both landscape directions | The game turns with the phone when it is held upside down in landscape. |

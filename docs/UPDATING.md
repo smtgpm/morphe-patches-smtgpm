@@ -80,7 +80,7 @@ Patch the new `.apkm` with Morphe Desktop, or push the change and let Morphe Man
 java -jar morphe-desktop.jar patch -p patches/build/libs/patches-<version>.mpp belote-NEW.apkm
 ```
 
-The patcher log line `Belote.com <version>: IL2CPP metadata v31, 45 targets, 38 edits, 0 not found`
+The patcher log line `Belote.com <version>: IL2CPP metadata v31, 50 targets, 38 edits, 0 not found`
 confirms everything resolved. A patch whose targets are missing stops with the same messages as
 `check_update.py`.
 
@@ -90,13 +90,12 @@ The checks prove the patches found the same code; only the game shows they still
 
 | Patch | How to test |
 |---|---|
-| Claim daily bonus automatically | Launch when the free spin is ready: no wheel, the chip counter counts up |
-| Auto-collect daily wheel | Open the wheel with a free spin: it spins, collects and closes |
+| Claim daily wheel automatically | Launch when the free spin is ready: no wheel, the chip counter counts up. Opening the wheel with a free spin: it spins, collects and closes |
 | Claim missions automatically | Finish a mission in a game: it is claimed and the next one appears (or at the next launch) |
-| Auto-open packs / Fast pack opening | Open "My packs" with several packs; exchange stars for a pack |
+| Open packs automatically | Open "My packs" with several packs; exchange stars for a pack |
 | Remove full-screen ads | Start a Solo game (with ad blocking off) |
 | Fast game end | The result screen appears right after the last trick |
-| Fast startup on VPN | Start the game behind a VPN |
+| Fast startup on VPN | Start the game behind a VPN: no "cannot sync" error loop |
 | Rotate in both landscape directions | Turn the phone upside down |
 | MicroG-RE support | Log in with Google |
 

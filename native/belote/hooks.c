@@ -3,9 +3,10 @@
  * https://github.com/smtgpm/morphe-patches-smtgpm
  *
  * Belote.com arm64 hooks for:
- *  - "Auto-collect daily wheel": spin, collect and close an opened wheel.
- *  - "Claim daily bonus automatically": claim the free spin from the menu, no wheel.
+ *  - "Claim daily wheel automatically": claim the free spin from the menu, no wheel; spin,
+ *    collect and close a wheel opened with a free spin.
  *  - "Claim missions automatically": claim daily missions as soon as they are done.
+ *  - "Fast startup on VPN": use the bundled asset config when its download fails.
  *
  * Position-independent code written at patch time over a never-called method (the
  * web-only StartupManagerFsmWeb::DefineFsm, "cave" in targets.txt). It reaches the game
@@ -39,6 +40,7 @@ void orig_menu_refresh_shop(u8 *self, void *mi);
 void orig_mission_notification_a(u8 *self, void *value, void *mi);
 void orig_mission_notification_b(u8 *self, void *value, void *mi);
 void orig_mission_update_data(u8 *self, void *value, void *mi);
+u8 orig_asset_init_step(u8 *self, void *mi);
 
 /* Game functions (IL2CPP methods take this, args..., MethodInfo*) */
 #define ActivityBonusManager_IsAvailable(...)   FN(ActivityBonusManager_IsAvailable, u8 (*)(void *, int, void *))(__VA_ARGS__)
@@ -247,4 +249,31 @@ void hook_mission_notification_b(u8 *self, void *value, void *mi) {
 void hook_mission_update_data(u8 *self, void *value, void *mi) {
     orig_mission_update_data(self, value, mi);
     claim_finished_missions(self);
+}
+
+/*
+ * StartupSpi.AssetManagerInitialize(online) coroutine. Online, it downloads the asset config
+ * (AssetManagerInitializeProcess.Execute); when that fails (TLS errors behind a VPN), the
+ * closure's isError is set and the game shows "cannot sync" and restarts the whole startup.
+ * Instead, run the coroutine's own offline branch once (ExecuteOffline: the config bundled in
+ * the APK), then let the online code continue. A failure of the offline branch is reported as
+ * before, so this cannot loop.
+ */
+#define ASSET_INIT_STATE     FIELD(ASSET_INIT_STATE)
+#define ASSET_INIT_ONLINE    FIELD(ASSET_INIT_ONLINE)
+#define ASSET_INIT_CLOSURE   FIELD(ASSET_INIT_CLOSURE)
+#define ASSET_INIT_IS_ERROR  FIELD(ASSET_INIT_IS_ERROR)
+#define AFTER_EXECUTE 1 /* state: resumed after the online Execute */
+
+u8 hook_asset_init_step(u8 *self, void *mi) {
+    u8 *closure = *(u8 **)(self + ASSET_INIT_CLOSURE);
+    if (*(int *)(self + ASSET_INIT_STATE) == AFTER_EXECUTE && self[ASSET_INIT_ONLINE] &&
+        closure && closure[ASSET_INIT_IS_ERROR]) {
+        *(int *)(self + ASSET_INIT_STATE) = 0; /* start again, offline */
+        self[ASSET_INIT_ONLINE] = 0;
+        u8 r = orig_asset_init_step(self, mi);
+        self[ASSET_INIT_ONLINE] = 1;
+        return r;
+    }
+    return orig_asset_init_step(self, mi);
 }
