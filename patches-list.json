@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0-dev.1",
+  "version": "1.2.0-dev.2",
   "patches": [
     {
       "name": "Auto-collect daily wheel",
@@ -251,8 +251,8 @@
       "options": []
     },
     {
-      "name": "Remove ads",
-      "description": "Removes the full-screen ads before Solo games. Optional reward videos stay.",
+      "name": "Remove full-screen ads",
+      "description": "Removes every full-screen ad in the game. Optional reward videos stay.",
       "default": true,
       "category": null,
       "compatiblePackages": [

@@ -1,3 +1,9 @@
+## [1.2.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-11-29)
+
+### 🐛 Bug Fixes
+
+* Rename "Remove ads" to "Remove full-screen ads" ([8477be0](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8477be0c77d2a5f0cb62cffa73223ee35de161bf))
+
 ## [1.2.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.1.0...v1.2.0-dev.1) (2026-11-29)
 
 ### ✨ New Features

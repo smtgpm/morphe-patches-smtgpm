@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0-dev.1** (`dev`) · **10 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0-dev.2** (`dev`) · **10 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -18,7 +18,7 @@
 | **Fast pack opening** | Shows all cards of a pack at once and skips the pauses between packs, star packs included. |
 | **Fast startup on VPN** | Stops the loading screen from hanging when a download stalls, e.g. behind a VPN. |
 | **MicroG-RE support** | Allows Google sign-in through MicroG-RE (needed after patching). |
-| **Remove ads** | Removes the full-screen ads before Solo games. Optional reward videos stay. |
+| **Remove full-screen ads** | Removes every full-screen ad in the game. Optional reward videos stay. |
 | **Rotate in both landscape directions** | The game turns with the phone when it is held upside down in landscape. |
 
 ---
