@@ -19,6 +19,8 @@ Every patch can be selected on its own in Morphe Manager.
 | Remove ads | Removes the full-screen ads before Solo games. Optional reward videos stay. |
 | Fast startup on VPN | Stops the loading screen from hanging when a download stalls, e.g. behind a VPN. |
 | Rotate in both landscape directions | The game turns with the phone when it is held upside down in landscape. |
+| Claim missions automatically | Claims daily missions as soon as they are done, even during a game, so the next one starts right away. |
+| Fast game end | Shows the result screen right after the last trick instead of one second later. |
 | MicroG-RE support | Allows Google sign-in through MicroG-RE (needed after patching). |
 
 ### Supported version
