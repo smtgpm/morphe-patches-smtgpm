@@ -16,7 +16,7 @@ Every patch can be selected on its own in Morphe Manager.
 | Auto-collect daily wheel | Opening the daily wheel with a free spin spins it, collects the chips and closes it. |
 | Auto-open packs | Opening "My packs" opens every unopened collection pack one after another. |
 | Fast pack opening | Shows all cards of a pack at once and skips the pauses between packs, star packs included. |
-| Remove ads | Removes the full-screen ads before Solo games. Optional reward videos stay. |
+| Remove full-screen ads | Removes every full-screen ad in the game. Optional reward videos stay. |
 | Fast startup on VPN | Stops the loading screen from hanging when a download stalls, e.g. behind a VPN. |
 | Rotate in both landscape directions | The game turns with the phone when it is held upside down in landscape. |
 | Claim missions automatically | Claims daily missions as soon as they are done, even during a game, so the next one starts right away. |
