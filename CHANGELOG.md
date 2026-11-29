@@ -1,3 +1,9 @@
+## [1.3.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.2.0...v1.3.0-dev.1) (2026-11-29)
+
+### ✨ New Features
+
+* Find native patch targets by name, add update kit ([191d62a](https://github.com/smtgpm/morphe-patches-smtgpm/commit/191d62a968da5bbc8b339f0bd2dd3f43629ad744))
+
 ## [1.2.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.1.0...v1.2.0) (2026-11-29)
 
 ### ✨ New Features
