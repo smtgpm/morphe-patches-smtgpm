@@ -76,6 +76,12 @@ public final class KeepConnectionService extends Service {
         return START_NOT_STICKY;
     }
 
+    /** The game was swiped away from the recent apps: stop, with its notification. */
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        stopSelf();
+    }
+
     @Override
     public IBinder onBind(Intent intent) {
         return null;

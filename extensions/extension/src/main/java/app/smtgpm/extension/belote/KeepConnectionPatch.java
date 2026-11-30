@@ -47,8 +47,13 @@ public final class KeepConnectionPatch {
 
     /** Start of UnityPlayer.onPause. */
     public static void onPause(Activity activity) {
-        if (activity == null || activity.isFinishing()) return;
+        if (activity == null) return;
         context = activity.getApplicationContext();
+        if (activity.isFinishing()) {
+            // The player is quitting the game: no notification left behind.
+            onResume();
+            return;
+        }
         HANDLER.removeCallbacks(STOP);
         HANDLER.postDelayed(STOP, GRACE_MILLIS);
         KeepConnectionService.start(context);

@@ -41,6 +41,8 @@ private val keepConnectionManifestPatch = resourcePatch {
                 document.createElement("service").apply {
                     setAttribute("android:name", SERVICE)
                     setAttribute("android:exported", "false")
+                    // Stops with the game when it is swiped away from the recent apps.
+                    setAttribute("android:stopWithTask", "true")
                     setAttribute("android:foregroundServiceType", "specialUse")
                     appendChild(
                         document.createElement("property").apply {
