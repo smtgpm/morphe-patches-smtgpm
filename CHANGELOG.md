@@ -1,3 +1,16 @@
+## [1.3.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.2.0...v1.3.0) (2026-11-30)
+
+### ✨ New Features
+
+* Add French Tarot with a "Remove ads" patch ([029c988](https://github.com/smtgpm/morphe-patches-smtgpm/commit/029c9881648eee68ca1c25a04405961a6adae1c5))
+* Disable analytics and crash reports in French Tarot ([63d0842](https://github.com/smtgpm/morphe-patches-smtgpm/commit/63d08423beecef5918a650a8aa49478ac32db884))
+* Fall back to the bundled asset config when its download fails ([7258a5e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/7258a5ecb919863e2757da4a4530dfa2cf3fccfe))
+* Find native patch targets by name, add update kit ([191d62a](https://github.com/smtgpm/morphe-patches-smtgpm/commit/191d62a968da5bbc8b339f0bd2dd3f43629ad744))
+
+### 🐛 Bug Fixes
+
+* Say where to download French Tarot in Morphe Manager ([447187d](https://github.com/smtgpm/morphe-patches-smtgpm/commit/447187dd06a8d5cae6e6e75805cd9fe672dff020))
+
 ## [1.3.0-dev.4](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-11-30)
 
 ### 🐛 Bug Fixes
