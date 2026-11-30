@@ -20,7 +20,7 @@ Newer versions can be patched as experimental. A patch that can't find its targe
 the reason instead of changing the wrong code.
 
 <details>
-<summary><h3><img src=".github/assets/icons/belote.png" alt="" height="28" align="center"> Belote.com · 9 patches</h3></summary>
+<summary><img src=".github/assets/icons/belote.png" alt="" height="36" align="center">&nbsp; <b>Belote.com</b> · 9 patches</summary>
 
 | Patch | What it does |
 |---|---|
@@ -49,7 +49,7 @@ Details: [docs/belote.md](docs/belote.md) · New game version: [docs/UPDATING.md
 </details>
 
 <details>
-<summary><h3><img src=".github/assets/icons/tarot.png" alt="" height="28" align="center"> French Tarot · 2 patches</h3></summary>
+<summary><img src=".github/assets/icons/tarot.png" alt="" height="36" align="center">&nbsp; <b>French Tarot</b> · 2 patches</summary>
 
 | Patch | What it does |
 |---|---|
