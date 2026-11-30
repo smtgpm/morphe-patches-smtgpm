@@ -7,7 +7,7 @@
 
 package app.smtgpm.patches.belote.game
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
@@ -55,13 +55,12 @@ private val keepConnectionManifestPatch = resourcePatch {
 }
 
 /**
- * Android pauses the Unity engine (UnityPlayer.onPause) as soon as another app comes to the
- * front. While paused the game sends nothing on its table connection (GameServer over
- * WebSocket), and a few seconds later Android freezes the whole process (cached app freezer),
- * network threads included; the server drops the connection, and back in the game the
- * reconnection fails and the player is kicked from the table. The extension defers that pause
- * by a few minutes, like Unity does in multi-window mode, runs a foreground service meanwhile
- * so the process is not frozen, and cancels both when the game comes back.
+ * A few seconds after another app comes to the front, Android freezes the cached game process
+ * (app freezer), network threads included. The server then drops the table connection
+ * (GameServer over WebSocket); back in the game the reconnection fails and the player is kicked
+ * from the table. While the game is in the background (UnityPlayer.onPause to onResume), the
+ * extension runs a foreground service for up to 5 minutes, so the process is not frozen.
+ * Unity's own pause and resume are unchanged: skipping them left the game frozen on return.
  */
 @Suppress("unused")
 val keepConnectionPatch = bytecodePatch(
@@ -80,27 +79,17 @@ val keepConnectionPatch = bytecodePatch(
         fun method(name: String) = player.methods.firstOrNull { it.name == name && it.parameterTypes.isEmpty() }
             ?: throw PatchException("UnityPlayer.$name() not found")
 
-        method("onPause").addInstructionsWithLabels(
+        method("onPause").addInstructions(
             0,
             """
                 iget-object v0, p0, $UNITY_PLAYER->mActivity:Landroid/app/Activity;
-                invoke-static { p0, v0 }, $EXTENSION->deferPause(Ljava/lang/Object;Landroid/app/Activity;)Z
-                move-result v0
-                if-eqz v0, :pause
-                return-void
-                :pause
-                nop
+                invoke-static { v0 }, $EXTENSION->onPause(Landroid/app/Activity;)V
             """,
         )
-        method("onResume").addInstructionsWithLabels(
+        method("onResume").addInstructions(
             0,
             """
-                invoke-static { }, $EXTENSION->skipResume()Z
-                move-result v0
-                if-eqz v0, :resume
-                return-void
-                :resume
-                nop
+                invoke-static { }, $EXTENSION->onResume()V
             """,
         )
     }

@@ -16,26 +16,28 @@ import android.util.Log;
 /**
  * Called from com.unity3d.player.UnityPlayer.onPause/onResume ("Keep the game connection" patch).
  *
- * Android pauses the Unity engine as soon as another app comes to the front, and freezes the
- * whole process a few seconds later. The game then sends nothing, the server drops the table
- * connection and the game kicks the player when it comes back. Instead, the engine keeps running
- * for a while in the background (as Unity already does in multi-window mode), with a foreground
- * service so that Android does not freeze it, and is only paused if the player stays away longer.
+ * A few seconds after another app comes to the front, Android freezes the cached game process,
+ * network threads included; the server then drops the table connection and the game kicks the
+ * player when it comes back. While the game is in the background, a foreground service keeps
+ * the process from being frozen, for a limited time. Unity itself pauses and resumes as usual.
  */
 @SuppressWarnings("unused")
 public final class KeepConnectionPatch {
     private static final String TAG = "KeepConnection";
 
-    /** How long the game keeps running in the background before Unity pauses it as usual. */
+    /** How long the process is kept from being frozen in the background. */
     private static final long GRACE_MILLIS = 5 * 60 * 1000L;
 
     private static final Handler HANDLER = new Handler(Looper.getMainLooper());
 
-    /** Pause scheduled for the end of the grace period, or null. */
-    private static Runnable pendingPause;
-
-    /** True while the engine runs in the background because its pause was deferred. */
-    private static boolean deferred;
+    /** Stops the service at the end of the grace period. */
+    private static final Runnable STOP = new Runnable() {
+        @Override
+        public void run() {
+            Log.i(TAG, "Still in the background after " + GRACE_MILLIS / 1000 + " s: no longer kept connected");
+            stopService();
+        }
+    };
 
     /** Application context, for the foreground service. */
     private static Context context;
@@ -43,53 +45,23 @@ public final class KeepConnectionPatch {
     private KeepConnectionPatch() {
     }
 
-    /**
-     * Start of UnityPlayer.onPause.
-     *
-     * @return true to skip the pause (deferred), false to let Unity pause now.
-     */
-    public static boolean deferPause(final Object player, Activity activity) {
-        if (activity == null || activity.isFinishing()) return false;
+    /** Start of UnityPlayer.onPause. */
+    public static void onPause(Activity activity) {
+        if (activity == null || activity.isFinishing()) return;
         context = activity.getApplicationContext();
-        cancelPendingPause();
-        pendingPause = new Runnable() {
-            @Override
-            public void run() {
-                pendingPause = null;
-                deferred = false;
-                KeepConnectionService.stop(context);
-                Log.i(TAG, "Still in the background: pausing the game");
-                try {
-                    player.getClass().getMethod("pause").invoke(player);
-                } catch (Exception e) {
-                    Log.e(TAG, "Cannot pause the game", e);
-                }
-            }
-        };
-        deferred = true;
-        HANDLER.postDelayed(pendingPause, GRACE_MILLIS);
+        HANDLER.removeCallbacks(STOP);
+        HANDLER.postDelayed(STOP, GRACE_MILLIS);
         KeepConnectionService.start(context);
-        Log.i(TAG, "In the background: the game keeps running for " + GRACE_MILLIS / 1000 + " s");
-        return true;
+        Log.i(TAG, "In the background: kept connected for " + GRACE_MILLIS / 1000 + " s");
     }
 
-    /**
-     * Start of UnityPlayer.onResume.
-     *
-     * @return true to skip the resume, because the engine was never paused.
-     */
-    public static boolean skipResume() {
-        cancelPendingPause();
+    /** Start of UnityPlayer.onResume. */
+    public static void onResume() {
+        HANDLER.removeCallbacks(STOP);
+        stopService();
+    }
+
+    private static void stopService() {
         if (context != null) KeepConnectionService.stop(context);
-        boolean wasRunning = deferred;
-        deferred = false;
-        return wasRunning;
-    }
-
-    private static void cancelPendingPause() {
-        if (pendingPause != null) {
-            HANDLER.removeCallbacks(pendingPause);
-            pendingPause = null;
-        }
     }
 }
