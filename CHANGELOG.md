@@ -1,3 +1,9 @@
+## [1.3.0-dev.4](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* Say where to download French Tarot in Morphe Manager ([447187d](https://github.com/smtgpm/morphe-patches-smtgpm/commit/447187dd06a8d5cae6e6e75805cd9fe672dff020))
+
 ## [1.3.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-11-30)
 
 ### ✨ New Features
