@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.0-dev.2** (`dev`) · **8 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0-dev.3** (`dev`) · **10 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -18,5 +18,16 @@
 | **Open packs automatically** | Opening "My packs" opens every unopened pack one after another, all cards at once and without pauses, star packs included. |
 | **Remove full-screen ads** | Removes every full-screen ad in the game. Optional reward videos stay. |
 | **Rotate in both landscape directions** | The game turns with the phone when it is held upside down in landscape. |
+
+---
+
+## French Tarot (com.eryodsoft.android.cards.tarot.lite)
+
+**Supported versions:** `3.3.2`
+
+| Patch | Details |
+|---|---|
+| **Disable analytics and crash reports** | Turns off Firebase Analytics, crash reports and the advertising ID, which the app collects without asking. |
+| **Remove ads** | Removes banners, full-screen ads and reward videos, like the paid version. |
 
 ---

@@ -1,3 +1,10 @@
+## [1.3.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-11-30)
+
+### ✨ New Features
+
+* Add French Tarot with a "Remove ads" patch ([029c988](https://github.com/smtgpm/morphe-patches-smtgpm/commit/029c9881648eee68ca1c25a04405961a6adae1c5))
+* Disable analytics and crash reports in French Tarot ([63d0842](https://github.com/smtgpm/morphe-patches-smtgpm/commit/63d08423beecef5918a650a8aa49478ac32db884))
+
 ## [1.3.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-11-29)
 
 ### ✨ New Features
