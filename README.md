@@ -31,6 +31,7 @@ the reason instead of changing the wrong code.
 | Rotate in both landscape directions | Turns with the phone when it is held upside down. |
 | Claim missions automatically | Claims daily missions as soon as they are done. |
 | Fast game end | Shows the result screen right after the last trick. |
+| Keep the game connection in the background | Switching to another app for a few minutes, e.g. to read a message, no longer drops you from the table. |
 | MicroG-RE support | Allows Google sign-in through MicroG-RE. |
 
 **Before patching:** install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) and
