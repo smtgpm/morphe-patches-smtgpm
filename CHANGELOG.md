@@ -1,3 +1,9 @@
+## [1.4.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* Do not freeze the game when coming back from another app ([e288bc0](https://github.com/smtgpm/morphe-patches-smtgpm/commit/e288bc0ddbfe89bb02cd7e5e19f1efaf1f4950bd))
+
 ## [1.4.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0...v1.4.0-dev.1) (2026-11-30)
 
 ### ✨ New Features
