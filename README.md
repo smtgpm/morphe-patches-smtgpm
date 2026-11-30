@@ -1,6 +1,7 @@
 # 🧩 smtgpm patches
 
-Patches for **Belote.com** (`com.gameduell.mobile.belote`), for use with [Morphe](https://morphe.software).
+Patches for **Belote.com** (`com.gameduell.mobile.belote`) and **French Tarot** by Eryod Soft
+(`com.eryodsoft.android.cards.tarot.lite`), for use with [Morphe](https://morphe.software).
 
 ## ❓ About
 
@@ -21,7 +22,18 @@ Every patch can be selected on its own in Morphe Manager.
 | Fast game end | Shows the result screen right after the last trick instead of one second later. |
 | MicroG-RE support | Allows Google sign-in through MicroG-RE (needed after patching). |
 
-### Supported version
+### French Tarot
+
+| Patch | What it does |
+|---|---|
+| Remove ads | Removes banners, full-screen ads and reward videos, like the paid version. The ads consent ("cookies") screen goes with them. |
+| Disable analytics and crash reports | Turns off Firebase Analytics, crash reports and the advertising ID, which the app collects without asking. |
+
+**Tested on French Tarot 3.3.2 (versionCode 50000036), arm64-v8a.** The app is a single APK (no
+split), so the `.apk` from the Play Store or APKPure can be patched directly. Newer versions are
+allowed as experimental. How the patch works: [docs/tarot.md](docs/tarot.md).
+
+### Supported Belote version
 
 **Tested on Belote.com 2.12.9 (versionCode 2216), arm64-v8a.** Newer versions are allowed as
 experimental: the game logic is compiled native code, and the patches find every method, field
@@ -76,11 +88,15 @@ version before patching, see [docs/UPDATING.md](docs/UPDATING.md).
 - The native hook code lives in [native/belote](native/belote). After changing it, run
   `python3 native/belote/build.py` (needs `clang-18` and `ld.lld`) to regenerate
   `patches/src/main/kotlin/app/smtgpm/patches/belote/shared/NativeData.kt`, and commit both.
+- **Is there a newer game version?** Run `python3 tools/check_game_updates.py`. It reads each
+  game's tested version from the patches, looks up the latest one on Google Play and APKPure,
+  and, if a phone is connected over adb, shows the installed version. Exit code 1 means an
+  update was found.
 - **New game version?** The patches find their targets by name. Run
   `python3 tools/check_update.py belote-NEW.apkm` and follow [docs/UPDATING.md](docs/UPDATING.md).
 
 How the patches work, the addresses they use and how each one was tested are described in
-[docs/belote.md](docs/belote.md).
+[docs/belote.md](docs/belote.md) and [docs/tarot.md](docs/tarot.md).
 
 ## 🧑‍💻 Releases
 
@@ -91,7 +107,7 @@ publishes a stable release. Releases are created by [release.yml](.github/workfl
 
 ## ⚠️ Disclaimer
 
-This project is not affiliated with GameDuell or the Morphe project. Patching changes the
+This project is not affiliated with GameDuell, Eryod Soft or the Morphe project. Patching changes the
 game client and may break the game's terms of service. Use it at your own risk.
 
 ## 📜 License
