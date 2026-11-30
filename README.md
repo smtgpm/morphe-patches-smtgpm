@@ -20,7 +20,7 @@ Newer versions can be patched as experimental. A patch that can't find its targe
 the reason instead of changing the wrong code.
 
 <details>
-<summary><b>Belote.com</b>: 8 patches</summary>
+<summary><img src=".github/assets/icons/belote.png" alt="" height="36" align="center">&nbsp; <b>Belote.com</b> · 9 patches</summary>
 
 | Patch | What it does |
 |---|---|
@@ -31,6 +31,7 @@ the reason instead of changing the wrong code.
 | Rotate in both landscape directions | Turns with the phone when it is held upside down. |
 | Claim missions automatically | Claims daily missions as soon as they are done. |
 | Fast game end | Shows the result screen right after the last trick. |
+| Keep the game connection in the background | Switching to another app for a few minutes, e.g. to read a message, no longer drops you from the table. |
 | MicroG-RE support | Allows Google sign-in through MicroG-RE. |
 
 **Before patching:** install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) and
@@ -48,7 +49,7 @@ Details: [docs/belote.md](docs/belote.md) · New game version: [docs/UPDATING.md
 </details>
 
 <details>
-<summary><b>French Tarot</b>: 2 patches</summary>
+<summary><img src=".github/assets/icons/tarot.png" alt="" height="36" align="center">&nbsp; <b>French Tarot</b> · 2 patches</summary>
 
 | Patch | What it does |
 |---|---|
@@ -65,11 +66,11 @@ Details: [docs/tarot.md](docs/tarot.md)
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.3.0](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.3.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**10 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.4.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.4.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**11 patches** across **2 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Belote.com**](PATCHES.md#belotecom-comgameduellmobilebelote) | 8 | `2.12.9` | [`com.gameduell.mobile.belote`](https://play.google.com/store/apps/details?id=com.gameduell.mobile.belote) |
+| 1 | [**Belote.com**](PATCHES.md#belotecom-comgameduellmobilebelote) | 9 | `2.12.9` | [`com.gameduell.mobile.belote`](https://play.google.com/store/apps/details?id=com.gameduell.mobile.belote) |
 | 2 | [**French Tarot**](PATCHES.md#french-tarot-comeryodsoftandroidcardstarotlite) | 2 | `3.3.2` | [`com.eryodsoft.android.cards.tarot.lite`](https://play.google.com/store/apps/details?id=com.eryodsoft.android.cards.tarot.lite) |
 <!-- PATCHES_END -->
 

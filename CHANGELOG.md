@@ -1,3 +1,21 @@
+## [1.4.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* Remove the connection notification when the game is closed ([75e3baa](https://github.com/smtgpm/morphe-patches-smtgpm/commit/75e3baa91fe5e7db106f731f8ef54719690fa6c5))
+
+## [1.4.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-11-30)
+
+### 🐛 Bug Fixes
+
+* Do not freeze the game when coming back from another app ([e288bc0](https://github.com/smtgpm/morphe-patches-smtgpm/commit/e288bc0ddbfe89bb02cd7e5e19f1efaf1f4950bd))
+
+## [1.4.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0...v1.4.0-dev.1) (2026-11-30)
+
+### ✨ New Features
+
+* Keep the game connection when switching apps ([a0bcd48](https://github.com/smtgpm/morphe-patches-smtgpm/commit/a0bcd4841ec54cd8a09c51170473e26176ccc44a))
+
 ## [1.3.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.2.0...v1.3.0) (2026-11-30)
 
 ### ✨ New Features

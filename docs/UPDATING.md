@@ -95,6 +95,7 @@ The checks prove the patches found the same code; only the game shows they still
 | Open packs automatically | Open "My packs" with several packs; exchange stars for a pack |
 | Remove full-screen ads | Start a Solo game (with ad blocking off) |
 | Fast game end | The result screen appears right after the last trick |
+| Keep the game connection in the background | During an online game, switch to another app for a minute and come back: still at the table. A "Game still connected" notification shows meanwhile |
 | Fast startup on VPN | Start the game behind a VPN: no "cannot sync" error loop |
 | Rotate in both landscape directions | Turn the phone upside down |
 | MicroG-RE support | Log in with Google |
