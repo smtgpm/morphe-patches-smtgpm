@@ -1,3 +1,9 @@
+## [1.4.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0...v1.4.0-dev.1) (2026-11-30)
+
+### ✨ New Features
+
+* Keep the game connection when switching apps ([a0bcd48](https://github.com/smtgpm/morphe-patches-smtgpm/commit/a0bcd4841ec54cd8a09c51170473e26176ccc44a))
+
 ## [1.3.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.2.0...v1.3.0) (2026-11-30)
 
 ### ✨ New Features
