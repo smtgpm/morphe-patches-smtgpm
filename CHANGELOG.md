@@ -1,3 +1,9 @@
+## [1.5.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.4.0...v1.5.0-dev.1) (2026-12-01)
+
+### ✨ New Features
+
+* Open Spotify links in YouTube Music ([a3abe35](https://github.com/smtgpm/morphe-patches-smtgpm/commit/a3abe35c42688a02063ed71bca1cb9528b90163b))
+
 ## [1.4.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.3.0...v1.4.0) (2026-11-30)
 
 ### ✨ New Features
