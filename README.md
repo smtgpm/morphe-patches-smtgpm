@@ -1,6 +1,6 @@
 # 🧩 smtgpm patches
 
-Patches for card games, for use with [Morphe](https://morphe.software).
+Patches for card games and YouTube Music, for use with [Morphe](https://morphe.software).
 
 <a href="https://morphe.software/add-source?github=smtgpm/morphe-patches-smtgpm">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
@@ -15,6 +15,7 @@ The patched app is signed differently, so **uninstall the original first**.
 |---|---|---|---|
 | **Belote.com** (GameDuell) | `com.gameduell.mobile.belote` | 2.12.9 (arm64-v8a) | APKMirror `.apkm` |
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
+| **YouTube Music** (Google) | `com.google.android.apps.youtube.music` | Same as the official Morphe patches | APKMirror `.apkm` |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
@@ -60,6 +61,25 @@ Input is the single APK from APKPure. Game statistics stay on the phone and are 
 original is uninstalled.
 
 Details: [docs/tarot.md](docs/tarot.md)
+
+</details>
+
+<details>
+<summary><b>YouTube Music</b> · 1 patch</summary>
+
+| Patch | What it does |
+|---|---|
+| Open music links | Spotify, Apple Music and Deezer song, album and artist links open the same item in YouTube Music. |
+
+It is off by default: tick it in Morphe Manager, in the same run as the official Morphe YouTube
+Music patches, and leave the official "Open Spotify links" unticked (this patch replaces it).
+After installing, turn on the links once: **Settings → Apps → YouTube Music → Open by default →
+Add links**. If the Spotify, Apple Music or Deezer app is installed, it keeps its own links; use
+**Share → Play on YouTube Music** instead.
+
+The title and artist are read from the service and searched on YouTube Music, which opens the top
+result. Playlist links are handed back to the app of the service or the browser. Not supported:
+Tidal, Amazon Music, root installation.
 
 </details>
 
