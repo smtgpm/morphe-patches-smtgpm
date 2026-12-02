@@ -1,3 +1,9 @@
+## [1.5.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* Make the connection notification discreet ([033bcb8](https://github.com/smtgpm/morphe-patches-smtgpm/commit/033bcb879d2773d786b617029a5842fd6119d0ca))
+
 ## [1.5.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-02)
 
 ### 🐛 Bug Fixes

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-02T09:17:35",
-  "description": "## [1.5.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-02)\n\n### 🐛 Bug Fixes\n\n* Remove \"Open Spotify links\", now in the official Morphe patches ([7412ffb](https://github.com/smtgpm/morphe-patches-smtgpm/commit/7412ffbb6e665d83fb8dbfc3996e9dd3058f0ecc))",
-  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.5.0-dev.2/patches-1.5.0-dev.2.mpp",
+  "created_at": "2026-12-02T09:25:35",
+  "description": "## [1.5.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-02)\n\n### 🐛 Bug Fixes\n\n* Make the connection notification discreet ([033bcb8](https://github.com/smtgpm/morphe-patches-smtgpm/commit/033bcb879d2773d786b617029a5842fd6119d0ca))",
+  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.5.0-dev.3/patches-1.5.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.5.0-dev.2"
+  "version": "1.5.0-dev.3"
 }
