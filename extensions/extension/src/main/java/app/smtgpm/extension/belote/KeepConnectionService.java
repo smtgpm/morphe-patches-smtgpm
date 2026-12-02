@@ -27,7 +27,10 @@ import android.util.Log;
  */
 public final class KeepConnectionService extends Service {
     private static final String TAG = "KeepConnection";
-    private static final String CHANNEL = "keep_connection";
+    /** Minimum importance: no status bar icon, no sound, folded in the shade. */
+    private static final String CHANNEL = "keep_connection_min";
+    /** Earlier channel (low importance); a channel's importance cannot be lowered once created. */
+    private static final String OLD_CHANNEL = "keep_connection";
     private static final int NOTIFICATION_ID = 0x6b63;
 
     static void start(Context context) {
@@ -50,15 +53,23 @@ public final class KeepConnectionService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         NotificationManager manager = getSystemService(NotificationManager.class);
-        manager.createNotificationChannel(new NotificationChannel(
-                CHANNEL, "Game kept connected", NotificationManager.IMPORTANCE_LOW));
+        manager.deleteNotificationChannel(OLD_CHANNEL);
+        NotificationChannel channel = new NotificationChannel(
+                CHANNEL, "Game kept connected", NotificationManager.IMPORTANCE_MIN);
+        channel.setShowBadge(false);
+        manager.createNotificationChannel(channel);
 
         Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
         Notification.Builder builder = new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(getApplicationInfo().icon)
                 .setContentTitle("Game still connected")
                 .setContentText("Come back within 5 minutes to keep your seat.")
-                .setOngoing(true);
+                .setOngoing(true)
+                .setShowWhen(false);
+        if (Build.VERSION.SDK_INT >= 31) {
+            // Shown only if the game stays in the background for more than ~10 s.
+            builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_DEFERRED);
+        }
         if (launch != null) {
             builder.setContentIntent(PendingIntent.getActivity(this, 0, launch, PendingIntent.FLAG_IMMUTABLE));
         }
