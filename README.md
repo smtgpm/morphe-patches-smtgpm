@@ -1,6 +1,6 @@
 # 🧩 smtgpm patches
 
-Patches for card games and YouTube Music, for use with [Morphe](https://morphe.software).
+Patches for card games, for use with [Morphe](https://morphe.software).
 
 <a href="https://morphe.software/add-source?github=smtgpm/morphe-patches-smtgpm">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
@@ -15,7 +15,6 @@ The patched app is signed differently, so **uninstall the original first**.
 |---|---|---|---|
 | **Belote.com** (GameDuell) | `com.gameduell.mobile.belote` | 2.12.9 (arm64-v8a) | APKMirror `.apkm` |
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
-| **YouTube Music** (Google) | `com.google.android.apps.youtube.music` | Same as the official Morphe patches | APKMirror `.apk` |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
@@ -61,24 +60,6 @@ Input is the single APK from APKPure. Game statistics stay on the phone and are 
 original is uninstalled.
 
 Details: [docs/tarot.md](docs/tarot.md)
-
-</details>
-
-<details>
-<summary><b>YouTube Music</b> · 1 patch</summary>
-
-| Patch | What it does |
-|---|---|
-| Open Spotify links | Spotify song and album links open the same song or album in YouTube Music. |
-
-Apply it in the same run as the official Morphe YouTube Music patches. After installing, turn
-on the links once: **Settings → Apps → YouTube Music → Open by default → Add links**, and tick
-`open.spotify.com`, `spotify.link` and `spotify.app.link`. If the Spotify app is installed, it
-keeps its own links; turn off "Open supported links" for Spotify, or use **Share → Play on
-YouTube Music** from any app.
-
-The title and artist are read from Spotify and searched on YouTube Music, which opens the top
-result. Spotify playlist and artist links are handed back to Spotify or the browser.
 
 </details>
 
