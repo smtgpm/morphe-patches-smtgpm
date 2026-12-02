@@ -1,3 +1,9 @@
+## [1.5.1-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.5.0...v1.5.1-dev.1) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* Remove the connection notification left behind after closing the game ([d71cba9](https://github.com/smtgpm/morphe-patches-smtgpm/commit/d71cba9180ed954cf9c3f7da8998939fcd4e5005))
+
 ## [1.5.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.4.0...v1.5.0) (2026-12-02)
 
 ### ✨ New Features
