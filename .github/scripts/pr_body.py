@@ -23,13 +23,36 @@ SECTIONS = [
 ]
 groups = {key: [] for key, _ in SECTIONS}
 
-for entry in filter(str.strip, log.split(END)):
-    sha, subject, body = (entry.strip("\n").split(SEP) + ["", ""])[:3]
-    if subject.startswith("chore: Release"):
+
+def patch_id(diff_args):
+    """Stable patch id of a diff, or None for an empty diff."""
+    diff = subprocess.run(["git", "diff", *diff_args], check=True, capture_output=True).stdout
+    out = subprocess.run(["git", "patch-id", "--stable"], input=diff, check=True, capture_output=True).stdout
+    return out.split()[0].decode() if out.strip() else None
+
+
+def cancelled_commits(shas):
+    """Commits undone by a later commit in the range (e.g. a patch added, then removed): both are left out."""
+    forward = {sha: patch_id([f"{sha}^", sha]) for sha in shas}
+    backward = {sha: patch_id([sha, f"{sha}^"]) for sha in shas}
+    cancelled = set()
+    for i, earlier in enumerate(shas):
+        for later in shas[i + 1:]:
+            if later not in cancelled and forward[earlier] and forward[earlier] == backward[later]:
+                cancelled |= {earlier, later}
+                break
+    return cancelled
+
+
+entries = [(entry.strip("\n").split(SEP) + ["", ""])[:3] for entry in filter(str.strip, log.split(END))]
+cancelled = cancelled_commits([sha for sha, _, _ in entries])
+
+for sha, subject, body in entries:
+    if subject.startswith("chore: Release") or sha in cancelled:
         continue
     m = re.match(r"(\w+)(\([^)]*\))?(!)?: (.*)", subject)
     kind, text = (m.group(1), m.group(4)) if m else ("other", subject)
-    if m and m.group(2) == "(deps)":
+    if m and (m.group(2) or "").startswith("(deps"):
         body = ""  # Dependabot bodies are release-note boilerplate.
     body = "\n".join(
         line for line in body.strip().splitlines()
