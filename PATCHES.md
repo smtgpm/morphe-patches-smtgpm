@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0-dev.1** (`dev`) · **12 patches** across **3 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.5.0-dev.2** (`dev`) · **11 patches** across **2 apps** · back to [README](README.md)
 
 ---
 
@@ -30,15 +30,5 @@
 |---|---|
 | **Disable analytics and crash reports** | Turns off Firebase Analytics, crash reports and the advertising ID, which the app collects without asking. |
 | **Remove ads** | Removes banners, full-screen ads and reward videos, like the paid version. |
-
----
-
-## YouTube Music (com.google.android.apps.youtube.music)
-
-**Supported versions:** `experimental 9.46.51` `experimental 9.45.51` `experimental 9.44.52` `9.30.53` `9.20.53` `9.15.51`
-
-| Patch | Details |
-|---|---|
-| **Open Spotify links** | Spotify song and album links open the same song or album in YouTube Music. Turn on the links once in Settings &gt; Apps &gt; YouTube Music &gt; Open by default. |
 
 ---

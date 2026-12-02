@@ -1,3 +1,9 @@
+## [1.5.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* Remove "Open Spotify links", now in the official Morphe patches ([7412ffb](https://github.com/smtgpm/morphe-patches-smtgpm/commit/7412ffbb6e665d83fb8dbfc3996e9dd3058f0ecc))
+
 ## [1.5.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.4.0...v1.5.0-dev.1) (2026-12-01)
 
 ### ✨ New Features
