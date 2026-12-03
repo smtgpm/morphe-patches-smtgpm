@@ -80,7 +80,7 @@ Patch the new `.apkm` with Morphe Desktop, or push the change and let Morphe Man
 java -jar morphe-desktop.jar patch -p patches/build/libs/patches-<version>.mpp belote-NEW.apkm
 ```
 
-The patcher log line `Belote.com <version>: IL2CPP metadata v31, 50 targets, 38 edits, 0 not found`
+The patcher log line `Belote.com <version>: IL2CPP metadata v31, 92 targets, 38 edits, 0 not found`
 confirms everything resolved. A patch whose targets are missing stops with the same messages as
 `check_update.py`.
 
@@ -97,6 +97,7 @@ The checks prove the patches found the same code; only the game shows they still
 | Fast game end | The result screen appears right after the last trick |
 | Keep the game connection in the background | During an online game, switch to another app for a minute and come back: still at the table. A "Game still connected" notification shows meanwhile |
 | Fast startup on VPN | Start the game behind a VPN: no "cannot sync" error loop |
+| Show win rates at the table | Start a game: a small box with the win rate (the profile's overall win rate) appears under each real player's name, none under bots |
 | Rotate in both landscape directions | Turn the phone upside down |
 | MicroG-RE support | Log in with Google |
 

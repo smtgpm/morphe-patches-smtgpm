@@ -20,7 +20,7 @@ Newer versions can be patched as experimental. A patch that can't find its targe
 the reason instead of changing the wrong code.
 
 <details>
-<summary><img src=".github/assets/icons/belote.png" alt="" height="36" align="center">&nbsp; <b>Belote.com</b> · 9 patches</summary>
+<summary><img src=".github/assets/icons/belote.png" alt="" height="36" align="center">&nbsp; <b>Belote.com</b> · 10 patches</summary>
 
 | Patch | What it does |
 |---|---|
@@ -32,6 +32,7 @@ the reason instead of changing the wrong code.
 | Claim missions automatically | Claims daily missions as soon as they are done. |
 | Fast game end | Shows the result screen right after the last trick. |
 | Keep the game connection in the background | Switching to another app for a few minutes, e.g. to read a message, no longer drops you from the table. |
+| Show win rates at the table | Shows each player's win rate in a small box under their name, without opening their profile. |
 | MicroG-RE support | Allows Google sign-in through MicroG-RE. |
 
 **Before patching:** install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) and
