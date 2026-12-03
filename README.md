@@ -20,19 +20,18 @@ Newer versions can be patched as experimental. A patch that can't find its targe
 the reason instead of changing the wrong code.
 
 <details>
-<summary><img src=".github/assets/icons/belote.png" alt="" height="36" align="center">&nbsp; <b>Belote.com</b> · 10 patches</summary>
+<summary><img src=".github/assets/icons/belote.png" alt="" height="36" align="center">&nbsp; <b>Belote.com</b> · 9 patches</summary>
 
 | Patch | What it does |
 |---|---|
-| Claim daily wheel automatically | Claims the free daily wheel spin in the background when it is ready. |
-| Open packs automatically | Opens every unopened pack in "My packs", fast and without pauses. |
+| Claim rewards automatically | Claims the free daily wheel spin, opens every unopened card pack fast, and claims daily missions as soon as they are done. |
 | Remove full-screen ads | Removes full-screen ads. Optional reward videos stay. |
-| Fast startup on VPN | Stops the loading screen from hanging when a download stalls. |
-| Rotate in both landscape directions | Turns with the phone when it is held upside down. |
-| Claim missions automatically | Claims daily missions as soon as they are done. |
-| Fast game end | Shows the result screen right after the last trick. |
+| Speed up the game | Stops the loading screen from hanging when a download stalls (e.g. behind a VPN), and shows the result screen right after the last trick. |
+| Show win rates at the table | Shows each player's win rate in a small box above their name, without opening their profile. |
+| Browse the tricks of the round | Arrows under the "Last trick" panel to look back at every trick of the round. |
 | Keep the game connection in the background | Switching to another app for a few minutes, e.g. to read a message, no longer drops you from the table. |
-| Show win rates at the table | Shows each player's win rate in a small box under their name, without opening their profile. |
+| Disable analytics and tracking | Turns off Firebase Analytics, Adjust, Braze and the Facebook SDK's tracking, and hides the advertising ID. |
+| Rotate in both landscape directions | Turns with the phone when it is held upside down. |
 | MicroG-RE support | Allows Google sign-in through MicroG-RE. |
 
 **Before patching:** install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) and
