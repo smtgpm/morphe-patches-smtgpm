@@ -55,6 +55,15 @@ method Transform_set_localScale             UnityEngine.Transform set_localScale
 method RectTransform_get_rect               UnityEngine.RectTransform get_rect 0
 method RectTransform_get_sizeDelta          UnityEngine.RectTransform get_sizeDelta 0
 method RectTransform_set_sizeDelta          UnityEngine.RectTransform set_sizeDelta 1
+method GameObject_get_transform             UnityEngine.GameObject get_transform 0
+method GameObject_AddComponent              UnityEngine.GameObject AddComponent 1
+method Graphic_set_raycastTarget            UnityEngine.UI.Graphic set_raycastTarget 1
+method Button_get_onClick                   UnityEngine.UI.Button get_onClick 0
+method UnityEvent_AddListener               UnityEngine.Events.UnityEvent AddListener 1
+method UnityAction_ctor                     UnityEngine.Events.UnityAction .ctor 2
+method UILastTrick_ShowTrick                Belote.UI.UILastTrick ShowTrick 1
+method Object_DestroyImmediate              UnityEngine.Object DestroyImmediate 1
+method Text_set_text                        UnityEngine.UI.Text set_text 1
 method TMP_Text_set_text                    TMPro.TMP_Text set_text 1
 export il2cpp_get_corlib                    il2cpp_get_corlib
 export il2cpp_class_from_name               il2cpp_class_from_name
@@ -67,6 +76,13 @@ export il2cpp_class_get_image               il2cpp_class_get_image
 export il2cpp_class_get_name                il2cpp_class_get_name
 export il2cpp_class_get_type                il2cpp_class_get_type
 export il2cpp_type_get_object               il2cpp_type_get_object
+export il2cpp_domain_get                    il2cpp_domain_get
+export il2cpp_domain_assembly_open          il2cpp_domain_assembly_open
+export il2cpp_assembly_get_image            il2cpp_assembly_get_image
+export il2cpp_class_get_field_from_name     il2cpp_class_get_field_from_name
+export il2cpp_field_static_get_value        il2cpp_field_static_get_value
+export il2cpp_field_static_set_value        il2cpp_field_static_set_value
+export il2cpp_array_new                     il2cpp_array_new
 flag   claim_state                          Belote.Framework.Startup.StartupManagerFsmWeb DefineFsm 1
 
 # --- Field offsets the payload reads ---------------------------------------
@@ -105,6 +121,8 @@ field  STAT_CATEGORY_NAME    Belote.Models.GraphQlStatisticCategoryModel categor
 field  STAT_CATEGORY_LIST    Belote.Models.GraphQlStatisticCategoryModel statsList
 field  STAT_NAME             Belote.Models.GraphQlStatisticModel name
 field  STAT_VALUE            Belote.Models.GraphQlStatisticModel value
+field  LAST_TRICK_LABEL      Belote.UI.UILastTrick _lastTrickText
+field  TRICK_IS_FIRST        Belote.GamePlay.Trick <IsFirstTrick>k__BackingField
 # Delegate invocation as the stats request does it: code at +0x18, this at +0x40, MethodInfo at +0x28
 const  DELEGATE_INVOKE  0x18 Belote.Communication.GraphQl.LoadPlayerStatisticsProcess/<>c__DisplayClass1_0 <Execute>b__0 1
 const  DELEGATE_THIS    0x40 Belote.Communication.GraphQl.LoadPlayerStatisticsProcess/<>c__DisplayClass1_0 <Execute>b__0 1
@@ -121,16 +139,17 @@ hook   mission_notification_a     Belote.Managers.MissionManager OnNotificationM
 hook   mission_notification_b     Belote.Managers.MissionManager OnNotificationManagerMessage 1 2
 hook   mission_update_data        Belote.Managers.MissionManager UpdateDataMissions 1
 hook   seat_profile_updated       Belote.UI.UIPlayer ProfileUpdated 2
+hook   last_trick_set             Belote.UI.UILastTrick set_LastTrick 1
 hook   asset_init_step            Belote.Boot.StartupSpi/<AssetManagerInitialize>d__* MoveNext 0
 
 # --- Where the payload lives: the WebGL-only startup flow ------------------
 cave   payload                    Belote.Framework.Startup.StartupManagerFsmWeb DefineFsm 1
 
-# --- Open packs automatically: auto open --------------------------------------
+# --- Claim rewards automatically: open packs --------------------------------
 entry  auto_open_packs  Belote.Managers.CollectionManager IsDebugAutoPackOpeningActive 0  0x52800020 0xd65f03c0
 movzf  auto_open_packs  Belote.Managers.CollectionManager .ctor 0  3.0 0.25
 
-# --- Open packs automatically: no pauses --------------------------------------
+# --- Claim rewards automatically: packs without pauses ----------------------
 float  fast_pack_opening  Belote.UI.UIViewControllers.CollectionPackRewardsViewController/<ShowGrantedItems>d__* MoveNext 0  0 0.35  0     1 1
 float  fast_pack_opening  Belote.UI.UIViewControllers.CollectionPackRewardsViewController/<ShowGrantedItems>d__* MoveNext 0  0 0.1   0     1 1
 float  fast_pack_opening  Belote.UI.UIViewControllers.CollectionPackRewardsViewController/<ShowGrantedItems>d__* MoveNext 0  0 0.5   0     1 1
@@ -162,5 +181,5 @@ float  fast_pack_opening  Belote.UI.UIViewControllers.CollectionDuplicatesUIView
 entry  remove_interstitial_ads  Belote.Tasks.InterstitialAdTask Load 0  0xd65f03c0
 takebranch remove_interstitial_ads  Belote.UI.UIViewControllers.MenuUIViewController OnTableTileTraining 2  Belote.Tasks.InterstitialAdTask get_IsLoaded 0
 
-# --- Fast game end -------------------------------------------------------------
+# --- Speed up the game: fast game end -------------------------------------------
 float  fast_game_end  Belote.UI.GameViewController/<GameEndDelayed>d__* MoveNext 0  0 1.0  0  1 1
