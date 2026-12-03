@@ -5,11 +5,12 @@
  * See the included NOTICE file for GPLv3 Section 7 terms.
  */
 
-package app.smtgpm.patches.belote.misc.network
+package app.smtgpm.patches.belote.speed
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.rawResourcePatch
 import app.smtgpm.patches.belote.shared.Constants.COMPATIBILITY_BELOTE
+import app.smtgpm.patches.belote.shared.applyEditGroup
 import app.smtgpm.patches.belote.shared.installHooks
 import app.smtgpm.patches.belote.shared.nativeHookPayloadPatch
 import app.smtgpm.patches.belote.shared.resignFixPatch
@@ -30,11 +31,16 @@ private const val MAX_CONCURRENT_REQUESTS = 8
  * (TLS errors behind a VPN), the game shows "cannot sync with the server" and restarts the
  * whole startup, often several times. A hook (native/belote/hooks.c) makes it use the config
  * bundled in the APK instead, as it does when offline.
+ *
+ * Game end: GameViewController.GameEndDelayed waits 1 s before resetting the table, and the game
+ * only counts as ended (GameManager.OnGameEnded, which shows the result) after that. The wait is
+ * set to 0.
  */
 @Suppress("unused")
-val fastStartupPatch = rawResourcePatch(
-    name = "Fast startup on VPN",
-    description = "Stops the loading screen from hanging when a download stalls, e.g. behind a VPN.",
+val speedUpPatch = rawResourcePatch(
+    name = "Speed up the game",
+    description = "Stops the loading screen from hanging when a download stalls, e.g. behind a VPN, " +
+        "and shows the result screen right after the last trick.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BELOTE)
@@ -43,6 +49,7 @@ val fastStartupPatch = rawResourcePatch(
 
     execute {
         installHooks(listOf("asset_init_step"))
+        applyEditGroup("fast_game_end")
 
         val file = get(ADDRESSABLES_SETTINGS)
         if (!file.isFile) throw PatchException("$ADDRESSABLES_SETTINGS not found")
