@@ -1,6 +1,6 @@
 # 🧩 smtgpm patches
 
-Patches for card games, for use with [Morphe](https://morphe.software).
+Patches for card games and Doctolib, for use with [Morphe](https://morphe.software).
 
 <a href="https://morphe.software/add-source?github=smtgpm/morphe-patches-smtgpm">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
@@ -15,6 +15,7 @@ The patched app is signed differently, so **uninstall the original first**.
 |---|---|---|---|
 | **Belote.com** (GameDuell) | `com.gameduell.mobile.belote` | 2.12.9 (arm64-v8a) | APKMirror `.apkm` |
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
+| **Doctolib** | `fr.doctolib.www` | 5.19.0 (arm64-v8a) | APKPure `.xapk` |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
@@ -76,9 +77,10 @@ Details: [docs/tarot.md](docs/tarot.md)
 | Log network requests (off by default) | For development: writes the app's requests and responses, which contain your personal and health data, to the system log. |
 
 **Doctolib alerts:** a companion app that notifies you when one of the practitioners you picked has
-a free slot in the period you chose. Install its APK from the
-[releases](https://github.com/smtgpm/doctolib-alerts/releases/latest), and patch Doctolib with
-**Availability service**: the app sends no request of its own, everything goes through Doctolib.
+a free slot in the period you chose. Patch Doctolib with **Availability service** and install the
+app from its [releases](https://github.com/smtgpm/doctolib-alerts/releases/latest): the app sends
+no request of its own, everything goes through Doctolib. Step-by-step guide:
+[doctolib-alerts](https://github.com/smtgpm/doctolib-alerts#installation).
 
 Input is the XAPK from APKPure (arm64-v8a). The patched app no longer updates from the Play Store;
 patch a newer version to update.
