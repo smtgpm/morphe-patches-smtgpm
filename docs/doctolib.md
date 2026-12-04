@@ -1,7 +1,7 @@
 # Doctolib patches: technical notes
 
 Tested: **Doctolib 5.19.0 (versionCode 323696), arm64-v8a**, package `fr.doctolib.www`. Input is
-the APKPure XAPK (base + `config.arm64_v8a`, `config.en`, `config.mdpi`).
+the [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-19-0-release/) `.apkm` bundle (same versionCode as the APKPure XAPK it was first tested with).
 
 | Item | Value |
 |---|---|
@@ -70,6 +70,6 @@ profile in the app with a `VIEW` intent restricted to `fr.doctolib.www`.
 
 ## Testing
 
-The XAPK installs on an x86_64 Android 14 emulator (ARM translation) with `-gpu swiftshader_indirect`. The
+The patched split APK installs on an x86_64 Android 14 emulator (ARM translation) with `-gpu swiftshader_indirect`. The
 emulator's own `-tcpdump` and `network capture` do not see app traffic; poll `/proc/net/tcp6` for
 the app's UID instead, or use "Log network requests".

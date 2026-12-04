@@ -21,7 +21,7 @@ internal object Constants {
         name = "Doctolib",
         packageName = PACKAGE_NAME,
         // The Play Store build is a split APK (base + abi, language and density splits).
-        apkFileType = ApkFileType.XAPK,
+        apkFileType = ApkFileType.APKM,
         appIconColor = 0x107ACA,
         signatures = setOf(
             // SHA-256 of Doctolib's signing certificate.
@@ -31,7 +31,7 @@ internal object Constants {
             AppTarget(
                 version = VERSION,
                 versionCodes = mapOf(SupportedAbi.ARM64_V8A to VERSION_CODE),
-                description = "XAPK from apkpure.com, arm64-v8a.",
+                description = "APKM bundle from apkmirror.com.",
             ),
             // The patched classes are third-party SDKs kept by name (React Native modules).
             AppTarget(

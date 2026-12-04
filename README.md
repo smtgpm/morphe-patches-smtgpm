@@ -15,7 +15,7 @@ The patched app is signed differently, so **uninstall the original first**.
 |---|---|---|---|
 | **Belote.com** (GameDuell) | `com.gameduell.mobile.belote` | 2.12.9 (arm64-v8a) | APKMirror `.apkm` |
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
-| **Doctolib** | `fr.doctolib.www` | 5.19.0 (arm64-v8a) | APKPure `.xapk` |
+| **Doctolib** | `fr.doctolib.www` | 5.19.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-19-0-release/) `.apkm` |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
@@ -82,7 +82,7 @@ app from its [releases](https://github.com/smtgpm/doctolib-alerts/releases/lates
 no request of its own, everything goes through Doctolib. Step-by-step guide:
 [doctolib-alerts](https://github.com/smtgpm/doctolib-alerts#installation).
 
-Input is the XAPK from APKPure (arm64-v8a). The patched app no longer updates from the Play Store;
+Input is the `.apkm` bundle from APKMirror. The patched app no longer updates from the Play Store;
 patch a newer version to update.
 
 Details: [docs/doctolib.md](docs/doctolib.md)
