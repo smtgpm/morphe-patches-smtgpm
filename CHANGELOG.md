@@ -1,3 +1,9 @@
+## [1.7.1-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.7.0...v1.7.1-dev.1) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* Say that the Availability service gives automatic appointment alerts ([4540a79](https://github.com/smtgpm/morphe-patches-smtgpm/commit/4540a797022b75ebf6f977b280c4227ef73d2d21))
+
 ## [1.7.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.6.0...v1.7.0) (2026-12-04)
 
 ### ✨ New Features

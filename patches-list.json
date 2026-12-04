@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.7.0",
+  "version": "1.7.1-dev.1",
   "patches": [
     {
       "name": "Availability service",
-      "description": "Lets the Doctolib alerts companion app (github.com/smtgpm/doctolib-alerts) check for free appointment slots through Doctolib, in the background.",
+      "description": "Automatic alerts when an appointment becomes available: lets the Doctolib alerts companion app (github.com/smtgpm/doctolib-alerts) check the practitioners you pick for free slots through Doctolib, in the background, and notify you. Install that app to use it.",
       "default": false,
       "category": null,
       "compatiblePackages": [
