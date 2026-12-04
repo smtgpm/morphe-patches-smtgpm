@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.6.0-dev.2",
+  "version": "1.6.0-dev.3",
   "patches": [
     {
       "name": "Availability service",
@@ -12,7 +12,7 @@
           "packageName": "fr.doctolib.www",
           "name": "Doctolib",
           "description": null,
-          "apkFileType": "XAPK",
+          "apkFileType": "APKM",
           "appIconColor": "#107ACA",
           "signatures": [
             "199ac4b1f681746506fe907826fb4294c71f7daef5372dd03ba67ce01c4cd083"
@@ -26,7 +26,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "XAPK from apkpure.com, arm64-v8a."
+              "description": "APKM bundle from apkmirror.com."
             },
             {
               "version": null,
@@ -136,7 +136,7 @@
           "packageName": "fr.doctolib.www",
           "name": "Doctolib",
           "description": null,
-          "apkFileType": "XAPK",
+          "apkFileType": "APKM",
           "appIconColor": "#107ACA",
           "signatures": [
             "199ac4b1f681746506fe907826fb4294c71f7daef5372dd03ba67ce01c4cd083"
@@ -150,7 +150,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "XAPK from apkpure.com, arm64-v8a."
+              "description": "APKM bundle from apkmirror.com."
             },
             {
               "version": null,
@@ -250,7 +250,7 @@
           "packageName": "fr.doctolib.www",
           "name": "Doctolib",
           "description": null,
-          "apkFileType": "XAPK",
+          "apkFileType": "APKM",
           "appIconColor": "#107ACA",
           "signatures": [
             "199ac4b1f681746506fe907826fb4294c71f7daef5372dd03ba67ce01c4cd083"
@@ -264,7 +264,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "XAPK from apkpure.com, arm64-v8a."
+              "description": "APKM bundle from apkmirror.com."
             },
             {
               "version": null,
@@ -288,7 +288,7 @@
           "packageName": "fr.doctolib.www",
           "name": "Doctolib",
           "description": null,
-          "apkFileType": "XAPK",
+          "apkFileType": "APKM",
           "appIconColor": "#107ACA",
           "signatures": [
             "199ac4b1f681746506fe907826fb4294c71f7daef5372dd03ba67ce01c4cd083"
@@ -302,7 +302,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "XAPK from apkpure.com, arm64-v8a."
+              "description": "APKM bundle from apkmirror.com."
             },
             {
               "version": null,
@@ -364,7 +364,7 @@
           "packageName": "fr.doctolib.www",
           "name": "Doctolib",
           "description": null,
-          "apkFileType": "XAPK",
+          "apkFileType": "APKM",
           "appIconColor": "#107ACA",
           "signatures": [
             "199ac4b1f681746506fe907826fb4294c71f7daef5372dd03ba67ce01c4cd083"
@@ -378,7 +378,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "XAPK from apkpure.com, arm64-v8a."
+              "description": "APKM bundle from apkmirror.com."
             },
             {
               "version": null,
@@ -440,7 +440,7 @@
           "packageName": "fr.doctolib.www",
           "name": "Doctolib",
           "description": null,
-          "apkFileType": "XAPK",
+          "apkFileType": "APKM",
           "appIconColor": "#107ACA",
           "signatures": [
             "199ac4b1f681746506fe907826fb4294c71f7daef5372dd03ba67ce01c4cd083"
@@ -454,7 +454,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "XAPK from apkpure.com, arm64-v8a."
+              "description": "APKM bundle from apkmirror.com."
             },
             {
               "version": null,
