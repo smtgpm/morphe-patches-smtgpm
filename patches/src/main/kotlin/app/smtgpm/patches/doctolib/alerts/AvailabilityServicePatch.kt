@@ -44,8 +44,9 @@ private val availabilityServiceManifestPatch = resourcePatch {
 @Suppress("unused")
 val availabilityServicePatch = bytecodePatch(
     name = "Availability service",
-    description = "Lets the Doctolib alerts companion app (github.com/smtgpm/doctolib-alerts) " +
-        "check for free appointment slots through Doctolib, in the background.",
+    description = "Automatic alerts when an appointment becomes available: lets the Doctolib alerts " +
+        "companion app (github.com/smtgpm/doctolib-alerts) check the practitioners you pick for free " +
+        "slots through Doctolib, in the background, and notify you. Install that app to use it.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_DOCTOLIB)

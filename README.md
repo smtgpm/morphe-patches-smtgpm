@@ -73,7 +73,7 @@ Details: [docs/tarot.md](docs/tarot.md)
 | Refuse cookies and consent | Refuses all cookies and data sharing purposes automatically, without showing the consent notice. |
 | Disable AI features | Hides the AI assistant chat, its suggestions and its consent screen. |
 | Disable over-the-air updates | Keeps the app's built-in interface code instead of downloading newer code from Doctolib, so the patched app does not change behind your back. |
-| Availability service (off by default) | Lets the [Doctolib alerts](https://github.com/smtgpm/doctolib-alerts) app check for free appointment slots through Doctolib, in the background. |
+| Availability service (off by default) | Automatic alerts when an appointment becomes available: lets the [Doctolib alerts](https://github.com/smtgpm/doctolib-alerts) app check the practitioners you pick for free slots through Doctolib, in the background, and notify you. |
 | Log network requests (off by default) | For development: writes the app's requests and responses, which contain your personal and health data, to the system log. |
 
 **Doctolib alerts:** a companion app that notifies you when one of the practitioners you picked has
