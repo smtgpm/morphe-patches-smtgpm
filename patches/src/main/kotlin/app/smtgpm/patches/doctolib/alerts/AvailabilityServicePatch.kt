@@ -44,8 +44,9 @@ private val availabilityServiceManifestPatch = resourcePatch {
 @Suppress("unused")
 val availabilityServicePatch = bytecodePatch(
     name = "Availability service",
-    description = "Lets the Doctolib alerts companion app (github.com/smtgpm/doctolib-alerts) " +
-        "check for free appointment slots through Doctolib, in the background.",
+    description = "Automatic alerts when an appointment becomes available: lets the Doctolib alerts " +
+        "companion app (https://github.com/smtgpm/doctolib-alerts) check the practitioners you pick for free " +
+        "slots through Doctolib, in the background, and notify you. Install that app to use it.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_DOCTOLIB)
@@ -57,9 +58,11 @@ val availabilityServicePatch = bytecodePatch(
     val certificates by stringOption(
         key = "allowedCertificates",
         default = ALERTS_APP_CERTIFICATE,
+        values = mapOf("Doctolib alerts, from its GitHub releases" to ALERTS_APP_CERTIFICATE),
         title = "Companion app certificates",
-        description = "SHA-256 digests (hex, comma separated) of the signing certificates of the " +
-            "apps allowed to use the service. Set it to the certificate you sign the alerts app with.",
+        description = "Which apps may use the service, by signing certificate. Keep the default for " +
+            "the Doctolib alerts app from https://github.com/smtgpm/doctolib-alerts/releases. Only if " +
+            "you build that app yourself: the SHA-256 digests (hex, comma separated) of your certificates.",
         required = true,
     )
 

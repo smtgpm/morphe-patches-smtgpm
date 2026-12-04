@@ -1,3 +1,15 @@
+## [1.7.1-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.7.1-dev.1...v1.7.1-dev.2) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* Explain the companion app certificates option of the Availability service ([1894dc1](https://github.com/smtgpm/morphe-patches-smtgpm/commit/1894dc1f68c734c876fd419c8512a816eb234a2d))
+
+## [1.7.1-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.7.0...v1.7.1-dev.1) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* Say that the Availability service gives automatic appointment alerts ([4540a79](https://github.com/smtgpm/morphe-patches-smtgpm/commit/4540a797022b75ebf6f977b280c4227ef73d2d21))
+
 ## [1.7.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.6.0...v1.7.0) (2026-12-04)
 
 ### ✨ New Features
