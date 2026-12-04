@@ -1,3 +1,9 @@
+## [1.7.2-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.7.1...v1.7.2-dev.1) (2026-12-04)
+
+### 🐛 Bug Fixes
+
+* Warn that the Availability service uses your Doctolib session ([ee191b4](https://github.com/smtgpm/morphe-patches-smtgpm/commit/ee191b47de8d6aadee25fac63c77387de9e1c16f))
+
 ## [1.7.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.7.0...v1.7.1) (2026-12-04)
 
 ### 🐛 Bug Fixes
