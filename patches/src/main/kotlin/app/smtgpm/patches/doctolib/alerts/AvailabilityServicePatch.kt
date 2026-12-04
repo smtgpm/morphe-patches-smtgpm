@@ -46,7 +46,8 @@ val availabilityServicePatch = bytecodePatch(
     name = "Availability service",
     description = "Automatic alerts when an appointment becomes available: lets the Doctolib alerts " +
         "companion app (https://github.com/smtgpm/doctolib-alerts) check the practitioners you pick for free " +
-        "slots through Doctolib, in the background, and notify you. Install that app to use it.",
+        "slots through Doctolib, in the background, and notify you. Install that app to use it. " +
+        "The checks use your Doctolib session: unknown whether this can affect your account, use at your own risk.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_DOCTOLIB)

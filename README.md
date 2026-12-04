@@ -79,7 +79,8 @@ Details: [docs/tarot.md](docs/tarot.md)
 **Doctolib alerts:** a companion app that notifies you when one of the practitioners you picked has
 a free slot in the period you chose. Patch Doctolib with **Availability service** and install the
 app from its [releases](https://github.com/smtgpm/doctolib-alerts/releases/latest): the app sends
-no request of its own, everything goes through Doctolib. Step-by-step guide:
+no request of its own, everything goes through Doctolib, with your session when you are signed in.
+I have no idea whether this can affect your Doctolib account: use it at your own risk. Step-by-step guide:
 [doctolib-alerts](https://github.com/smtgpm/doctolib-alerts#installation).
 
 Input is the `.apkm` bundle from APKMirror. The patched app no longer updates from the Play Store;
@@ -116,7 +117,11 @@ Details: [docs/doctolib.md](docs/doctolib.md)
 
 ## ⚠️ Disclaimer
 
-Not affiliated with GameDuell, Eryod Soft or the Morphe project. Patching changes the game
-client and may break the game's terms of service. Use at your own risk.
+Not affiliated with GameDuell, Eryod Soft, Doctolib or the Morphe project. Patching changes the
+app and may break its terms of service. Use at your own risk.
+
+With **Availability service**, the Doctolib alerts app makes its checks through your Doctolib
+app, with its session: while you are signed in, they are made as your account. I have no idea
+whether Doctolib can notice them, or whether they can affect your account.
 
 Licensed under the [GNU General Public License v3.0](LICENSE).
