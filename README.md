@@ -63,6 +63,30 @@ Details: [docs/tarot.md](docs/tarot.md)
 
 </details>
 
+<details>
+<summary><img src=".github/assets/icons/doctolib.png" alt="" height="36" align="center">&nbsp; <b>Doctolib</b> · 6 patches</summary>
+
+| Patch | What it does |
+|---|---|
+| Disable analytics and tracking | Turns off Adjust, Datadog, Sentry, Screeb and Doctolib's own analytics, and hides the advertising ID. |
+| Refuse cookies and consent | Refuses all cookies and data sharing purposes automatically, without showing the consent notice. |
+| Disable AI features | Hides the AI assistant chat, its suggestions and its consent screen. |
+| Disable over-the-air updates | Keeps the app's built-in interface code instead of downloading newer code from Doctolib, so the patched app does not change behind your back. |
+| Availability service (off by default) | Lets the [Doctolib alerts](https://github.com/smtgpm/doctolib-alerts) app check for free appointment slots through Doctolib, in the background. |
+| Log network requests (off by default) | For development: writes the app's requests and responses, which contain your personal and health data, to the system log. |
+
+**Doctolib alerts:** a companion app that notifies you when one of the practitioners you picked has
+a free slot in the period you chose. Install its APK from the
+[releases](https://github.com/smtgpm/doctolib-alerts/releases/latest), and patch Doctolib with
+**Availability service**: the app sends no request of its own, everything goes through Doctolib.
+
+Input is the XAPK from APKPure (arm64-v8a). The patched app no longer updates from the Play Store;
+patch a newer version to update.
+
+Details: [docs/doctolib.md](docs/doctolib.md)
+
+</details>
+
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
