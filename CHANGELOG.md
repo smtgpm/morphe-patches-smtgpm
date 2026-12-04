@@ -1,3 +1,15 @@
+## [1.7.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.6.0...v1.7.0) (2026-12-04)
+
+### ✨ New Features
+
+* Availability service for the Doctolib alerts app ([ba90575](https://github.com/smtgpm/morphe-patches-smtgpm/commit/ba9057579748521ce22011c93e0b54245ffe2686))
+* Disable tracking, over-the-air updates and AI features in Doctolib ([96fc510](https://github.com/smtgpm/morphe-patches-smtgpm/commit/96fc510882bfe4ea12af27f599ce42ad391b18b3))
+* Refuse cookies and consent in Doctolib automatically ([b192d80](https://github.com/smtgpm/morphe-patches-smtgpm/commit/b192d801f9b44031d21eb72465f48d80710d3a50))
+
+### 🐛 Bug Fixes
+
+* Take Doctolib from APKMirror ([e554ceb](https://github.com/smtgpm/morphe-patches-smtgpm/commit/e554cebae94142851c17346cf6bfb86785218f37))
+
 ## [1.7.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.6.0...v1.7.0-dev.1) (2026-12-04)
 
 ### ✨ New Features
