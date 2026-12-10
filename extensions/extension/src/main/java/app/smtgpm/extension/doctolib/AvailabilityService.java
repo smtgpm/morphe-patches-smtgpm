@@ -41,7 +41,7 @@ import java.util.Map;
 
 /**
  * Lets a companion app (the slot alert app) run Doctolib's own search and availability requests
- * through the Doctolib app ("Availability service" patch).
+ * through the Doctolib app ("Allow Doctolib assistant" patch).
  *
  * The companion binds to this service with a {@link Messenger} and sends
  * {@link #MSG_REQUEST} messages: {@code id}, {@code method}, {@code path}, for POST {@code body},
