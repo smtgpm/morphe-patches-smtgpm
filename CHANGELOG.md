@@ -1,3 +1,10 @@
+## [1.10.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.9.0...v1.10.0-dev.1) (2026-12-11)
+
+### ✨ New Features
+
+* **Le Monde:** Add patches to remove ads, tracking and the cookie notice ([b70947e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/b70947ed1cd8cef60ff29249e3ecbb420f0cf64b))
+* **WeatherPro:** Add patches to remove ads, tracking, Go Premium promotions and welcome pages ([5f659b5](https://github.com/smtgpm/morphe-patches-smtgpm/commit/5f659b536c53563de988cec3973ed74e9c6b6792))
+
 ## [1.9.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.8.0...v1.9.0) (2026-12-10)
 
 ### ✨ New Features
