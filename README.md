@@ -1,6 +1,6 @@
 # 🧩 smtgpm patches
 
-Patches for card games and Doctolib, for use with [Morphe](https://morphe.software).
+Patches for card games, Doctolib and WeatherPro, for use with [Morphe](https://morphe.software).
 
 <a href="https://morphe.software/add-source?github=smtgpm/morphe-patches-smtgpm">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
@@ -16,6 +16,7 @@ The patched app is signed differently, so **uninstall the original first**.
 | **Belote.com** (GameDuell) | `com.gameduell.mobile.belote` | 2.12.9 (arm64-v8a) | APKMirror `.apkm` |
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
 | **Doctolib** | `fr.doctolib.www` | 5.19.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-19-0-release/) `.apkm` |
+| **WeatherPro** (MeteoGroup) | `com.mg.android` | 5.6.14 | APKMirror `.apkm` |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
@@ -91,6 +92,22 @@ Input is the `.apkm` bundle from APKMirror. The patched app no longer updates fr
 patch a newer version to update.
 
 Details: [docs/doctolib.md](docs/doctolib.md)
+
+</details>
+
+<details>
+<summary><img src=".github/assets/icons/weatherpro.png" alt="" height="36" align="center">&nbsp; <b>WeatherPro</b> · 4 patches</summary>
+
+| Patch | What it does |
+|---|---|
+| Remove ads | Removes the banner and the ad cards, and the consent form that comes with them. |
+| Disable analytics and tracking | Turns off Microsoft Clarity, Firebase Analytics, Crashlytics, Teragence and hides the advertising ID. |
+| Hide Go Premium promotions | Removes the Go Premium page at the end of the welcome pages and the promotion cards of the home screen. |
+| Skip welcome pages | Skips the "Welcome to the brand-new WeatherPro app!" and "Fresh Interface and Modern Maps" pages of the first launch. |
+
+Premium features stay locked. Input is the `.apkm` bundle from APKMirror.
+
+Details: [docs/weatherpro.md](docs/weatherpro.md)
 
 </details>
 
