@@ -1,3 +1,9 @@
+## [1.10.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.10.0-dev.2...v1.10.0-dev.3) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **Le Monde:** Rename "Add archive.is link" to "Add link to read full article under paywalls" ([5a959c6](https://github.com/smtgpm/morphe-patches-smtgpm/commit/5a959c6f774d93cde2448f636073139ddbcd5029))
+
 ## [1.10.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.10.0-dev.1...v1.10.0-dev.2) (2026-12-11)
 
 ### ✨ New Features
