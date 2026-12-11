@@ -21,6 +21,7 @@ the model class (enum `sw7` in 9.30), and an unknown type parses to null and is 
 |---|---|---|---|
 | Remove ads | `lemonde/ad/RemoveAdsPatch.kt` | The `active` constructor parameter of `GoogleAdsConfiguration` and `TeadsConfiguration` (the `outbrain` section) is set to false. In `PolymorphicWithTypeJsonAdapter.fromJson`, the element is passed through `FeedFilter.removeAd` right after its cast to `Map`; ads (`google_ad`, `outbrain`, `teads`, `sponsored_content`) become null, which the next instruction already handles. WebView ad hosts are blocked. | Emulator, fresh install, French edition: no launch ad, home page without "Publicité" or gaps, article without the Outbrain widget (`widgets.outbrain.com` blocked). |
 | Disable analytics and tracking | `lemonde/misc/privacy/DisableTrackingPatch.kt` | `active = false` for Amplitude, AppsFlyer, Piano, Firebase, Forecast and generic analytics. Firebase manifest flags, AppMeasurement components and ad ID permissions removed, WebView tracker hosts blocked (`forecast.lemonde.fr` is blocked in every article). Batch (push), Purchasely, capping and Twipe are left alone. | Emulator: no tracker SDK log lines. |
+| Add archive.is link | `lemonde/layout/ArchiveLinkPatch.kt` | Article pages are built in the app from the configuration's HTML templates (`WebviewTemplate`, keys `content` and `hash`). The constructor's `content` parameter (found by its JSON name) goes through `ArchiveLink.addToTemplate`, which adds a script before `</body>` of the templates that already run scripts (not `share_email`). On a page with a paywall (`#bloc_paywall .paywall-view-more`, the "Voir plus" button), the script adds a "Lire sur archive.is" link under it; a tap opens `https://archive.is/<YYYYMMDD of the tap>/<og:url of the page>` in the browser. | Emulator: paywalled article (Budget 2027, 6820643) shows the button under "Voir plus"; the tap opened `https://archive.is/20261211/https://www.lemonde.fr/politique/article/2026/12/11/...html` in Chrome. Live pages have no "Voir plus" and get no button. |
 | Disable cookie notice | `lemonde/misc/consent/DisableConsentScreenPatch.kt` | `CmpConfiguration` gets `active = false`: no notice and no "Cookie settings" entry. Article pages then report "consent string null" (no consent given). | Emulator, fresh install: home page right after the edition choice. |
 
 ## After an app update
@@ -40,8 +41,13 @@ by its position. A patch that cannot find its target stops with a message naming
      (look at `/aec/v2/free-android-phone/home`) go to `AD_TYPES` in `extension/lemonde/FeedFilter.java`.
    - New SDKs: compare the manifest's components with the patches' lists, and new ad or tracker
      hosts seen in the articles with the lists in `extension/shared/WebBlocker.java`.
-3. Test a fresh install: edition choice, home page (scroll to the end), an article to the bottom,
-   and `adb logcat -s MorpheWebBlocker` for the blocked hosts.
+   - Archive link: the paywall markup is in the article JSON
+     (`/aec/v1/free-android-phone/article/<id>`, `element` HTML): if `#bloc_paywall` or
+     `.paywall-view-more` change, update the selectors in `extension/lemonde/ArchiveLink.java`.
+3. Test a fresh install: edition choice, home page (scroll to the end), a paywalled article to
+   the bottom (archive.is button under "Voir plus"), and `adb logcat -s MorpheWebBlocker` for the
+   blocked hosts. Open an article directly with
+   `adb shell am start -a android.intent.action.VIEW -d lmfr://fr/element/article/<id>`.
 4. Update `VERSION` and `VERSION_CODE` in `lemonde/shared/Constants.kt` and this file.
 
 The shared code is described in [weatherpro.md](weatherpro.md#shared-code).

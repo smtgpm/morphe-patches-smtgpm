@@ -113,12 +113,13 @@ Details: [docs/weatherpro.md](docs/weatherpro.md)
 </details>
 
 <details>
-<summary><img src=".github/assets/icons/lemonde.png" alt="" height="36" align="center">&nbsp; <b>Le Monde</b> · 3 patches</summary>
+<summary><img src=".github/assets/icons/lemonde.png" alt="" height="36" align="center">&nbsp; <b>Le Monde</b> · 4 patches</summary>
 
 | Patch | What it does |
 |---|---|
 | Remove ads | Removes the ads and sponsored content from the home page, the sections and the articles, and the full screen ad at launch. |
 | Disable analytics and tracking | Turns off Amplitude, AppsFlyer, Piano, Firebase Analytics and Le Monde's own tracking, in the app and in the articles, and hides the advertising ID. |
+| Add archive.is link | Adds a button under the paywall of articles for subscribers that opens the article on archive.is. |
 | Disable cookie notice | Never shows the cookie and consent notice. |
 
 Subscriber-only articles stay locked; breaking news notifications still work. Input is the

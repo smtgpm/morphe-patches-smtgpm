@@ -10,6 +10,7 @@ package app.smtgpm.patches.lemonde.shared
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.value.StringEncodedValue
 
@@ -46,34 +47,46 @@ internal object Configuration {
  */
 internal const val POLYMORPHIC_ADAPTER = "Lfr/lemonde/foundation/parsing/PolymorphicWithTypeJsonAdapter;"
 
+/**
+ * An HTML template of the configuration's "templates" section ("content" and "hash"). The app
+ * fills it in with an article's JSON to build the article page shown in a WebView.
+ */
+internal const val WEBVIEW_TEMPLATE = "Lfr/lemonde/foundation/webview/model/WebviewTemplate;"
+
 /** JSON key of the flag that turns a configuration section on. */
 private const val ACTIVE_KEY = "active"
 
+/** A constructor of a JSON model class and the register of one of its parameters. */
+internal class JsonParameter(val constructor: MutableMethod, val type: String, val register: String)
+
 /**
- * Makes every configuration of [type] read as inactive, whatever the server sends: the
- * constructor's parameter annotated with the JSON name "active" is set to false on entry.
- * The parameter is found by that name, so a new parameter order does not matter.
+ * The constructor parameter of [type] annotated with the JSON name [key] (Moshi's
+ * `@Json(name = ...)`; the annotation class is obfuscated, its "name" element is not). The
+ * parameter is found by that name, so a new parameter order does not matter.
  */
-internal fun BytecodePatchContext.forceInactive(type: String) {
-    val (constructor, parameterIndex) = mutableClassDefBy(type).methods
+internal fun BytecodePatchContext.jsonParameter(type: String, key: String): JsonParameter {
+    val (constructor, index) = mutableClassDefBy(type).methods
         .filter { it.name == "<init>" && !AccessFlags.SYNTHETIC.isSet(it.accessFlags) }
         .firstNotNullOfOrNull { method ->
             val index = method.parameters.indexOfFirst { parameter ->
                 parameter.annotations.any { annotation ->
                     annotation.elements.any {
-                        it.name == "name" && (it.value as? StringEncodedValue)?.value == ACTIVE_KEY
+                        it.name == "name" && (it.value as? StringEncodedValue)?.value == key
                     }
                 }
             }
             if (index >= 0) method to index else null
-        } ?: throw PatchException("$type: no constructor parameter for \"$ACTIVE_KEY\"")
+        } ?: throw PatchException("$type: no constructor parameter for \"$key\"")
 
     val parameterTypes = constructor.parameterTypes.map { it.toString() }
-    if (parameterTypes[parameterIndex] != "Z") {
-        throw PatchException("$type: \"$ACTIVE_KEY\" is a ${parameterTypes[parameterIndex]}, not a boolean")
-    }
     // p0 is `this`; long and double parameters take two registers.
-    val register = 1 + parameterTypes.take(parameterIndex).sumOf { if (it == "J" || it == "D") 2L else 1L }
+    val register = 1 + parameterTypes.take(index).sumOf { if (it == "J" || it == "D") 2L else 1L }
+    return JsonParameter(constructor, parameterTypes[index], "p$register")
+}
 
-    constructor.addInstruction(0, "const/4 p$register, 0x0")
+/** Makes every configuration of [type] read as inactive, whatever the server sends. */
+internal fun BytecodePatchContext.forceInactive(type: String) {
+    val active = jsonParameter(type, ACTIVE_KEY)
+    if (active.type != "Z") throw PatchException("$type: \"$ACTIVE_KEY\" is a ${active.type}, not a boolean")
+    active.constructor.addInstruction(0, "const/4 ${active.register}, 0x0")
 }
