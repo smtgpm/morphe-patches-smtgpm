@@ -1,3 +1,9 @@
+## [1.10.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.10.0-dev.1...v1.10.0-dev.2) (2026-12-11)
+
+### ✨ New Features
+
+* **Le Monde:** Add a button to read subscriber articles on archive.is ([8243b40](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8243b40baf498465be4d95a71c79943461e24d61))
+
 ## [1.10.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.9.0...v1.10.0-dev.1) (2026-12-11)
 
 ### ✨ New Features

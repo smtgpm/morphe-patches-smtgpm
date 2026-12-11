@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.0-dev.1** (`dev`) · **24 patches** across **5 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.10.0-dev.2** (`dev`) · **25 patches** across **5 apps** · back to [README](README.md)
 
 ---
 
@@ -54,6 +54,7 @@
 
 | Patch | Details |
 |---|---|
+| **Add archive.is link** | Adds a button under the paywall of articles for subscribers that opens the article on archive.is. |
 | **Disable analytics and tracking** | Turns off Amplitude, AppsFlyer, Piano, Firebase Analytics and Le Monde's own tracking, in the app and in the articles, and hides the advertising ID. |
 | **Disable cookie notice** | Never shows the cookie and consent notice. |
 | **Remove ads** | Removes the ads and sponsored content from the home page, the sections and the articles, and the full screen ad at launch. |

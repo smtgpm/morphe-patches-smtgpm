@@ -1,7 +1,45 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.10.0-dev.1",
+  "version": "1.10.0-dev.2",
   "patches": [
+    {
+      "name": "Add archive.is link",
+      "description": "Adds a button under the paywall of articles for subscribers that opens the article on archive.is.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.lemonde.androidapp",
+          "name": "Le Monde",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": [
+            "336442fd1215ad47bca178808e1da6a875a79bbe1c62f6d5aea6e44ae76d6dff"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.30",
+              "versionCodes": {
+                "ARM64_V8A": 910020240
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "APKM bundle from apkmirror.com."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Untested version."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
     {
       "name": "Allow Doctolib assistant",
       "description": "Lets the Doctolib assistant app (https://github.com/smtgpm/doctolib-alerts) search for appointments and watch for free slots through Doctolib, even while Doctolib is closed, and notify you when one opens up. Does nothing until that app is installed. Its requests use your Doctolib session: unknown whether this can affect your account, use at your own risk.",
