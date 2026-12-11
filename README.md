@@ -1,6 +1,6 @@
 # 🧩 smtgpm patches
 
-Patches for card games, Doctolib and WeatherPro, for use with [Morphe](https://morphe.software).
+Patches for card games, Doctolib, WeatherPro and Le Monde, for use with [Morphe](https://morphe.software).
 
 <a href="https://morphe.software/add-source?github=smtgpm/morphe-patches-smtgpm">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
@@ -17,6 +17,7 @@ The patched app is signed differently, so **uninstall the original first**.
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
 | **Doctolib** | `fr.doctolib.www` | 5.19.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-19-0-release/) `.apkm` |
 | **WeatherPro** (MeteoGroup) | `com.mg.android` | 5.6.14 | APKMirror `.apkm` |
+| **Le Monde** | `com.lemonde.androidapp` | 9.30 (arm64-v8a) | APKMirror `.apkm` |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
@@ -108,6 +109,22 @@ Details: [docs/doctolib.md](docs/doctolib.md)
 Premium features stay locked. Input is the `.apkm` bundle from APKMirror.
 
 Details: [docs/weatherpro.md](docs/weatherpro.md)
+
+</details>
+
+<details>
+<summary><img src=".github/assets/icons/lemonde.png" alt="" height="36" align="center">&nbsp; <b>Le Monde</b> · 3 patches</summary>
+
+| Patch | What it does |
+|---|---|
+| Remove ads | Removes the ads and sponsored content from the home page, the sections and the articles, and the full screen ad at launch. |
+| Disable analytics and tracking | Turns off Amplitude, AppsFlyer, Piano, Firebase Analytics and Le Monde's own tracking, in the app and in the articles, and hides the advertising ID. |
+| Disable cookie notice | Never shows the cookie and consent notice. |
+
+Subscriber-only articles stay locked; breaking news notifications still work. Input is the
+`.apkm` bundle from APKMirror.
+
+Details: [docs/lemonde.md](docs/lemonde.md)
 
 </details>
 
