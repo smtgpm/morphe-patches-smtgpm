@@ -15,7 +15,7 @@ The patched app is signed differently, so **uninstall the original first**.
 |---|---|---|---|
 | **Belote.com** (GameDuell) | `com.gameduell.mobile.belote` | 2.12.9 (arm64-v8a) | APKMirror `.apkm` |
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
-| **Doctolib** | `fr.doctolib.www` | 5.19.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-19-0-release/) `.apkm` |
+| **Doctolib** | `fr.doctolib.www` | 5.21.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-21-0-release/) `.apkm` |
 | **WeatherPro** (MeteoGroup) | `com.mg.android` | 5.6.14 | APKMirror `.apkm` |
 | **Le Monde** | `com.lemonde.androidapp` | 9.30 (arm64-v8a) | APKMirror `.apkm` |
 
@@ -92,7 +92,7 @@ I have no idea whether this can affect your Doctolib account: use it at your own
 Input is the `.apkm` bundle from APKMirror. The patched app no longer updates from the Play Store;
 patch a newer version to update.
 
-Details: [docs/doctolib.md](docs/doctolib.md)
+Details: [docs/doctolib.md](docs/doctolib.md) · New Doctolib version: [docs/UPDATING-doctolib.md](docs/UPDATING-doctolib.md)
 
 </details>
 
