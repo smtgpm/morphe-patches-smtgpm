@@ -132,7 +132,7 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.10.1-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.10.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**25 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.10.1](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.10.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**25 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
