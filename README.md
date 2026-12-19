@@ -131,7 +131,7 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 </details>
 
 <details>
-<summary><b>Balatro</b> (⚠️ AN1 cracked build only) · 5 patches</summary>
+<summary><img src=".github/assets/icons/balatro.png" alt="" height="36" align="center">&nbsp; <b>Balatro</b> (⚠️ AN1 cracked build only) · 5 patches</summary>
 
 > [!CAUTION]
 > **These patches only apply to the [cracked AN1 repack](https://an1.com/7388-balatro-apk.html) of Balatro**, not to the Play Store app:
