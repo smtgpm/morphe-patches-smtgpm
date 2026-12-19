@@ -1,18 +1,10 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.10.1** (`balatro-an1`) · **30 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.11.0-dev.1** (`dev`) · **30 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
 ## Balatro (AN1 build) (com.playstack.balatro.android)
-
-> [!CAUTION]
-> **Only for the cracked AN1 repack of Balatro**, not the Play Store app:
-> `balatro_1.9-an1.com.apk`, version 1.9 (build 48), signed `CN=A1, L=Lazyland, C=RU`,
-> sha256 `1069415b3c419eff2593734df2ed4368979ff6c54298c77e12fcdc01edc819df`.
-> The AN1 build is pirated (Google's anti-piracy protection removed, re-signed by AN1) and comes
-> from an anonymous source; these patches don't change that. Balatro is a paid game: buy it from
-> Playstack on Google Play. See the [security audit](docs/balatro-security-audit.md).
 
 **Supported versions:** `1.9`
 
