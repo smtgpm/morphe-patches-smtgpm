@@ -651,7 +651,7 @@
     },
     {
       "name": "Play offline without Google sign-in",
-      "description": "Disables Google Play Games sign-in and cloud saves (saves stay on the device) and removes the offline warning shown at launch.",
+      "description": "Turns off Google Play Games: no sign-in or Google account prompt at launch, no cloud saves (saves stay on the device). Also removes the offline warning shown at launch.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -939,7 +939,7 @@
     },
     {
       "name": "Sandbox (no network, no permissions)",
-      "description": "Removes the internet permission and all other permissions except vibration, so the app cannot connect to anything. Also turns off the Singular tracker.",
+      "description": "Removes the internet permission and all other permissions except vibration, so the app cannot connect to anything. Also turns off the Singular tracker and the Play Store billing connection.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -1008,7 +1008,7 @@
     },
     {
       "name": "Skip intro animation",
-      "description": "Opens the main menu directly instead of playing the animated logo at launch.",
+      "description": "Opens the main menu directly at launch, without the animated logo and the menu's entrance animation.",
       "default": true,
       "category": null,
       "compatiblePackages": [

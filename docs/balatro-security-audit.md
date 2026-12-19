@@ -15,7 +15,7 @@ tap something.
 | Reference | Play Store Balatro 1.8 split APKs, extracted from a phone |
 | Patches | Remove AN1 additions · Play offline without Google sign-in · Skip intro animation · Fast-forward scoring · Sandbox (no network, no permissions) |
 | Output tested | sha256 `02504e9560af991bfd7515a734cc66c9ec532f6d368f63411fec7351ed22f736` (signed with a local test key, so yours will differ) |
-| Device | Android 14 emulator (x86_64, Google APIs, rooted), with and without network |
+| Device | Android 14 emulator (x86_64, Google APIs, rooted), with and without network; Fairphone 6 (Android 16, LineageOS with microG) for the Play services checks |
 
 ## What was checked
 
@@ -68,9 +68,9 @@ The network test ran with the emulator's network **on**, which is the case that 
 
 | Check | Result |
 |---|---|
-| Package-visibility `<queries>` | Removed: the app cannot see Facebook, Instagram, the Play Store or Play services |
-| Play billing | Connection fails (`BILLING_UNAVAILABLE`, max retries reached) |
-| Play Games services | Connection fails (`unable to connect to service`) |
+| Package-visibility `<queries>` | Removed: the app cannot list Facebook or Instagram. Play services and the Play Store stay visible on phones where they are system apps (or microG), so the two checks below rely on code changes |
+| Play Games | The SDK never starts and no Play Games client is created: no sign-in request reaches Play services, and no account picker appears (checked on the phone with microG) |
+| Play billing | The app never connects to the billing service (checked on the phone: no billing call in Play services' log) |
 | Exported components | Only the launcher activity. The patch made the Play Games shortcut activity and the sign-in revocation service private |
 | Launcher intent data (`file://`, `content://`) | Ignored: the build has `embed=true`, so it never loads a game file another app passes |
 
@@ -78,6 +78,17 @@ The network test ran with the emulator's network **on**, which is the case that 
 
 No crash or `SecurityException` from a fresh install through a played hand with fast-forward.
 Saves are written to the app's private storage.
+
+### Correction (same day)
+
+The first version of this report said Play billing and Play Games were unreachable. That was only
+true on the emulator, which has no Play Games service. On a phone with microG, Play services
+stays visible without `<queries>`. There, the Play Games SDK signed in automatically at launch:
+Play services sent a sign-in request for the phone's Google account to Google, which refused it
+(the re-signed app is not registered), and then showed an account picker. The app itself still
+had no network access; the request went through Play services. Billing connected too, though
+billing was disabled. Both are now cut in the code: the offline patch never starts the Play
+Games SDK, and the sandbox patch never connects to billing.
 
 ## What remains
 
@@ -92,12 +103,13 @@ These are not loopholes in the patches, but they are the limits of the sandbox.
   the only way to get your progress back after a reinstall. Turn off backup for the app in the
   phone's settings if you don't want it.
 - **Calls to system services.** Like every app, the game talks to Android's system services:
-  graphics, sound, input, vibration. Without network permissions and package visibility, none of
-  them can carry data off the phone for it.
+  graphics, sound, input, vibration. Without network permissions, none of them can carry data
+  off the phone for it.
 - **The APK is still AN1's crack.** PairIP is removed and the APK is not signed by Playstack.
   This audit covers what the code does, not where it came from.
-- **Tested on an emulator.** The kernel network block is the same on any Android 10+ phone. The
-  play test (a hand, fast-forward, saves) ran on the emulator only.
+- **Tested on an emulator and one phone.** The kernel network block is the same on any Android
+  10+ phone. The full play test (a hand, fast-forward, saves) ran on the emulator; on the phone,
+  the game was checked up to the start of a run.
 
 ## How the checks were made
 

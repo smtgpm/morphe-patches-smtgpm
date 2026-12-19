@@ -19,9 +19,9 @@ import org.w3c.dom.Element
 private const val ACTIVITY = "Lorg/love2d/android/PlatformActivity;"
 
 /** Permissions kept: haptics, and the app's own signature permission for its receivers. */
-private val KEPT_PERMISSIONS = setOf(
+private fun keptPermissions(packageName: String) = setOf(
     "android.permission.VIBRATE",
-    "$PACKAGE_NAME.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+    "$packageName.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
 )
 
 private val UNEXPORTED_COMPONENTS = setOf(
@@ -30,7 +30,7 @@ private val UNEXPORTED_COMPONENTS = setOf(
 )
 
 /**
- * Removes every requested permission except [KEPT_PERMISSIONS]. Without INTERNET the app's
+ * Removes every requested permission except [keptPermissions]. Without INTERNET the app's
  * process is not in the `inet` group, so the kernel refuses any socket it opens: native code
  * included, whatever library asks. The `<queries>` block goes too, so the app cannot list
  * Facebook, Instagram, the Play Store or Play services: binding to billing and Play Games then
@@ -41,12 +41,12 @@ private val sandboxManifestPatch = resourcePatch {
     execute {
         document("AndroidManifest.xml").use { document ->
             val manifest = document.documentElement
-            if (manifest.getAttribute("package") != PACKAGE_NAME) {
-                throw PatchException("Unexpected package ${manifest.getAttribute("package")}")
-            }
+            val packageName = manifest.getAttribute("package")
+            if (packageName != PACKAGE_NAME) throw PatchException("Unexpected package $packageName")
+            val kept = keptPermissions(packageName)
             val permissions = document.getElementsByTagName("uses-permission")
             val removed = (0 until permissions.length).map { permissions.item(it) as Element }
-                .filter { it.getAttribute("android:name") !in KEPT_PERMISSIONS }
+                .filter { it.getAttribute("android:name") !in kept }
             if (removed.none { it.getAttribute("android:name") == "android.permission.INTERNET" }) {
                 throw PatchException("INTERNET permission not found")
             }
@@ -78,6 +78,9 @@ private val sandboxManifestPatch = resourcePatch {
  * - `PlatformActivity.isInternetAvailable()` returns false: it reads the connectivity service,
  *   which needs the removed ACCESS_NETWORK_STATE permission.
  * - The Singular tracker is not started (`initializeSingular` returns at once).
+ * - The app never connects to the Play Store billing service (`ensureBillingConnected` returns at
+ *   once). Removing `<queries>` does not hide Play services or the Play Store when they are
+ *   system apps (or microG), so the billing connection has to be cut in the code.
  *
  * Needs "Play offline without Google sign-in": the game must not wait for cloud saves.
  */
@@ -85,7 +88,8 @@ private val sandboxManifestPatch = resourcePatch {
 val sandboxPatch = bytecodePatch(
     name = "Sandbox (no network, no permissions)",
     description = "Removes the internet permission and all other permissions except vibration, " +
-        "so the app cannot connect to anything. Also turns off the Singular tracker.",
+        "so the app cannot connect to anything. Also turns off the Singular tracker and the Play Store " +
+        "billing connection.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BALATRO_AN1)
@@ -100,5 +104,11 @@ val sandboxPatch = bytecodePatch(
 
         method("isInternetAvailable", "Z").addInstructions(0, "const/4 v0, 0x0\nreturn v0")
         method("initializeSingular", "V").addInstructions(0, "return-void")
+
+        // Every billing call (ownership refresh at resume, purchases) goes through here first.
+        // Without it the app never binds to the Play Store's billing service.
+        (activity.methods.singleOrNull {
+            it.name == "ensureBillingConnected" && it.parameterTypes.map(CharSequence::toString) == listOf("Ljava/lang/Runnable;")
+        } ?: throw PatchException("ensureBillingConnected not found")).addInstructions(0, "return-void")
     }
 }

@@ -143,6 +143,8 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 > - **The AN1 build is pirated.** AN1 removed Google's anti-piracy protection (PairIP) and
 >   re-signed the game. These patches don't undo that. Balatro is a paid game: buy it from
 >   Playstack on Google Play.
+> - The patches remove any trace of pirated source, and sandboxes the app from anything else 
+>   (no internet acces, no permissions).
 > - **It comes from an anonymous source.** The [security audit](docs/balatro-security-audit.md)
 >   covers this exact file only. Any other download, even with the same name, may contain
 >   something else.
