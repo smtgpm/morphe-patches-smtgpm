@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.11.0-dev.1** (`dev`) · **30 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.11.0** (`main`) · **30 patches** across **6 apps** · back to [README](README.md)
 
 ---
 
