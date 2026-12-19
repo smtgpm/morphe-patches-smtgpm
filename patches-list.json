@@ -58,9 +58,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "5.19.0",
+              "version": "5.21.0",
               "versionCodes": {
-                "ARM64_V8A": 323696
+                "ARM64_V8A": 324585
               },
               "isExperimental": false,
               "minSdk": null,
@@ -184,9 +184,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "5.19.0",
+              "version": "5.21.0",
               "versionCodes": {
-                "ARM64_V8A": 323696
+                "ARM64_V8A": 324585
               },
               "isExperimental": false,
               "minSdk": null,
@@ -298,9 +298,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "5.19.0",
+              "version": "5.21.0",
               "versionCodes": {
-                "ARM64_V8A": 323696
+                "ARM64_V8A": 324585
               },
               "isExperimental": false,
               "minSdk": null,
@@ -448,9 +448,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "5.19.0",
+              "version": "5.21.0",
               "versionCodes": {
-                "ARM64_V8A": 323696
+                "ARM64_V8A": 324585
               },
               "isExperimental": false,
               "minSdk": null,
@@ -462,6 +462,37 @@
               "isExperimental": true,
               "minSdk": null,
               "description": "Untested version."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fast-forward scoring",
+      "description": "Shows a fast-forward button while a played hand is scored. Tapping it jumps to the end of the scoring animation.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.playstack.balatro.android",
+          "name": "Balatro (AN1 build)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#C0392B",
+          "signatures": [
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.9",
+              "versionCodes": {
+                "ARM64_V8A": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "balatro_1.9-an1.com.apk only."
             }
           ]
         }
@@ -560,9 +591,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "5.19.0",
+              "version": "5.21.0",
               "versionCodes": {
-                "ARM64_V8A": 323696
+                "ARM64_V8A": 324585
               },
               "isExperimental": false,
               "minSdk": null,
@@ -619,6 +650,37 @@
       "options": []
     },
     {
+      "name": "Play offline without Google sign-in",
+      "description": "Disables Google Play Games sign-in and cloud saves (saves stay on the device) and removes the offline warning shown at launch.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.playstack.balatro.android",
+          "name": "Balatro (AN1 build)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#C0392B",
+          "signatures": [
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.9",
+              "versionCodes": {
+                "ARM64_V8A": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "balatro_1.9-an1.com.apk only."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Refuse cookies and consent",
       "description": "Refuses all cookies and data sharing purposes automatically, without showing the consent notice.",
       "default": true,
@@ -636,9 +698,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "5.19.0",
+              "version": "5.21.0",
               "versionCodes": {
-                "ARM64_V8A": 323696
+                "ARM64_V8A": 324585
               },
               "isExperimental": false,
               "minSdk": null,
@@ -650,6 +712,37 @@
               "isExperimental": true,
               "minSdk": null,
               "description": "Untested version."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove AN1 additions",
+      "description": "Removes the AN1.com update check, toast and string encryption library.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.playstack.balatro.android",
+          "name": "Balatro (AN1 build)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#C0392B",
+          "signatures": [
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.9",
+              "versionCodes": {
+                "ARM64_V8A": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "balatro_1.9-an1.com.apk only."
             }
           ]
         }
@@ -845,6 +938,37 @@
       "options": []
     },
     {
+      "name": "Sandbox (no network, no permissions)",
+      "description": "Removes the internet permission and all other permissions except vibration, so the app cannot connect to anything. Also turns off the Singular tracker.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.playstack.balatro.android",
+          "name": "Balatro (AN1 build)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#C0392B",
+          "signatures": [
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.9",
+              "versionCodes": {
+                "ARM64_V8A": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "balatro_1.9-an1.com.apk only."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Show win rates at the table",
       "description": "Shows each player's win rate under their name at the table, without opening their profile.",
       "default": true,
@@ -876,6 +1000,37 @@
               "isExperimental": true,
               "minSdk": null,
               "description": "Untested version: patches check every target and stop if one is missing."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip intro animation",
+      "description": "Opens the main menu directly instead of playing the animated logo at launch.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.playstack.balatro.android",
+          "name": "Balatro (AN1 build)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#C0392B",
+          "signatures": [
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.9",
+              "versionCodes": {
+                "ARM64_V8A": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "balatro_1.9-an1.com.apk only."
             }
           ]
         }

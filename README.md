@@ -18,6 +18,7 @@ The patched app is signed differently, so **uninstall the original first**.
 | **Doctolib** | `fr.doctolib.www` | 5.21.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-21-0-release/) `.apkm` |
 | **WeatherPro** (MeteoGroup) | `com.mg.android` | 5.6.14 | APKMirror `.apkm` |
 | **Le Monde** | `com.lemonde.androidapp` | 9.30 (arm64-v8a) | APKMirror `.apkm` |
+| **Balatro** ⚠️ cracked AN1 build only | `com.playstack.balatro.android` | 1.9 (AN1 repack) | Not linked: pirated build, see the warnings below |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
@@ -165,16 +166,22 @@ Details: [docs/balatro.md](docs/balatro.md) · Security audit: [docs/balatro-sec
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.10.0](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.10.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**25 patches** across **5 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.10.0](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.10.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`balatro-an1`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**30 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Belote.com**](PATCHES.md#belotecom-comgameduellmobilebelote) | 9 | `2.12.9` | [`com.gameduell.mobile.belote`](https://play.google.com/store/apps/details?id=com.gameduell.mobile.belote) |
-| 2 | [**Doctolib**](PATCHES.md#doctolib-frdoctolibwww) | 6 | `5.19.0` | [`fr.doctolib.www`](https://play.google.com/store/apps/details?id=fr.doctolib.www) |
-| 3 | [**French Tarot**](PATCHES.md#french-tarot-comeryodsoftandroidcardstarotlite) | 2 | `3.3.2` | [`com.eryodsoft.android.cards.tarot.lite`](https://play.google.com/store/apps/details?id=com.eryodsoft.android.cards.tarot.lite) |
-| 4 | [**Le Monde**](PATCHES.md#le-monde-comlemondeandroidapp) | 4 | `9.30` | [`com.lemonde.androidapp`](https://play.google.com/store/apps/details?id=com.lemonde.androidapp) |
-| 5 | [**WeatherPro**](PATCHES.md#weatherpro-commgandroid) | 4 | `5.6.14` | [`com.mg.android`](https://play.google.com/store/apps/details?id=com.mg.android) |
+| 1 | [**Balatro (AN1 build)**](PATCHES.md#balatro-an1-build-complaystackbalatroandroid) | 5 | `1.9` | [`com.playstack.balatro.android`](https://play.google.com/store/apps/details?id=com.playstack.balatro.android) |
+| 2 | [**Belote.com**](PATCHES.md#belotecom-comgameduellmobilebelote) | 9 | `2.12.9` | [`com.gameduell.mobile.belote`](https://play.google.com/store/apps/details?id=com.gameduell.mobile.belote) |
+| 3 | [**Doctolib**](PATCHES.md#doctolib-frdoctolibwww) | 6 | `5.21.0` | [`fr.doctolib.www`](https://play.google.com/store/apps/details?id=fr.doctolib.www) |
+| 4 | [**French Tarot**](PATCHES.md#french-tarot-comeryodsoftandroidcardstarotlite) | 2 | `3.3.2` | [`com.eryodsoft.android.cards.tarot.lite`](https://play.google.com/store/apps/details?id=com.eryodsoft.android.cards.tarot.lite) |
+| 5 | [**Le Monde**](PATCHES.md#le-monde-comlemondeandroidapp) | 4 | `9.30` | [`com.lemonde.androidapp`](https://play.google.com/store/apps/details?id=com.lemonde.androidapp) |
+| 6 | [**WeatherPro**](PATCHES.md#weatherpro-commgandroid) | 4 | `5.6.14` | [`com.mg.android`](https://play.google.com/store/apps/details?id=com.mg.android) |
 <!-- PATCHES_END -->
+
+> [!CAUTION]
+> **Balatro: only the cracked AN1 repack** (`balatro_1.9-an1.com.apk`, sha256 `1069415b…c0df`), not
+> the Play Store app the package link points to. The AN1 build is pirated and comes from an
+> anonymous source: read the [warnings](#-patched-apps) in the Balatro section first.
 
 <details>
 <summary><b>🛠️ Building and releases</b></summary>
