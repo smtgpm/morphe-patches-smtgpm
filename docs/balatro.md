@@ -78,5 +78,5 @@ Tested with the emulator online: process groups `9997 20195 50195` (no 3003 `ine
 socket is refused by the kernel), no SecurityException or crash after a minute of play.
 
 The sandbox patch also makes the two exported Play Games components (shortcut activity,
-revocation service) private. Full audit and re-runnable checks:
-[balatro-security-audit.md](balatro-security-audit.md), `tools/audit_balatro_an1.py`.
+revocation service) private. Security audit of the patched APK:
+[balatro-security-audit.md](balatro-security-audit.md).

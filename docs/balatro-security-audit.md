@@ -1,8 +1,7 @@
 # Balatro (AN1 build): security audit of the patched APK
 
 Audit of `balatro_1.9-an1.com.apk` after the five Balatro patches of this branch, run on
-2026-12-19. Re-run it with [tools/audit_balatro_an1.py](../tools/audit_balatro_an1.py) after any
-change to the patches or a new AN1 build (see [Re-running](#re-running)).
+2026-12-19. Each check was run once by hand, on the APK file and on an emulator.
 
 **Verdict.** None of AN1's additions can run, and the app cannot reach the network. All 35 checks
 pass. Android's kernel refuses every internet socket from the app, whatever code asks for it:
@@ -100,21 +99,11 @@ These are not loopholes in the patches, but they are the limits of the sandbox.
 - **Tested on an emulator.** The kernel network block is the same on any Android 10+ phone. The
   play test (a hand, fast-forward, saves) ran on the emulator only.
 
-## Re-running
+## How the checks were made
 
-```bash
-python3 -I tools/audit_balatro_an1.py PATCHED.apk \
-    --reference /path/to/balatro-1.8-playstore \
-    --serial emulator-5554
-```
-
-- `--reference` adds the comparison with the Play Store build.
-- `--serial` installs and runs the APK on a rooted test device or emulator. It uninstalls any
-  Balatro already there, with its data, so never point it at your own phone.
-- The script exits with 1 if any check fails.
-- It needs `apktool`, `readelf` and `nm` (binutils), and `adb` for `--serial`.
-
-**Negative control.** On the unpatched AN1 APK the same script fails 12 of its 24 static checks:
-permissions, queries, exported components, the decryptor library and its callers, the update
-checker, the pop-up, the online check, Singular and AN1's added library. So the checks do detect
-what they look for.
+- **Negative control.** The same checks were run on the unpatched AN1 APK. 12 of the 24 checks
+  on the APK file failed there: permissions, queries, exported components, the decryptor library
+  and its callers, the update checker, the pop-up, the online check, Singular and AN1's added
+  library. So the checks do detect what they look for.
+- **Tools.** `apktool` decoded the manifest and code, `readelf` and `nm` listed what the native
+  libraries link and import, and `adb` ran the emulator checks with root access.
