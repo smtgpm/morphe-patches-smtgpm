@@ -130,7 +130,25 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 </details>
 
 <details>
-<summary><b>Balatro</b> (AN1 build, local branch only) · 5 patches</summary>
+<summary><b>Balatro</b> (⚠️ AN1 cracked build only) · 5 patches</summary>
+
+> [!CAUTION]
+> **These patches only apply to the cracked AN1 repack of Balatro**, not to the Play Store app:
+> `balatro_1.9-an1.com.apk`, version 1.9 (build 48), signed `CN=A1, L=Lazyland, C=RU`,
+> sha256 `1069415b3c419eff2593734df2ed4368979ff6c54298c77e12fcdc01edc819df`.
+> No other file has been checked.
+
+> [!WARNING]
+> - **The AN1 build is pirated.** AN1 removed Google's anti-piracy protection (PairIP) and
+>   re-signed the game. These patches don't undo that. Balatro is a paid game: buy it from
+>   Playstack on Google Play.
+> - **It comes from an anonymous source.** The [security audit](docs/balatro-security-audit.md)
+>   covers this exact file only. Any other download, even with the same name, may contain
+>   something else.
+> - **Your progress doesn't carry over.** The patched game never uses Google sign-in or cloud
+>   saves. Saves exist only on the phone, and uninstalling the Play Store version to install
+>   this one deletes its local data.
+> - **No support.** These patches are not part of any release and won't be.
 
 | Patch | What it does |
 |---|---|
