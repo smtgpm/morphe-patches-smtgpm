@@ -129,6 +129,21 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 
 </details>
 
+<details>
+<summary><b>Balatro</b> (AN1 build, local branch only) · 5 patches</summary>
+
+| Patch | What it does |
+|---|---|
+| Remove AN1 additions | Removes AN1's update checker, pop-up and string encryption. |
+| Play offline without Google sign-in | No Play Games sign-in or cloud saves; saves stay on the phone. |
+| Skip intro animation | Opens straight on the main menu. |
+| Fast-forward scoring | A button that skips to the end of the scoring animation. |
+| Sandbox (no network, no permissions) | Removes every permission but vibration, so the app cannot connect to anything. |
+
+Details: [docs/balatro.md](docs/balatro.md) · Security audit: [docs/balatro-security-audit.md](docs/balatro-security-audit.md)
+
+</details>
+
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
