@@ -166,7 +166,7 @@ Details: [docs/balatro.md](docs/balatro.md) · Security audit: [docs/balatro-sec
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.10.0](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.10.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`balatro-an1`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**30 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.10.1](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.10.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`balatro-an1`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**30 patches** across **6 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
