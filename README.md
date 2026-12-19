@@ -18,7 +18,7 @@ The patched app is signed differently, so **uninstall the original first**.
 | **Doctolib** | `fr.doctolib.www` | 5.21.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-21-0-release/) `.apkm` |
 | **WeatherPro** (MeteoGroup) | `com.mg.android` | 5.6.14 | APKMirror `.apkm` |
 | **Le Monde** | `com.lemonde.androidapp` | 9.30 (arm64-v8a) | APKMirror `.apkm` |
-| **Balatro** ⚠️ cracked AN1 build only | `com.playstack.balatro.android` | 1.9 (AN1 repack) | [pirated build](https://an1.com/7388-balatro-apk.html), see the warnings below |
+| **Balatro** ⚠️ cracked AN1 build only | `com.playstack.balatro.android` | 1.9 (AN1 repack) | [pirated build](https://an1.com/7388-balatro-apk.html), see the warnings below. Patches make apk safe, see [security audit](docs/balatro-security-audit.md) |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
