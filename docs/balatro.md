@@ -70,9 +70,34 @@ revocation service) private. Security audit of the patched APK:
 menu when `G.SETTINGS.skip_splash == 'Yes'`, a setting with no option in the UI. The check becomes
 `if true`. (The `splashVideo` path in main.lua only runs on Apple Arcade builds.)
 
-## Fast-forward scoring
+## In-game mods
 
-`layout/SpeedPatches.kt` + `resources/balatro/fast_forward.lua`, appended to assets/main.lua.
+Open Settings → Mods. Tap a blue (off) or green (on) entry for its description and controls.
+The game saves each choice independently. Installing the catalog leaves all mods off by default.
+
+| Mod | Behavior |
+|---|---|
+| LastHand | Mark first and last hands and optionally the first discard. |
+| Fast-forward scoring | Tap the blue arrows during scoring. |
+| Faster Cash Out | Run round evaluation at four times the selected speed. |
+| Faster Planet Cards | Apply the hand upgrade without the long animation. |
+| Always Show Seed | Show the seed and Copy button in the run options. |
+| System Clock | Show local time during play. |
+| Choose First Shop Joker | Select an unlocked Joker before starting a run. Tutorial and banned-card rules take precedence. |
+| Lock the Deal | Tap a main-row price. Green prices stay through rerolls and subsequent shops until purchased or released. |
+| Uncap Hermit | Double positive cash without the usual cap. |
+| Easier Wheel of Fortune | Choose base odds from 1 in 4 to guaranteed. |
+| Handy | Double-tap to buy, use, select from packs or highlight matching ranks. Double-tap Joker sales require a separate opt-in. |
+| Easy Mode | Adjust starting money, hands, discards and slots before deck, stake and challenge modifiers. |
+
+Settings for new runs do not rewrite existing runs. Disabling a mod does not undo purchases,
+awarded money or other completed actions. Disabling Lock the Deal releases its holds.
+
+Run the standalone checks from `patches/` with `lua src/test/lua/balatro/catalog.lua`.
+
+### Fast-forward scoring
+
+`layout/ModsPatch.kt` appends `resources/balatro/fast_forward.lua` to `assets/main.lua`.
 While `G.STATE == HAND_PLAYED` in a run, `love.draw` draws a blue ▶▶ button at the right edge
 (screen space, after `G:draw()`). The controller is locked during scoring (`interrupt.focus`), so
 `love.mousepressed` hit-tests the button itself and swallows that press and its release. Once
