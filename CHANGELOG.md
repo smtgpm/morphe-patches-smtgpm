@@ -1,3 +1,33 @@
+## [1.12.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.11.0...v1.12.0) (2026-12-24)
+
+### ✨ New Features
+
+* **Balatro:** Move scoring fast-forward into a configurable in-game mod catalog ([89d0bd3](https://github.com/smtgpm/morphe-patches-smtgpm/commit/89d0bd3d4bfd17e9deef01a06169b74b798f94c8))
+
+### 🐛 Bug Fixes
+
+* **Balatro:** Return to the mod catalog with the settings Back button ([c4d605f](https://github.com/smtgpm/morphe-patches-smtgpm/commit/c4d605ff64456e966bf059d1b428ccc32c3876de))
+
+## [1.11.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.10.1...v1.11.0) (2026-12-19)
+
+### ✨ New Features
+
+* **Balatro:** Clean, offline and sandboxed AN1 build ([d384ce9](https://github.com/smtgpm/morphe-patches-smtgpm/commit/d384ce9f52859879abe2a4a96c5a1dea331a07e3))
+
+### 🐛 Bug Fixes
+
+* **Balatro:** No Google account prompt, no billing connection, no menu intro ([4ab42db](https://github.com/smtgpm/morphe-patches-smtgpm/commit/4ab42dbcd1f7232dc85e1747d72f7ee07e26f6c9))
+
+## [1.11.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.10.1...v1.11.0-dev.1) (2026-12-19)
+
+### ✨ New Features
+
+* **Balatro:** Clean, offline and sandboxed AN1 build ([d384ce9](https://github.com/smtgpm/morphe-patches-smtgpm/commit/d384ce9f52859879abe2a4a96c5a1dea331a07e3))
+
+### 🐛 Bug Fixes
+
+* **Balatro:** No Google account prompt, no billing connection, no menu intro ([4ab42db](https://github.com/smtgpm/morphe-patches-smtgpm/commit/4ab42dbcd1f7232dc85e1747d72f7ee07e26f6c9))
+
 ## [1.10.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.10.0...v1.10.1) (2026-12-14)
 
 ### 🐛 Bug Fixes
