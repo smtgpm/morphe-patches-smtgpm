@@ -42,3 +42,7 @@ Keep the content patch installed until you finish a Pocket Grove run. Continuing
 
 Changing the pack setting creates a backup of the current profile and last checkpoint.
 Without the Saves tab, the backup is local to the app (`morphe-content-<profile>.jkr`) and has no in-game restore button.
+
+## Pokermon
+
+The [experimental Pokermon build](../tools/pokermon/README.md) runs separately from this catalog and requires a local build with the game and mod archives.
