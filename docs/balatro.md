@@ -18,7 +18,7 @@ Game Lua/assets are byte-identical to the Play Store 1.8.
 
 ## Patch
 
-`misc/an1/RemoveAn1Patch.kt`, "Remove AN1 additions":
+`misc/an1/RemoveAn1Patch.kt`, "Clear all AN1 Repack additions":
 
 - raw resource patch reads the string table from `libaaaaaaaa.so`, then deletes the library;
 - every void method of the update-check class and the toast method return at once;
@@ -27,7 +27,9 @@ Game Lua/assets are byte-identical to the Play Store 1.8.
 Tested 2026-12-19 on the BeloteTest emulator: main menu reached, no AN1 prefs created, no
 `d4` call left, `libaaaaaaaa.so` gone from the APK.
 
-## Play offline without Google sign-in
+## Offline sandbox
+
+### Local saves without Google sign-in
 
 `misc/offline/PlayOfflinePatch.kt`:
 
@@ -45,6 +47,22 @@ as in the unpatched build.
 
 Tested 2026-12-19 on the emulator in airplane mode and online: no warning, no sign-in call,
 saves written to `files/`, run resumed after force-stop.
+
+### Network and permissions
+
+`misc/sandbox/SandboxPatch.kt` (includes the local saves changes above):
+
+- manifest: all `uses-permission` removed except VIBRATE and the app's own
+  `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; `<queries>` removed;
+- `isInternetAvailable()` returns false (it needs ACCESS_NETWORK_STATE);
+- `initializeSingular()` returns at once.
+
+Tested with the emulator online: process groups `9997 20195 50195` (no 3003 `inet`, so every
+socket is refused by the kernel), no SecurityException or crash after a minute of play.
+
+The sandbox patch also makes the two exported Play Games components (shortcut activity,
+revocation service) private. Security audit of the patched APK:
+[balatro-security-audit.md](balatro-security-audit.md).
 
 ## Skip intro animation
 
@@ -64,19 +82,3 @@ until the state leaves HAND_PLAYED (DRAW_TO_HAND or NEW_ROUND). The events thems
 score, money and joker effects are those of the normal sequence.
 
 Tested: pair of 9s → 56, high card K → 15, scoring done within ~1 s of the tap, button gone after.
-
-## Sandbox (no network, no permissions)
-
-`misc/sandbox/SandboxPatch.kt` (depends on the offline patch):
-
-- manifest: all `uses-permission` removed except VIBRATE and the app's own
-  `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; `<queries>` removed;
-- `isInternetAvailable()` returns false (it needs ACCESS_NETWORK_STATE);
-- `initializeSingular()` returns at once.
-
-Tested with the emulator online: process groups `9997 20195 50195` (no 3003 `inet`, so every
-socket is refused by the kernel), no SecurityException or crash after a minute of play.
-
-The sandbox patch also makes the two exported Play Games components (shortcut activity,
-revocation service) private. Security audit of the patched APK:
-[balatro-security-audit.md](balatro-security-audit.md).
