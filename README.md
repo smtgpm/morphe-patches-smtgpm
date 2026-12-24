@@ -157,7 +157,7 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 | Clear all AN1 Repack additions | Removes AN1's update checker, pop-up and string encryption. |
 | Offline sandbox | Disables Google sign-in, cloud saves, network access, tracking and billing. Saves stay on the phone. |
 | Skip intro animation | Opens straight on the main menu. |
-| In-game mods | Open Settings → Mods to configure [all 12 mods](docs/balatro-mods.md) independently. |
+| In-game mods | Open Settings → Mods to configure [12 mods and the Pocket Grove content pack](docs/balatro-mods.md). |
 
 Details: [docs/balatro.md](docs/balatro.md) · Security audit: [docs/balatro-security-audit.md](docs/balatro-security-audit.md)
 
