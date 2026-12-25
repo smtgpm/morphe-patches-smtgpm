@@ -76,7 +76,18 @@ def target_path(name):
     return 'engine/event.lua' if name == 'event.lua' else name
 
 
-def compile_rules(game, mods, dest, report):
+def prepare(name, source):
+    if name == 'card.lua' and 'G.MORPHE_CONTENT' in source:
+        # Keep the Grove branch ahead of the Steamodded booster factory.
+        source = source.replace("elseif self.ability.name:find('Arcana') then",
+                                "end\n        if self.ability.name:find('Arcana') then")
+    if name == 'functions/UI_definitions.lua':
+        icon = "{n=G.UIT.O, config={object = temp_blind, focus_with_object = true}}"
+        source = source.replace("G.UIDEF.morphe_icon(" + icon + ", v, 'blinds')", icon)
+    return source
+
+
+def compile_rules(game, mods, dest, report, catalog):
     manifests = []
     for path in sorted(mods.namelist()):
         if re.fullmatch('Mods/[^/]+/lovely/[^/]+[.]toml', path):
@@ -104,7 +115,7 @@ def compile_rules(game, mods, dest, report):
                 target = target_path(rule['target'])
                 if target not in files:
                     data = mods.read(target) if target.startswith('Mods/') else game.read('assets/' + target)
-                    files[target] = data.decode().replace('\r\n', '\n')
+                    files[target] = prepare(target, data.decode().replace('\r\n', '\n'))
                 if kind == 'copy':
                     body = '\n'.join(mods.read(folder + '/' + src).decode() for src in rule['sources'])
                     parts = [files[target], body]
@@ -121,12 +132,44 @@ def compile_rules(game, mods, dest, report):
     for name, _, eager in modules:
         if eager:
             boot += f'require("{name}")\n'
-    files['main.lua'] = boot + files['main.lua']
+    if not catalog:
+        files['main.lua'] = boot + files['main.lua']
+        write_assets(files, mods, dest, 'assets/')
+        return
+
+    def script(name):
+        return Path(__file__).with_name(name + '.lua').read_text()
+
+    profile = script('profile')
+    switch = script('switch')
+    files['engine/load_manager.lua'] = game.read('assets/engine/load_manager.lua').decode()
+    for name in ['engine/load_manager.lua', 'engine/save_manager.lua', 'main.lua']:
+        anchor = 'require "engine/string_packer"'
+        files[name] = files[name].replace(anchor, anchor + '\n' + profile, 1)
+    for name in sorted(files):
+        if name.endswith('.lua') and name != 'main.lua' and not name.startswith('Mods/'):
+            if name.endswith('_manager.lua'):
+                files['game.lua'] = files['game.lua'].replace("newThread('" + name, "newThread('morphe-poke/" + name)
+            else:
+                boot += f'package.preload["{name[:-4]}"] = assert(love.filesystem.load("morphe-poke/{name}"))\n'
+    files['main.lua'] = boot + files['main.lua'] + '\n' + switch
+    original = game.read('assets/main.lua').decode()
+    dest.writestr('assets/main.lua', script('boot') + '\n' + original + '\n' + switch)
+    write_assets(files, mods, dest, 'assets/morphe-poke/')
+    # Preserve the clone manifest, native libraries and Morphe patches. Sign after alignment.
+    for info in game.infolist():
+        if info.filename == 'assets/main.lua' or info.filename.startswith('META-INF/'):
+            continue
+        dest.writestr(info, game.read(info))
+
+
+def write_assets(files, mods, dest, game_prefix):
     for name in sorted(set(mods.namelist()) | files.keys()):
         raw = files[name].encode() if name in files else mods.read(name)
         data = android_asset('assets/' + name, raw)
         if data is not None:
-            dest.writestr('assets/' + name, data)
+            prefix = 'assets/' if name.startswith('Mods/') else game_prefix
+            dest.writestr(prefix + name, data)
 
 
 def android_asset(name, data):
@@ -134,7 +177,7 @@ def android_asset(name, data):
     if name == 'assets/Mods/Steamodded/src/ui.lua':
         data = data.replace(b'menu.nodes[1].nodes[1]', b'menu.nodes[1].nodes[2]')
         anchor = b'    gameMainMenuRef(self, change_context)'
-        data = data.replace(anchor, anchor + b'\n    if not G.title_top then return end')
+        data = data.replace(anchor, anchor + b'\n    if not G.title_top then return end\n    love.filesystem.remove("morphe-pokermon.loading")')
     if name == 'assets/Mods/Steamodded/src/utils.lua':
         start = data.index(b'    if not love.filesystem.getInfo(G.SETTINGS.profile')
         end = data.index(b'    meta.unlocked', start)
@@ -142,16 +185,57 @@ def android_asset(name, data):
     if name == 'assets/Mods/Pokermon/manifest.json':
         # Thunderstore metadata. Steamodded reads Pokermon.json.
         return None
+    if name == 'assets/engine/load_manager.lua':
+        # The Android platform callbacks otherwise bypass the profile subdirectory.
+        data = data.replace(b'love.platform.loadGameFile(request.file)',
+                            b'load_callback(request.file, FOS.Success, nil, love.mod_filesystem.read(request.file))')
+    if name == 'assets/engine/save_manager.lua':
+        data = data.replace(b'love.platform.saveGameFile(_file, compress_table_to_string(_contents))',
+                            b'assert(love.mod_filesystem.write(_file, compress_table_to_string(_contents)))\n'
+                            b'    save_callback(_file, FOS.Success)')
+    if name == 'assets/Mods/Pokermon/pokermon.lua':
+        anchor = b'pokermon_config = SMODS.current_mod.config'
+        data = data.replace(anchor, anchor + b"""
+local choices = G.SETTINGS.morphe_mods and G.SETTINGS.morphe_mods.pokermon
+if choices then
+    for _, key in ipairs{'pokemon_only', 'hazards_on', 'unlimited_energy'} do
+        if choices[key] ~= nil then pokermon_config[key] = choices[key] end
+    end
+end
+""", 1)
+    if name == 'assets/functions/UI_definitions.lua':
+        icon = b'{ n = G.UIT.O, config = { object = temp_blind, focus_with_object = true } }'
+        if b'G.UIDEF.morphe_icon' in data:
+            data = data.replace(icon, b'G.UIDEF.morphe_icon(' + icon + b", v, 'blinds')")
     if name == 'assets/globals.lua':
         data = data.replace(b'self.F_SOUND_THREAD = false', b'self.F_SOUND_THREAD = true')
     if name == 'assets/Mods/Steamodded/src/preflight/logging.lua':
         data = data.replace(b'\ninitializeSocketConnection()', b'').replace(
             b'sendDebugMessage("Steamodded Debug Socket started !", "DebugConsole")', b'')
     if name == 'assets/Mods/Steamodded/src/game_object.lua':
+        lazy = Path(__file__).with_name('atlas.lua').read_bytes()
+        anchor = b'local atlas_table_map = {'
+        data = data.replace(anchor, lazy + b'\n    ' + anchor, 1)
+        data = data.replace(b'local texture_scaling = G.SETTINGS.GRAPHICS.texture_scaling',
+                            b'local texture_scaling = 1')
+        anchor = b'local file_data = NFS.newFileData(self.full_path)'
+        data = data.replace(anchor, b"""if self.full_path:find('Mods/Pokermon/assets/1x/', 1, true) then
+                self.mobile = self.mobile or mobile_atlas(self)
+                G[atlas_table_map[self.atlas_table]][self.key_noloc or self.key] = self.mobile
+                return
+            end
+            """ + anchor, 1)
+        # Recomputing dimensions during profile refresh would decode every sheet.
+        data = data.replace(b'atlas.columns = atlas.image:getWidth() / atlas.px',
+                            b'if not atlas.mobile then atlas.columns = atlas.image:getWidth() / atlas.px')
+        data = data.replace(b'atlas.rows = atlas.image:getHeight() / atlas.py',
+                            b'atlas.rows = atlas.image:getHeight() / atlas.py end')
         for axis in (b'x', b'y'):
             expr = b'c.' + axis + b' < 0 || c.' + axis + b' > 1'
             data = data.replace(expr, expr.replace(b'< 0', b'< 0.0') + b'.0')
     if name == 'assets/game.lua':
+        data = data.replace(b'self.SETTINGS.GRAPHICS.texture_scaling = self.SETTINGS.GRAPHICS.texture_scaling or 2',
+                            b'self.SETTINGS.GRAPHICS.texture_scaling = 1')
         # Applying the overlay replaces game.lua, so retain the sandbox's offline behavior.
         data = data.replace(b'if not G.offline_warned and love.platform and love.platform.isOffline then',
                             b'if false then -- Morphe: no offline warning')
@@ -186,12 +270,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('apk', type=Path, help='AN1 1.9 APK')
     parser.add_argument('mods', type=Path, help='Directory containing the two mod ZIPs')
-    parser.add_argument('output', type=Path, help='Private overlay ZIP for Morphe')
+    parser.add_argument('output', type=Path, help='Unsigned catalog APK or standalone overlay ZIP')
     args = parser.parse_args()
     if args.output.with_suffix(".rules.csv").exists():
         parser.error("Choose an unused report path")
-    if args.output.suffix != '.zip' or args.output.exists():
-        parser.error('Choose a new .zip file')
+    if args.output.suffix not in ('.zip', '.apk') or args.output.exists():
+        parser.error('Choose a new .apk or .zip file')
     with TemporaryDirectory(dir=args.output.parent) as temp:
         data = Path(temp) / 'data.zip'
         output = Path(temp) / 'overlay.zip'
@@ -203,7 +287,15 @@ def main():
             with report.open('w', newline='') as stream:
                 writer = csv.writer(stream)
                 writer.writerow(['manifest', 'number', 'kind', 'target', 'matches', 'times'])
-                compile_rules(game, mods, dest, writer)
+                catalog = args.output.suffix == '.apk'
+                if catalog:
+                    if 'assets/morphe-poke/main.lua' in game.namelist():
+                        parser.error('Use the base Morphe build before Pokermon was added')
+                    if b'morphe-pokermon.enabled' not in game.read('assets/main.lua'):
+                        parser.error('Apply the updated In-game mods patch first')
+                    if b'morphe_saves' not in game.read('assets/functions/UI_definitions.lua'):
+                        parser.error('Apply Export and import saves for the Android reload bridge')
+                compile_rules(game, mods, dest, writer, catalog)
         report.replace(args.output.with_suffix('.rules.csv'))
         output.replace(args.output)
 

@@ -1,39 +1,54 @@
 # Pokermon for Balatro AN1 1.9
 
-This experimental build runs Pokermon 3.9.2-1221a with Steamodded 26.1223.0.
-Use a separate test installation with its own saves. Switching content can make a run impossible to resume.
+## Settings
 
-## Local build
+Open **Settings → Mods → Cards & packs → Pokermon** in a build that includes the pack.
+Enable it and back out of Options at the main menu. The Android app relaunches automatically.
+During a run the change waits for the next launch. A failed startup returns to the normal catalog on the next launch.
 
-Use Python 3.11 or newer. Put the trusted upstream archives in the same folder.
-Keep the filenames `Pokermon-main.zip` and `smods-26.1223.0.zip`.
-The compiler reads the original AN1 APK and applies the supplied manifests to a private copy of its assets.
-It uses no desktop Lovely binary.
+The two modes share settings. Each has its own three profiles, collection progress and checkpoints.
+Switch back to resume a run in its original mode. Import backups in the mode where they were made.
+Export important saves before testing.
+
+| Switch | Effect |
+|---|---|
+| Pokermon Jokers only | Turn off to allow ordinary Jokers in the pool too. |
+| Hazard Jokers | Include Pokermon Jokers with the hazard attribute. |
+| Unlimited Energy | Remove the Energy cap. This also affects Energy voucher availability. |
+
+Use the title-screen Mods menu for upstream Pokermon options such as generation selection.
+
+## Build the combined clone
+
+Use Python 3.11 or newer. Supply trusted copies of Pokermon 3.9.2-1221a and Steamodded 26.1223.0
+as `Pokermon-main.zip` and `smods-26.1223.0.zip` in the same folder.
+The compiler applies the supplied Lovely rules locally. No Linux injector is needed.
+
+Start with an offline AN1 1.9 clone patched with the updated **In-game mods** and
+**Export and import saves** patches from the general Morphe branch. The latter provides the
+Android reload bridge. Include **Individual unlock buttons** if desired.
+Run the following before final APK alignment and signing.
 
 ```sh
-python3 tools/pokermon/build.py /path/to/balatro_1.9-an1.com.apk /path/to/balatroMods /tmp/pokermon.zip
+python3 tools/pokermon/build.py /path/to/morphe-clone.apk /path/to/balatroMods /tmp/catalog.apk
 python3 -m unittest discover -s tools/pokermon
-./gradlew :patches:buildAndroid
+(cd tools/pokermon && texlua tests.lua)
 ```
 
-On the same computer, select **Pokermon (experimental)** in Morphe and set **Compiled Pokermon ZIP**
-to the absolute output path. Disable **In-game mods** and **Skip intro animation**.
-The standalone build skips the splash and depends on **Offline sandbox** and **Clear all AN1 Repack additions**.
-The patch does not change the app ID. Use a separate clone for testing.
+The output is unsigned and preserves the input package ID. Align it and sign it with your clone key.
+Keep builds private because they contain game files and executable mod code. Preserve upstream licenses.
+Once installed, switching modes requires no further patching.
 
-Keep the generated ZIP private. It contains executable mod code, game scripts and mod assets.
-Only load trusted inputs. Keep the upstream license and credits files with the mods.
+## Standalone overlay
+
+For the separate **Pokermon (experimental)** patch, pass the original AN1 APK as input and a new `.zip` output path instead. Select that ZIP in Morphe and disable **In-game mods** and **Skip intro animation** for this variant. It does not provide catalog switching.
 
 ## Compatibility
 
-The compiler targets these releases only. The adjacent rules CSV lists match counts before limits.
-The Android adapter uses LÖVE's filesystem and supplies a subset of the Lovely 0.9 API.
-It cannot reload patches at runtime. Rebuild to change mods.
-This build does not include Pocket Grove, the normal Morphe catalog or the unlock and manual backup controls.
-
-The test build had 50 unmatched rules out of 1,147, including three Pokermon patterns.
-The shiny shader used a fallback on the Android emulator. A successful launch does not verify every card,
-save migration, shader or mod setting.
+This experimental adapter supports a subset of the Lovely 0.9 API. Its rules CSV lists match counts before limits.
+The combined test build had 61 unmatched rules out of 1,147. One shiny shader fell back on the emulator.
+The first-run tutorial can start a new game directly until completed. Individual cards and all mod combinations
+have not been exhaustively tested.
 
 ## Credits
 

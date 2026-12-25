@@ -158,7 +158,7 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 | Offline sandbox | Disables Google sign-in, cloud saves, network access, tracking and billing. Saves stay on the phone. |
 | Skip intro animation | Opens straight on the main menu. |
 | In-game mods | Open Settings → Mods to configure [12 mods and the Pocket Grove content pack](docs/balatro-mods.md). |
-| Pokermon (experimental) | [Build a standalone Pokermon installation](tools/pokermon/README.md) with Steamodded and your local mod archives. |
+| Pokermon (experimental) | [Build Pokermon for the mod catalog](tools/pokermon/README.md) with Steamodded and your local mod archives. |
 
 ### Balatro credits
 
