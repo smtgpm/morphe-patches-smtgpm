@@ -10,9 +10,9 @@ package app.smtgpm.patches.balatro.layout
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.rawResourcePatch
 import app.morphe.patcher.patch.stringOption
-import app.smtgpm.patches.balatro.misc.an1.removeAn1Patch
+import app.smtgpm.patches.balatro.misc.an1.removeRepackPatch
 import app.smtgpm.patches.balatro.misc.sandbox.sandboxPatch
-import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_AN1
+import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_REPACK
 import java.io.File
 import java.util.zip.ZipFile
 
@@ -22,8 +22,8 @@ val pokermonPatch = rawResourcePatch(
     description = "Loads a local Steamodded and Pokermon build. Use a separate install with In-game mods disabled.",
     default = false,
 ) {
-    compatibleWith(COMPATIBILITY_BALATRO_AN1)
-    dependsOn(removeAn1Patch, sandboxPatch)
+    compatibleWith(COMPATIBILITY_BALATRO_REPACK)
+    dependsOn(removeRepackPatch, sandboxPatch)
 
     val overlay by stringOption(
         key = "overlay",

@@ -19,7 +19,7 @@ The patched app is signed differently, so **uninstall the original first**.
 | **Doctolib** | `fr.doctolib.www` | 5.21.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-21-0-release/) `.apkm` |
 | **WeatherPro** (MeteoGroup) | `com.mg.android` | 5.6.14 | APKMirror `.apkm` |
 | **Le Monde** | `com.lemonde.androidapp` | 9.30 (arm64-v8a) | APKMirror `.apkm` |
-| **Balatro** ⚠️ cracked AN1 build only | `com.playstack.balatro.android` | 1.9 (AN1 repack) | since [this build](https://an1.com/7388-balatro-apk.html) was pirated, and not by me, I highly recommend using my patches before installing it, see the warnings below. |
+| **Balatro** ⚠️ | `com.playstack.balatro.android` | 1.9 build 48 | [AN1 and APKVision cleanup findings](docs/balatro.md) |
 
 Newer versions can be patched as experimental. A patch that can't find its target stops with
 the reason instead of changing the wrong code.
@@ -145,30 +145,22 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 </details>
 
 <details>
-<summary><img src=".github/assets/icons/balatro.png" alt="" height="36" align="center">&nbsp; <b>Balatro</b> (⚠️ AN1 cracked build only) · 5 patches</summary>
+<summary><img src=".github/assets/icons/balatro.png" alt="" height="36" align="center">&nbsp; <b>Balatro</b> (AN1 or APKVision) · 5 patches</summary>
 
 > [!CAUTION]
-> **These patches only apply to the [cracked AN1 repack](https://an1.com/7388-balatro-apk.html) of Balatro**, not to the Play Store app:
-> `balatro_1.9-an1.com.apk`, version 1.9 (build 48), signed `CN=A1, L=Lazyland, C=RU`,
-> sha256 `1069415b3c419eff2593734df2ed4368979ff6c54298c77e12fcdc01edc819df`.
-> No other file has been checked.
+> The Balatro patches target two third-party ARM64 repacks of version 1.9, build 48.
+> The [technical notes](docs/balatro.md) identify both samples by SHA-256.
+> A matching filename or version alone cannot establish that an APK is safe.
+> Use the official Play Store release for normal play.
 
 > [!WARNING]
-> - **The AN1 build is pirated.** AN1 removed Google's anti-piracy protection (PairIP) and
->   re-signed the game. These patches don't undo that. Balatro is a paid game: buy it from
->   Playstack on Google Play.
-> - The patches remove any trace of pirated source, and sandboxes the app from anything else 
->   (no internet acces, no permissions).
-> - **It comes from an anonymous source.** The [security audit](docs/balatro-security-audit.md)
->   covers this exact file only. Any other download, even with the same name, may contain
->   something else.
-> - **Your progress doesn't carry over.** The patched game never uses Google sign-in or cloud
->   saves. Saves exist only on the phone, and uninstalling the Play Store version to install
->   this one deletes its local data.
+> - Cleanup removes known additions. It cannot restore the publisher’s signature or certify the remaining code.
+> - **Offline sandbox** separately removes Internet access and disables Google sign-in and cloud saves.
+> - Back up local saves before switching builds. Reinstalling under a different signing key can require uninstalling the previous app and losing local data.
 
 | Patch | What it does |
 |---|---|
-| Clear all AN1 Repack additions | Removes AN1's update checker, pop-up and string encryption. |
+| Remove potential malicious code (AN1 or APKVision) | Removes the AN1 updater and toast or the APKVision startup loader, plus the shared string library. |
 | Offline sandbox | Disables Google sign-in, cloud saves, network access, tracking and billing. Saves stay on the phone. |
 | Skip intro animation | Opens straight on the main menu. |
 | In-game mods | Open Settings → Mods to configure [16 mods and the Pocket Grove content pack](docs/balatro-mods.md). [Screenshots](docs/balatro-mods.md#screenshots) |

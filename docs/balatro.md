@@ -1,9 +1,40 @@
-# Balatro (AN1 build): technical notes
+# Balatro repack cleanup
 
-Local branch only, not for release: the target is the AN1.com repack `balatro_1.9-an1.com.apk`
-(`com.playstack.balatro.android` 1.9, versionCode 48, arm64-v8a), signed with
-`CN=A1, L=Lazyland, C=RU` (SHA-256 `1cbd2d05…0c98`). The Play Store build is protected by PairIP
-and cannot be patched (a re-signed copy crashes at launch).
+**Remove potential malicious code (AN1 or APKVision)** targets two ARM64 builds of `com.playstack.balatro.android` version 1.9, build 48. It runs separately from **Offline sandbox**. Cleanup alone keeps Internet permission.
+
+| Input | APK SHA-256 |
+|---|---|
+| `balatro_1.9-an1.com.apk` | `1069415b3c419eff2593734df2ed4368979ff6c54298c77e12fcdc01edc819df` |
+| `Balatro-v1.9-full-apkvision.apk` | `8638885f61a001484f9a53d48bd214c1db32327ba94c38426182cface5a7a470` |
+
+The compatibility metadata lists both repack signing certificates. The cleanup patch checks the single DEX digest, the native file list and the hashes of the three retained game libraries and shared string library. These checks do not cover every APK entry. Compare the whole file against the table before testing.
+
+## APKVision findings
+
+The APKVision certificate SHA-256 is `a54b28d5675941c1d39d6937b4f8e4c69966dede417aca2785bd8dc840c8d1d8`.
+The original APKVision file was inspected statically. Only a cleaned, sandboxed clone was launched.
+
+- Relative to AN1, the manifest adds native library extraction and no new permissions. Both request Internet access. The three game libraries, shared string library and shared assets match byte for byte.
+- APKVision replaces `PlatformActivity.onCreate(Bundle)` with a native method. The activity initializer calls `np.dcc.protect.EntryPoint.stub(7)`. The entry point loads `libstub.so`. The added `com.android.support.Main` loads `libAPKVISION.so` and declares a native configuration method.
+- There are 71 APKVision-specific classes under `np.dcc`, `com.android.support` and `androidx.loader.app.services`. They include HTTP connection, WebView and external intent code. The only direct reference into those namespaces from the shared classes was in the activity initializer. The added `assets/AVConfig.json` has a TrueType font header.
+- The APKVision sample lacks the AN1 update and toast classes. Comparing against the supplied Play Store 1.8 base found identical Lua files, but 1.8 is a different version. There was no publisher-signed 1.9 reference.
+
+The native entry point can run code at startup. Static inspection did not establish its complete behavior, data theft or a specific network destination. The APK remains a third-party build even after cleanup.
+
+### APKVision cleanup
+
+`misc/an1/ApkVision.kt` removes the activity initializer and restores the call to the existing game startup body. The patch strips the methods and fields from all 71 injected classes. Empty class definitions remain. It deletes both extra native libraries and the font asset. Both repacks use the existing shared string cleanup.
+
+### Verification
+
+Both inputs were patched with cleanup alone and with cleanup, Offline sandbox and In-game mods together. The APKVision test clone reached the Mods catalog on an offline Android emulator. This was a startup check, not a full gameplay or network audit. The [earlier security audit](balatro-security-audit.md) covers only its listed AN1 output.
+
+Run these checks from the repository root with Python 3, baksmali and aapt on PATH. Omit `--offline` for cleanup-only builds.
+
+```sh
+python3 tools/verify_balatro_cleanup.py apkvision /path/to/cleaned-apkvision.apk --offline
+python3 tools/verify_balatro_cleanup.py an1 /path/to/cleaned-an1.apk --offline
+```
 
 ## What AN1 added
 
@@ -14,11 +45,11 @@ and cannot be patched (a re-signed copy crashes at launch).
 | String encryption | `a1.b2.c3.d4(int)` → native `kgsuylfb`, `lib/arm64-v8a/libaaaaaaaa.so` | 1347 `const-string`s replaced by `const/16 id; invoke d4; move-result-object` (same register). AES-128-CBC with a row-major state; see `An1Strings.kt` |
 | Crack | manifest, `com.pairip.*`, `libpairipcore.so` NEEDED entries | PairIP removed. Not reverted |
 
-Game Lua/assets are byte-identical to the Play Store 1.8.
+Game Lua files match the supplied Play Store 1.8 base.
 
-## Patch
+## AN1 cleanup
 
-`misc/an1/RemoveAn1Patch.kt`, "Clear all AN1 Repack additions":
+`misc/an1/RemoveRepackPatch.kt` handles the AN1-specific hooks.
 
 - raw resource patch reads the string table from `libaaaaaaaa.so`, then deletes the library;
 - every void method of the update-check class and the toast method return at once;
