@@ -9,7 +9,7 @@ package app.smtgpm.patches.balatro.layout
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.rawResourcePatch
-import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_AN1
+import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_REPACK
 
 private fun String.edit(anchor: String, replacement: String): String {
     val delimiter = if ("\r\n" in this) "\r\n" else "\n"
@@ -27,7 +27,7 @@ val modsPatch = rawResourcePatch(
     description = "Adds a Mods tab to Settings with gameplay controls and optional content packs.",
     default = true,
 ) {
-    compatibleWith(COMPATIBILITY_BALATRO_AN1)
+    compatibleWith(COMPATIBILITY_BALATRO_REPACK)
 
     execute {
         fun file(path: String) = get("assets/$path")

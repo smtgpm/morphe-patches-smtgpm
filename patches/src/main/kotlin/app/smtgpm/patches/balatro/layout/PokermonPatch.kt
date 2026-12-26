@@ -7,60 +7,72 @@
 
 package app.smtgpm.patches.balatro.layout
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.rawResourcePatch
-import app.morphe.patcher.patch.stringOption
-import app.smtgpm.patches.balatro.misc.an1.removeAn1Patch
+import app.smtgpm.patches.balatro.misc.an1.removeRepackPatch
 import app.smtgpm.patches.balatro.misc.sandbox.sandboxPatch
-import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_AN1
+import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_REPACK
 import java.io.File
-import java.util.zip.ZipFile
+
+private const val SDL = "Lorg/libsdl/app/SDLActivity;"
+
+// Android LÖVE needs a fresh process when switching profiles. Only intercept our local reload command.
+private val reloadModsPatch = bytecodePatch {
+    execute {
+        val open = mutableClassDefBy(SDL).methods.single {
+            it.name == "openURL" && it.returnType == "I" && it.parameterTypes == listOf("Ljava/lang/String;")
+        }
+        open.addInstructions(
+            0,
+            """
+            const-string v0, "morphe-save:reload-mods"
+            invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+            move-result v0
+            if-eqz v0, :original
+            sget-object v0, $SDL->mSingleton:$SDL
+            invoke-virtual {v0}, Landroid/app/Activity;->getComponentName()Landroid/content/ComponentName;
+            move-result-object v1
+            invoke-static {v1}, Landroid/content/Intent;->makeRestartActivityTask(Landroid/content/ComponentName;)Landroid/content/Intent;
+            move-result-object v1
+            invoke-virtual {v0, v1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
+            invoke-static {}, Landroid/os/Process;->myPid()I
+            move-result v0
+            invoke-static {v0}, Landroid/os/Process;->killProcess(I)V
+            const/4 v0, 0x0
+            return v0
+            :original
+            nop
+            """.trimIndent(),
+        )
+    }
+}
 
 @Suppress("unused")
 val pokermonPatch = rawResourcePatch(
     name = "Pokermon (experimental)",
-    description = "Loads a local Steamodded and Pokermon build. Use a separate install with In-game mods disabled.",
+    description = "Downloads and verifies Pokermon and Steamodded from GitHub (55 MB) for the in-game Mods catalog.",
     default = false,
 ) {
-    compatibleWith(COMPATIBILITY_BALATRO_AN1)
-    dependsOn(removeAn1Patch, sandboxPatch)
+    compatibleWith(COMPATIBILITY_BALATRO_REPACK)
+    dependsOn(removeRepackPatch, sandboxPatch, modsPatch, reloadModsPatch)
 
-    val overlay by stringOption(
-        key = "overlay",
-        title = "Compiled Pokermon ZIP",
-        description = "Absolute path to the ZIP created by tools/pokermon/build.py on this machine.",
-        required = true,
-    )
-
-    execute {
-        val file = File(overlay ?: throw PatchException("Select the compiled Pokermon ZIP"))
-        if (!file.isAbsolute || !file.isFile) throw PatchException("Cannot read the compiled Pokermon ZIP")
-        val main = get("assets/main.lua")
-        if (main.readText().contains("G.MORPHE_CONTENT")) {
-            throw PatchException("Disable In-game mods for the standalone Pokermon build")
+    // Skip intro may execute after this patch. Compile both profiles from the final Lua files.
+    finalize {
+        val root = if (System.getProperty("java.vm.name") == "Dalvik") {
+            File(System.getProperty("java.io.tmpdir"))
+        } else {
+            File(System.getProperty("user.home"), ".cache")
         }
-        ZipFile(file).use { zip ->
-            val required = listOf("main.lua", "game.lua", "Mods/Pokermon/Pokermon.json", "Mods/Steamodded/version.lua")
-            if (required.any { zip.getEntry("assets/$it") == null }) {
-                throw PatchException("Expected a compiled Pokermon overlay")
-            }
-            val assets = main.parentFile.canonicalFile
-            for (entry in zip.entries()) {
-                val path = entry.name
-                if (!path.startsWith("assets/") || entry.isDirectory ||
-                    path.split('/').any { it.isEmpty() || it == "." || it == ".." || '\\' in it }
-                ) throw PatchException("Invalid Pokermon asset path")
-                val target = if (path.startsWith("assets/Mods/")) {
-                    assets.resolve(path.removePrefix("assets/"))
-                } else {
-                    get(path)
-                }
-                if (!target.canonicalFile.startsWith(assets)) throw PatchException("Invalid Pokermon asset path")
-                target.parentFile.mkdirs()
-                zip.getInputStream(entry).use { input ->
-                    target.outputStream().use { output -> input.copyTo(output) }
-                }
-            }
+        val cache = root.resolve("morphe/balatro")
+        if (!cache.isDirectory && !cache.mkdirs()) throw PatchException("Cannot create Pokermon download cache")
+        val main = get("assets/main.lua")
+        val assets = main.parentFile
+        val original = main.readBytes()
+        for (source in pokermonSources) source.install(cache, assets.resolve("Mods"))
+        PokermonPlan(assets).apply { name ->
+            if (name == "main.lua") original else get("assets/$name").readBytes()
         }
     }
 }
