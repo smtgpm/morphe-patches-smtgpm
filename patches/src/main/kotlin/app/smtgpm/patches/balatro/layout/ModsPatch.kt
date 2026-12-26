@@ -36,7 +36,10 @@ val modsPatch = rawResourcePatch(
 
         val ui = file("functions/UI_definitions.lua")
         val settings = "local t = create_UIBox_generic_options({back_func = 'options',contents = {create_tabs("
-        val tab = "tabs[#tabs + 1] = {label = 'Mods', tab_definition_function = G.UIDEF.morphe_mods}"
+        val tab = """
+            if open_mods then tabs[1].chosen = false end
+            tabs[#tabs + 1] = {label = 'Mods', chosen = open_mods, tab_definition_function = G.UIDEF.morphe_mods}
+        """.trimIndent()
         val definitions = ui.readText()
             .edit("math.min(max_stake+1, 8)", "G.FUNCS.morphe_stake_limit(max_stake)")
             .edit(
@@ -67,6 +70,7 @@ val modsPatch = rawResourcePatch(
                 "string = localize('k_buffoon_pack')",
                 "string = G.MORPHE_CONTENT.open_pack or localize('k_buffoon_pack')"
             )
+            .edit("function create_UIBox_settings()", "function create_UIBox_settings(open_mods)")
             .edit(settings, "$tab\n  $settings")
             .edit(
                 "G.GAME.seeded and current_seed or nil",
