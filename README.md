@@ -15,6 +15,7 @@ The patched app is signed differently, so **uninstall the original first**.
 |---|---|---|---|
 | **Belote.com** (GameDuell) | `com.gameduell.mobile.belote` | 2.12.9 (arm64-v8a) | APKMirror `.apkm` |
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
+| **French Coinche** (Eryod Soft) | `com.eryodsoft.android.cards.coinche.lite` | 3.3.3 (arm64-v8a) | APKPure `.apk` |
 | **Doctolib** | `fr.doctolib.www` | 5.21.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-21-0-release/) `.apkm` |
 | **WeatherPro** (MeteoGroup) | `com.mg.android` | 5.6.14 | APKMirror `.apkm` |
 | **Le Monde** | `com.lemonde.androidapp` | 9.30 (arm64-v8a) | APKMirror `.apkm` |
@@ -64,6 +65,19 @@ Input is the single APK from APKPure. Game statistics stay on the phone and are 
 original is uninstalled.
 
 Details: [docs/tarot.md](docs/tarot.md)
+
+</details>
+
+<details>
+<summary><b>French Coinche</b> · 2 patches</summary>
+
+| Patch | What it does |
+|---|---|
+| Remove ads | Skips banners, full-screen ads, reward videos and the ad consent form. |
+| Disable analytics and crash reports | Disables Firebase Analytics and automatic Crashlytics reporting, and removes advertising ID permissions. |
+
+Use the single APK from APKPure (version code 50000032). Both patches share the
+[French Tarot implementation](patches/src/main/kotlin/app/smtgpm/patches/tarot).
 
 </details>
 
