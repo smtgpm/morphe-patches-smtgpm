@@ -29,6 +29,7 @@ patches {
 val patchListGeneratorClasspath = configurations.create("patchListGeneratorClasspath")
 
 dependencies {
+    testImplementation(libs.coroutines)
     compileOnly(libs.gson)
     patchListGeneratorClasspath(libs.gson)
 
@@ -114,4 +115,20 @@ tasks {
     publish {
         dependsOn("generatePatchesList")
     }
+}
+
+tasks.register<JavaExec>("testPatches") {
+    group = "verification"
+    description = "Check the compiled patch catalog and optionally apply patches to local APKs."
+    val bundle = tasks.jar.flatMap { it.archiveFile }
+    dependsOn(tasks.testClasses, "buildAndroid")
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("PatchTestsKt")
+    maxHeapSize = "4g"
+    val fixtures = providers.gradleProperty("fixtures").orElse("").get()
+    args(
+        bundle.get().asFile.absolutePath,
+        providers.gradleProperty("patch").orElse("").get(),
+        if (fixtures.isBlank()) "" else rootProject.file(fixtures).absolutePath,
+    )
 }

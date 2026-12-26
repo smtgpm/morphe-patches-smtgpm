@@ -205,6 +205,10 @@ Details: [docs/balatro.md](docs/balatro.md) · Security audit: [docs/balatro-sec
 
 </details>
 
+## Testing
+
+[Run the release checks or test a single patch against a local APK](docs/testing.md).
+
 ## ⚠️ Disclaimer
 
 Not affiliated with GameDuell, Eryod Soft, Doctolib or the Morphe project. Patching changes the
