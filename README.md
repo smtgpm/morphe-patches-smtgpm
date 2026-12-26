@@ -69,7 +69,7 @@ Details: [docs/tarot.md](docs/tarot.md)
 </details>
 
 <details>
-<summary><b>French Coinche</b> · 2 patches</summary>
+<summary><img src=".github/assets/icons/coinche.png" alt="" height="36" align="center">&nbsp; <b>French Coinche</b> · 2 patches</summary>
 
 | Patch | What it does |
 |---|---|
