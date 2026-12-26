@@ -7,6 +7,8 @@ Morphe also applies repack cleanup, **Offline sandbox** and **In-game mods**.
 The first patch downloads about 55 MB from GitHub. Morphe checks both archives against
 pinned SHA-256 hashes before extracting them. No ZIP selection or Python setup is needed.
 Later builds can use the verified downloads offline while they remain in the patcher's cache.
+On Android, Morphe Manager shares this cache between patch runs. Clearing it or changing
+a pinned revision requires downloading the affected archive again.
 If verification fails, patching stops. Check your connection and retry. If GitHub has
 changed the archives, an updated patch may be needed. The game itself stays offline.
 

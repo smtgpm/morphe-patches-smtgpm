@@ -63,14 +63,12 @@ val pokermonPatch = rawResourcePatch(
 
     // Skip intro may execute after this patch. Compile both profiles from the final Lua files.
     finalize {
-        // Manager can run the patcher in a process without a writable java.io.tmpdir.
-        // Keep temporary archives outside the APK resource tree.
-        val preferred = if (System.getProperty("java.vm.name") == "Dalvik") {
-            System.getProperty("java.io.tmpdir")?.let { File(it, "morphe/balatro") }
-        } else {
+        // Manager shares fileWorkspace across patch runs, but clears its temporary directory.
+        // On desktop the default workspace is temporary, so prefer the user's cache there.
+        val desktopCache = if (System.getProperty("java.vm.name") != "Dalvik") {
             System.getProperty("user.home")?.let { File(it, ".cache/morphe/balatro") }
-        }
-        val cache = preferred?.takeIf { it.ensureWritableDirectory() }
+        } else null
+        val cache = desktopCache?.takeIf { it.ensureWritableDirectory() }
             ?: fileWorkspace.resolve("pokermon-cache").takeIf { it.ensureWritableDirectory() }
             ?: throw PatchException("Cannot write Pokermon downloads to the patch workspace. Check available storage.")
         val main = get("assets/main.lua")
