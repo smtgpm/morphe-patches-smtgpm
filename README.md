@@ -171,7 +171,14 @@ Details: [docs/lemonde.md](docs/lemonde.md)
 | Clear all AN1 Repack additions | Removes AN1's update checker, pop-up and string encryption. |
 | Offline sandbox | Disables Google sign-in, cloud saves, network access, tracking and billing. Saves stay on the phone. |
 | Skip intro animation | Opens straight on the main menu. |
-| In-game mods | Open Settings → Mods to toggle 12 features independently, including LastHand and fast-forward scoring. |
+| In-game mods | Open Settings → Mods to configure [16 mods and the Pocket Grove content pack](docs/balatro-mods.md). [Screenshots](docs/balatro-mods.md#screenshots) |
+| Pokermon (experimental) | [Build Pokermon for the mod catalog](tools/pokermon/README.md) with Steamodded and your local mod archives. |
+
+### Balatro credits
+
+- **Balatro** was created by LocalThunk and published by Playstack.
+- **[Pokermon](https://github.com/InertSteak/Pokermon)** is led by InertSteak. See the [team credits](tools/pokermon/README.md#credits) for development, artwork, sound, testing and localization.
+- **[Steamodded](https://github.com/Steamodded/smods)** provides the mod loader and game APIs. **[Lovely](https://github.com/ethangreen-dev/lovely-injector)** by Ethan Green and contributors defines the patch format used by the Android build tool.
 
 Details: [docs/balatro.md](docs/balatro.md) · Security audit: [docs/balatro-security-audit.md](docs/balatro-security-audit.md)
 

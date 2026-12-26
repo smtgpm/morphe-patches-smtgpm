@@ -73,7 +73,7 @@ menu when `G.SETTINGS.skip_splash == 'Yes'`, a setting with no option in the UI.
 ## In-game mods
 
 Open Settings → Mods. Tap a blue (off) or green (on) entry for its description and controls.
-The game saves each choice independently. Installing the catalog leaves all mods off by default.
+The game saves each choice independently. Installing the catalog leaves all mods off by default. See [Pocket Grove](balatro-mods.md#pocket-grove) for the optional content pack.
 
 | Mod | Behavior |
 |---|---|
