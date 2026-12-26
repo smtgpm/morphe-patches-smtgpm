@@ -1,3 +1,9 @@
+## [1.13.0-dev.4](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-26)
+
+### 🐛 Bug Fixes
+
+* **Balatro:** fall back to Morphe workspace for Pokermon downloads ([f21e38e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/f21e38e252fd75fe3400f0dc1b98c0c8524605a6))
+
 ## [1.13.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-26)
 
 ### ✨ New Features

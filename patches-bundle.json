@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T21:22:23",
-  "description": "## [1.13.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-26)\n\n### ✨ New Features\n\n* **Balatro:** automatically install verified Pokermon and Steamodded downloads ([ad288a5](https://github.com/smtgpm/morphe-patches-smtgpm/commit/ad288a54719257d064ed96fc1d5238d72f127d09))\n* **Balatro:** clean APKVision and AN1 repacks with a shared verified patch ([558f8e0](https://github.com/smtgpm/morphe-patches-smtgpm/commit/558f8e0ab876670d522eb8c4c0a2ac3f3df5c1a9))",
-  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.13.0-dev.3/patches-1.13.0-dev.3.mpp",
+  "created_at": "2026-12-26T21:34:50",
+  "description": "## [1.13.0-dev.4](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* **Balatro:** fall back to Morphe workspace for Pokermon downloads ([f21e38e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/f21e38e252fd75fe3400f0dc1b98c0c8524605a6))",
+  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.13.0-dev.4/patches-1.13.0-dev.4.mpp",
   "signature_download_url": "",
-  "version": "1.13.0-dev.3"
+  "version": "1.13.0-dev.4"
 }
