@@ -1,44 +1,54 @@
 # Balatro mods
 
-Tap **Mods** on the title screen or open **Settings → Mods**. Both open the same catalog.
-The 16 individual mods and [Pocket Grove](#pocket-grove) are disabled by default. You can enable any combination without patching again.
-Green means enabled and blue means disabled. Your choices persist between sessions.
-Use the filters for quality of life, gameplay, cheats or cards and packs. Back keeps the selected filter.
+[Setup](balatro.md) · [Screenshots](#screenshots) · [Pocket Grove](#pocket-grove) · [Pokermon](#pokermon)
 
-The screenshots show the combined Android build with Pokermon and save transfer installed. Tap an image to enlarge it.
+Open **Mods** on the title screen or **Settings → Mods**. Tap a name to read its description and change its settings.
+Green means on, blue means off. **Back** returns to the same filter. You can combine mods without patching again.
 
 | Title screen | Mod catalog |
 |---|---|
-| ![Mods next to Collection on the Pokermon title screen](balatro/title.png) | ![All mods with filters and green buttons for enabled mods](balatro/catalog.png) |
+| ![Mods next to Collection](balatro/title.png) | ![Category filters and mod buttons](balatro/catalog.png) |
 
 ## Individual mods
 
+### Quality of life
+
 | Mod | What it does |
 |---|---|
-| LastHand | Labels the first and last hand of each round on the Play button. You can also mark the first discard. |
+| LastHand | Labels the first and last hand on the Play button. You can also mark the first discard. |
+| Joker Suit Badges | Shows a suit in the lower-right corner of owned suit-specific Jokers. The badge follows Ancient Joker, Castle and The Idol as their suits change. |
+| Boss Blind Reminder | Shows the boss name and power for four seconds at blind selection, including after a reroll. |
 | Fast-forward scoring | Tap the blue arrows during scoring to speed through the remaining card and Joker effects. |
 | Faster Cash Out | Counts your end-of-round earnings at four times your selected game speed. |
 | Faster Planet Cards | Skips the long level-up animation when you use a Planet card. |
 | Always Show Seed | Displays the current run’s seed in Options with a button to copy it. |
 | System Clock | Shows local time in the top-right corner during a run. |
-| Joker Suit Badges | Shows a suit in the lower-right corner of owned suit-specific Jokers. The badge follows Ancient Joker, Castle and The Idol as their suits change. |
-| Boss Blind Reminder | Shows the boss name and power for four seconds at blind selection, including after a reroll. |
-| Choose First Shop Joker | Browse five unlocked Jokers at a time or search by name. Tap a card to read its power, then tap **Choose** to put it in the first shop of a new run. Tutorial shops and banned cards keep their usual rules. |
+| Handy | Double-tap to buy, use a consumable, select a pack card or highlight matching ranks in your hand. Double-tap selling for owned Jokers has a separate switch. |
+
+### Gameplay
+
+| Mod | What it does |
+|---|---|
+| Choose First Shop Joker | Browse five cards at a time or search by name. Tap an unlocked Joker to inspect it, then **Choose** for your next run. Tutorial shops and banned cards keep their usual rules. |
 | Lock the Deal | Tap a price in the main shop row to hold a card through rerolls and future shops. Tap the green price to release it. Turning the mod off releases all holds. |
+
+### Cheats
+
+| Mod | What it does |
+|---|---|
 | Uncap Hermit | Lets The Hermit double your positive cash balance beyond the usual $20 payout cap. |
 | Easier Wheel of Fortune | Choose a base chance of 1 in 4, 1 in 3, 1 in 2 or guaranteed success. Probability bonuses still apply. |
-| Handy | Double-tap to buy, use a consumable, select a pack card or highlight matching ranks in your hand. Double-tap selling for owned Jokers has a separate switch. |
+| Unlocks | Adds **Unlock** buttons to decks, stakes, challenges and hidden Collection items, including packs. Open a locked challenge to preview it, then tap **Unlock**. |
+| Extra Slots | Set Joker and consumable slots separately for new runs. **Default** keeps deck or Easy Mode settings. Choose up to 100 slots or **Unlimited**, which adds room as you fill the row. |
 | Easy Mode | Set starting money, hands, discards, Joker slots and consumable slots for new runs. Deck, stake and challenge effects apply afterward. |
-| Unlocks | Reveal individual decks, stakes, challenges and hidden Collection entries including packs. Open a locked challenge first, then tap Unlock. **Unlock All** requires confirmation and permanently disables achievements for the active profile. Turning the mod off hides the buttons and preserves progress. |
-| Extra Slots | Set Joker and consumable slots separately for new runs. Default keeps your normal or Easy Mode setting. Choose up to 100 starting slots or Unlimited. Unlimited adds space as you fill the row, so the counter shows the current capacity. |
 
-Use **Back** to return to the same catalog filter. Press it again to return to the title screen or Options, depending on where you started.
+**Unlock All** permanently disables achievements for the current profile. Check the profile name before confirming. Turning off Unlocks hides the buttons and keeps your progress.
 
 ## Screenshots
 
-| LastHand | Save transfer |
+| LastHand | Pocket Grove |
 |---|---|
-| ![First hand, last hand and first discard label controls](balatro/lasthand.png) | ![Export and import controls for the active profile](balatro/saves.png) |
+| ![First hand, last hand and first discard switches](balatro/lasthand.png) | ![Card previews and New runs switch](balatro/grove.png) |
 
 | Choose First Shop Joker | Inspect before choosing |
 |---|---|
@@ -50,44 +60,34 @@ Use **Back** to return to the same catalog filter. Press it again to return to t
 
 ## Pocket Grove
 
-In **Mods → Cards & packs → Pocket Grove**, turn on **New runs** before starting a game.
-Tap a card preview to see its effect, type, base price and rarity where applicable. Back returns to the same page. You can inspect cards before enabling the pack.
-The pack is off by default. It works alongside the 16 individual mods and uses the second booster slot in each shop.
+In **Cards & packs → Pocket Grove**, turn on **New runs**. The second booster slot in each shop now offers a **$4 Grove Pack**. Tap a preview in the settings to inspect a card.
 
-![Pocket Grove card previews and New runs switch](balatro/grove.png)
+Choose one card per pack.
 
-A **Grove Pack** costs $4. Choose one of its two cards.
+- **Mossling** adds +4 Mult to each scored hand.
+- **Sun Dew** evolves your leftmost Mossling into **Bloomhorn** for +12 Mult. Its edition and stickers carry over. Without a Mossling, you get $6.
 
-| Card | Effect |
-|---|---|
-| Mossling | A Joker that adds +4 Mult to each scored hand. |
-| Sun Dew | Use immediately to evolve your leftmost Mossling into **Bloomhorn** for +12 Mult. If you have no Mossling, gain $6 instead. |
-
-Take Mossling first, then pick Sun Dew in a later shop. Evolving keeps the Joker in the same slot with its edition and stickers.
-The pack cards stay out of the regular random pools and collection totals.
-
-A saved run keeps the pack selection it started with. Switching the pack off only affects new runs.
-Keep the content patch installed until you finish a Pocket Grove run. Continuing requires a compatible pack version.
-
-Changing the pack setting creates a backup of the current profile and last checkpoint.
-Without the Saves tab, the backup is local to the app (`morphe-content-<profile>.jkr`) and has no in-game restore button.
+Turning the pack off only affects new runs. Keep **In-game mods** installed to continue a saved Grove run.
+Changing the switch creates a local backup. This bundle has no in-game restore button.
 
 ## Pokermon
 
-After [installing Pokermon](../tools/pokermon/README.md) on AN1 or APKVision 1.9, open **Mods → Cards & packs → Pokermon**.
-Turn on **Enable** and close the menu to reload. During a run, the switch waits until the next launch.
-Normal and Pokermon runs have separate profiles. Switch back to resume a run or import its backup.
+Select [Pokermon (experimental)](../tools/pokermon/README.md) when patching. Then open **Mods → Cards & packs → Pokermon**, turn on **Enable** and close the menu. Reopen Pokermon after the reload to see all six groups.
 
-After the reload, open **Pokermon** again. The six buttons open Pokermon’s own settings. **Back** saves your choices and returns to Pokermon.
+Normal and Pokermon modes have separate profiles. Switch back to resume your previous run. **Back** saves settings. Changes that need a reload take effect when you close the menu from the title screen or next launch the game.
 
 | Pokermon settings | Joker Pool |
 |---|---|
 | ![Three settings groups for immediate changes and three requiring a restart](balatro/pokermon.png) | ![Pokémon-only mode, individual generations and Hazard Jokers](balatro/pool.png) |
 
-- **Joker Pool** controls which generations appear, whether ordinary Jokers can appear and whether Hazard Jokers are allowed.
-- **Energy** controls the Energy cap and precise scaling.
-- **Interface** controls tooltips, collection order, stickers, counters and other display options.
-- **Content**, **Visuals** and **Discovery** apply after reloading. Close the menu from the title screen to reload, or finish your current session first.
+| Group | Settings | Reload |
+|---|---|---|
+| Joker Pool | Pokémon-only mode, generations and Hazard Jokers | No |
+| Energy | Unlimited Energy and precise scaling | No |
+| Interface | Tooltips, stickers, collection order, skins and counters | No |
+| Content | Legacy and joke content | Yes |
+| Visuals | Splash screen, title art, animations and sprites | Yes |
+| Discovery | Turning this off permanently reveals all Pokermon collection entries. | Yes |
 
 | Visuals | Individual Sprites |
 |---|---|

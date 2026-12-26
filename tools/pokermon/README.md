@@ -1,31 +1,31 @@
 # Pokermon for Balatro 1.9
 
-Select **Pokermon (experimental)** in Morphe when patching AN1 or APKVision 1.9.
-Morphe also applies repack cleanup, **Offline sandbox** and **In-game mods**.
-**Skip intro animation** is optional.
+1. In Morphe Manager, select a [supported Balatro APK](../../docs/balatro.md) and enable **Pokermon (experimental)**. If the patch is hidden, check **Settings → Expert mode**.
+2. Patch and install. Morphe applies cleanup, **Offline sandbox** and **In-game mods** automatically. **Skip intro animation** is optional.
+3. On the title screen, open **Mods → Cards & packs → Pokermon**. Turn on **Enable**, then close the menu to reload.
+4. Reopen Pokermon for [all six settings groups and screenshots](../../docs/balatro-mods.md#pokermon).
 
-The first patch downloads about 55 MB from GitHub. Morphe checks both archives against
-pinned SHA-256 hashes before extracting them. No ZIP selection or Python setup is needed.
-Later builds can use the verified downloads offline while they remain in the patcher's cache.
-On Android, Morphe Manager shares this cache between patch runs. Clearing it or changing
-a pinned revision requires downloading the affected archive again.
-If verification fails, patching stops. Check your connection and retry. If GitHub has
-changed the archives, an updated patch may be needed. The game itself stays offline.
+The first patch downloads about 55 MB from GitHub. Morphe verifies and caches Pokermon and Steamodded. No ZIP selection or Python setup is needed. The game stays offline.
 
 ## Settings
 
-Open **Mods** on the title screen or **Settings → Mods**, then choose **Cards & packs → Pokermon**.
-Enable the pack and close the menu to reload. During a run the change waits for the next launch.
-A failed startup returns to the normal catalog on the next launch.
+Each mode has three profiles with separate collections and checkpoints. Switch back to resume your previous run. Changes made during a run that require a reload wait until the next launch.
 
-Reopen Pokermon to access [all six settings groups and screenshots](../../docs/balatro-mods.md#pokermon).
-The three switches from earlier builds migrate to Pokermon’s own configuration on first load.
+## Troubleshooting
 
-The two modes share settings. Each has its own three profiles, collection progress and checkpoints.
-Switch back to resume a run in its original mode. Import backups in the mode where they were made.
-Export important saves before testing.
+- **Downloads again** — Clearing Manager’s cache or updating a mod version can trigger another download.
+- **Download failed** — Check your connection and free storage. If verification keeps failing, check for a newer patch bundle.
+- **Normal menu after a failed launch** — The game returns to normal mode to avoid a restart loop.
+- **No title screen on first launch** — Finish the tutorial first.
 
-## Regenerating the edit plan
+## Compatibility
+
+Pokermon is experimental. Some card effects and shaders may behave differently on Android.
+
+<details>
+<summary>Maintainers · Compatibility and build instructions</summary>
+
+The adapter supports a subset of Lovely 0.9. In the combined test build, 61 of 1,147 rules had no matches. One shiny shader used a fallback on the emulator.
 
 Maintainers need Python 3.11 or newer. Put Pokermon 3.9.2-1221a and Steamodded 26.1223.0
 in one directory as `Pokermon-main.zip` and `smods-26.1223.0.zip`. Match the revisions in
@@ -42,12 +42,7 @@ Regenerate the plan whenever the affected Lua files, adapter or mod versions cha
 The plan stores copy instructions, inserted text and hashes for both input and output.
 Keep the APKs private and preserve upstream licenses.
 
-## Compatibility
-
-This experimental adapter supports a subset of the Lovely 0.9 API. Its rules CSV lists match counts before limits.
-The combined test build had 61 unmatched rules out of 1,147. One shiny shader fell back on the emulator.
-The first-run tutorial can start a new game directly until completed. Individual cards and all mod combinations
-have not been exhaustively tested.
+</details>
 
 ## Credits
 
