@@ -144,6 +144,26 @@ private fun checkBundle(bundle: File): Map<Pair<String, String>, Patch> {
     return index
 }
 
+// Copy only the Lua files required for behavior checks into the disposable test directory.
+private fun checkModScripts(apk: ZipFile, directory: File, pokermon: Boolean) {
+    val root = if (pokermon) "morphe-poke/" else ""
+    val scripts = mutableListOf("${root}game", "${root}card", "${root}functions/UI_definitions")
+    if (pokermon) scripts += listOf("Mods/Pokermon/config", "Mods/Pokermon/pokeui")
+    for (script in scripts) {
+        val target = directory.resolve(script.substringAfterLast('/') + ".lua")
+        apk.getInputStream(requireNotNull(apk.getEntry("assets/$script.lua"))).use { input ->
+            target.outputStream().use { input.copyTo(it) }
+        }
+    }
+    val lua = System.getenv("LUA") ?: listOf("lua5.4", "lua5.3", "texlua", "lua").firstOrNull { name ->
+        System.getenv("PATH").split(File.pathSeparator).any { File(it, name).canExecute() }
+    } ?: error("Install Lua or set LUA to your interpreter")
+    val process = ProcessBuilder(
+        lua, "src/test/lua/balatro/apk.lua", directory.absolutePath, if (pokermon) "pokermon" else "base",
+    ).inheritIO().start()
+    check(process.waitFor() == 0) { "Patched Lua checks failed" }
+}
+
 private fun verifyOutput(input: File, output: File, cases: List<Case>) {
     ZipFile(input).use { before ->
         ZipFile(output).use { after ->
@@ -153,7 +173,11 @@ private fun verifyOutput(input: File, output: File, cases: List<Case>) {
             check(changes.isNotEmpty()) { "No changes" }
             check(names.none { "pokermon-cache/" in it || it.endsWith(".part") })
             fun text(path: String) = after.getInputStream(after.getEntry(path)).bufferedReader().use { it.readText() }
-            if (cases.none { it.name == "Pokermon (experimental)" }) {
+            val pokermon = cases.any { it.name == "Pokermon (experimental)" }
+            if (pokermon || cases.any { it.name == "In-game mods" }) {
+                checkModScripts(after, output.parentFile, pokermon)
+            }
+            if (!pokermon) {
                 check("assets/Mods/Pokermon/Pokermon.json" !in changes) { "Unexpected Pokermon installation" }
             }
             for (case in cases) {

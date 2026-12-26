@@ -1,89 +1,38 @@
--- Run from patches/ with a Lua interpreter. No game assets are required.
-local resources = 'src/main/resources/balatro/'
-local function identity(t) return t end
+local harness = dofile('src/test/lua/balatro/harness.lua')
+local load_mod, back, F = harness.load, harness.back, G.FUNCS
 local function noop() end
-local function load_mod(name) dofile(resources .. name .. '.lua') end
+local detail = harness.detail
 
-G = {
-    UIDEF = {}, UIT = {}, C = {WHITE = {}, GREEN = {}, BLUE = {}},
-    STAGES = {RUN = 1}, FILES = {}, SETTINGS = {profile = 1}, ASSET_ATLAS = {}, FILE_HANDLER = {}, save_settings = noop,
-    FUNCS = {set_button_pip = noop, toggle_shop = noop}, GAME = {used_jokers = {}, banned_keys = {}, starting_params = {}},
-    P_CENTER_POOLS = {Joker = {{key = 'j_joker', unlocked = true}}},
-    P_CENTERS = {j_joker = {set = 'Joker', unlocked = true}},
-    CONTROLLER = {}, STATES = {SELECTING_HAND = 1}, STATE = 1
-}
-love = {graphics = {}, timer = {getTime = function() return 1 end}}
-Card = setmetatable({single_tap = noop}, {
-    __call = function() return {hard_set_T = noop, load = function(self, data) self.params = data.params end} end
-})
-create_text_input = identity
-G.ASSET_ATLAS.Joker = {px = 71, py = 95}
-UIBox_button, create_toggle, create_option_cycle = identity, identity, identity
-create_shop_card_ui, save_run = noop, noop
-function localize(t)
-    if type(t) == 'string' then return t end
-    if t.nodes then t.nodes[1] = {key = t.key, set = t.set} end
-    return t.key
-end
-function desc_from_rows(rows) return rows[1] end
-function create_card(_, _, _, _, _, _, key) return key end
-function create_card_for_shop() return 'normal' end
-function create_UIBox_buttons()
-    local function button(id, text)
-        return {config = {id = id}, nodes = {{nodes = {{config = {text = text}}}}}}
+local function listed(id)
+    for _, row in ipairs(detail().nodes) do
+        for _, button in ipairs(row.nodes or {}) do
+            if button.id == id then return true end
+        end
     end
-    return {nodes = {button('discard_button', 'Discard'), button('play_button', 'Play')}}
+    return false
 end
-
-local F = G.FUNCS
-local detail
-function F.change_tab(e)
-    local tab = e.config.ref_table
-    detail = tab.tab_definition_function(tab.tab_definition_function_args)
-end
-
-local back = {config = {id = 'overlay_menu_back_button', button = 'options'}}
-G.OVERLAY_MENU = {get_UIE_by_ID = function(_, id)
-    assert(id == back.config.id)
-    return back
-end}
-local pixels = 0
-love.image = {newImageData = function(width, height)
-    return {setPixel = function(_, x, y)
-        assert(x >= 0 and x < width and y >= 0 and y < height)
-        pixels = pixels + 1
-    end}
-end}
-love.graphics.newImage = function() return {setFilter = noop, getDimensions = function() return 20, 10 end} end
-function Sprite() return {states = {collide = {}}} end
-load_mod('content')
-load_mod('grove_art')
-load_mod('grove')
-load_mod('mods')
-CardArea = {update = noop}
-load_mod('gameplay')
 
 local ids = {}
 for _, row in ipairs(G.UIDEF.morphe_mods().nodes) do
     for _, button in ipairs(row.nodes) do
         if button.id then
             F.morphe_mod_details{config = button}
-            assert(button.label[1]:find(detail.nodes[1].nodes[1].config.text, 1, true))
+            assert(button.label[1]:find(detail().nodes[1].nodes[1].config.text, 1, true))
             assert(not F.morphe_enabled(button.id))
             assert(back.config.button == 'morphe_mod_list')
             F[back.config.button]()
-            assert(detail.nodes[2].nodes[1].id == 'last_hand')
+            assert(listed(button.id))
             assert(back.config.button == 'options' and back.config.id == 'overlay_menu_back_button')
             ids[#ids + 1] = button.id
         end
     end
 end
-assert(#ids == 17)
-local filters = detail.nodes[1].nodes
+assert(#ids > 0)
+local filters = detail().nodes[1].nodes
 local covered = {}
 for i = 2, #filters do
     F.morphe_filter{config = filters[i]}
-    for _, row in ipairs(detail.nodes) do
+    for _, row in ipairs(detail().nodes) do
         for _, button in ipairs(row.nodes) do
             if button.id then covered[button.id] = true end
         end
@@ -102,26 +51,49 @@ for i = 2, 6 do
     G.P_CENTERS[center.key], pool[i] = center, center
 end
 F.morphe_mod_details{config = {id = 'first_shop'}}
-local row = detail.nodes[#detail.nodes - 2].nodes
+local row = detail().nodes[#detail().nodes - 2].nodes
 assert(#row == 6 and row[1].config.id == 'j_joker')
 F.morphe_mod_details{config = row[6]}
-assert(detail.nodes[#detail.nodes - 2].nodes[2].config.id == 'test_6')
+assert(detail().nodes[#detail().nodes - 2].nodes[2].config.id == 'test_6')
 F.morphe_search{config = {ref_table = {query = 'TEST_3'}}}
-row = detail.nodes[#detail.nodes - 2].nodes
+row = detail().nodes[#detail().nodes - 2].nodes
 assert(#row == 1 and row[1].config.id == 'test_3' and options.first_shop.joker == 'j_joker')
 F.morphe_search{config = {ref_table = {query = '['}}}
-assert(detail.nodes[#detail.nodes - 1].nodes[1].nodes[1].config.text == 'No matching Jokers')
+assert(detail().nodes[#detail().nodes - 1].nodes[1].nodes[1].config.text == 'No matching Jokers')
 F[back.config.button]()
 for i = 2, 6 do G.P_CENTERS[pool[i].key], pool[i] = nil, nil end
 options.easy.dollars = 100
-for mask = 0, 2 ^ #ids - 1 do
-    for i, id in ipairs(ids) do options[id].enabled = math.floor(mask / 2 ^ (i - 1)) % 2 == 1 end
+local function check_combination()
     for _, id in ipairs(ids) do assert((F.morphe_enabled(id) ~= nil) == options[id].enabled) end
     local game = {starting_params = {dollars = 4}}
     F.morphe_start(game)
     assert(game.starting_params.dollars == (options.easy.enabled and 100 or 4))
     assert(game.morphe_first_joker == (options.first_shop.enabled and 'j_joker' or nil))
     assert(F.morphe_wheel(4) == (options.wheel.enabled and 2 or 4))
+end
+
+-- Keep exhaustive coverage at the current size. For larger catalogs bound runtime
+-- by checking pairs, their complements and the all-off/all-on configurations.
+if #ids <= 17 then
+    for mask = 0, 2 ^ #ids - 1 do
+        for i, id in ipairs(ids) do options[id].enabled = math.floor(mask / 2 ^ (i - 1)) % 2 == 1 end
+        check_combination()
+    end
+else
+    for _, base in ipairs({false, true}) do
+        for _, id in ipairs(ids) do options[id].enabled = base end
+        check_combination()
+        for i, id in ipairs(ids) do
+            options[id].enabled = not base
+            check_combination()
+            for j = i + 1, #ids do
+                options[ids[j]].enabled = not base
+                check_combination()
+                options[ids[j]].enabled = base
+            end
+            options[id].enabled = base
+        end
+    end
 end
 
 local shop = {cards = {}, T = {x = 0, y = 0, w = 5}}
@@ -165,7 +137,7 @@ local pack = content.packs.pocket_grove
 local game = {round = 1, used_jokers = {}}
 G.GAME = game
 content.start(game, false)
-assert(pixels > 0 and game.morphe_content.pocket_grove == 1)
+assert(harness.pixels() > 0 and game.morphe_content.pocket_grove == 1)
 assert(content.compatible(game) and content.compatible({}))
 assert(not content.compatible{morphe_content = {pocket_grove = 2}})
 assert(not content.compatible{morphe_content = {unknown = 1}})
@@ -199,10 +171,10 @@ options.pocket_grove.enabled = true
 content.start({}, true)
 assert(not G.P_CENTERS.p_morphe_grove)
 F.morphe_mod_details{config = {id = pack.id}}
-local function previews() return detail.nodes[#detail.nodes - 2].nodes end
+local function previews() return detail().nodes[#detail().nodes - 2].nodes end
 for i, card in ipairs(pack.cards) do
     F.morphe_inspect(previews()[i])
-    local description = detail.nodes[#detail.nodes]
+    local description = detail().nodes[#detail().nodes]
     assert(description.key == card.key and description.set == (card.choices and 'Other' or card.center.set))
     F[back.config.button](back)
     assert(back.config.button == 'morphe_mod_list' and not G.P_CENTERS[card.key])
@@ -216,7 +188,7 @@ assert(#previews() == 2)
 F.morphe_mod_details{config = previews()[1]}
 assert(#previews() == 6)
 pack.cards[5], pack.cards[6] = nil, nil
-local toggle = detail.nodes[#detail.nodes]
+local toggle = detail().nodes[#detail().nodes]
 options.pocket_grove.enabled = false
 F.morphe_backup_content = function() error('write failed') end
 toggle.callback()
@@ -233,10 +205,10 @@ love.filesystem = {
 load_mod('mods')
 local catalog = G.UIDEF.morphe_mods()
 F.morphe_filter{config = catalog.nodes[1].nodes[5]}
-assert(#detail.nodes == 3 and detail.nodes[2].nodes[2].id == 'pokermon')
+assert(listed('pokermon'))
 F.morphe_mod_details{config = {id = 'pokermon'}}
 local function switch(value)
-    local control = detail.nodes[#detail.nodes - 1]
+    local control = detail().nodes[#detail().nodes - 1]
     control.ref_table[control.ref_value] = value
     control.callback()
 end
@@ -250,7 +222,7 @@ assert(not options.pokermon.enabled and not G.MORPHE_RELOAD)
 MORPHE_POKE_ACTIVE = true
 F.morphe_mod_details{config = {id = 'pokermon'}}
 local groups = {}
-for _, node in ipairs(detail.nodes) do
+for _, node in ipairs(detail().nodes) do
     for _, button in ipairs(node.nodes or {}) do
         if button.button == 'morphe_poke_group' then groups[button.ref_table[2]] = true end
     end
@@ -258,7 +230,7 @@ end
 assert(groups.energy and groups.joker_pool and groups.misc_no_restart)
 assert(groups.content and groups.visual and groups.misc_restart)
 F[back.config.button]()
-assert(detail.nodes[2].nodes[2].id == 'pokermon')
+assert(listed('pokermon'))
 print('Catalog filters, Pokermon switching, failed writes and native settings groups passed')
 
 options.slots.enabled = true
@@ -336,17 +308,17 @@ options.unlocks.enabled = true
 assert(F.morphe_stake_limit(0) == 3)
 F.morphe_mod_details{config = {id = 'unlocks'}}
 F.morphe_confirm_unlocks()
-assert(detail.nodes[#detail.nodes].button == 'morphe_apply_unlocks')
+assert(detail().nodes[#detail().nodes].button == 'morphe_apply_unlocks')
 F[back.config.button]()
 assert(not profile.all_unlocked and not pack.unlocked and saves == 0)
 F.morphe_confirm_unlocks()
-local confirm = {config = detail.nodes[#detail.nodes]}
+local confirm = {config = detail().nodes[#detail().nodes]}
 G.SETTINGS.profile = 2
 F.morphe_apply_unlocks(confirm)
 assert(not G.PROFILES[2].all_unlocked and saves == 0)
 G.SETTINGS.profile = 1
 F.morphe_apply_unlocks(confirm)
-assert(detail.nodes[#detail.nodes].nodes[1].config.text == 'All unlocks saved to this profile.')
+assert(detail().nodes[#detail().nodes].nodes[1].config.text == 'All unlocks saved to this profile.')
 assert(saves == 1 and profile.all_unlocked and pack.unlocked and pack.discovered)
 assert(G.P_SEALS.blue.discovered and G.P_BLINDS.boss.discovered and G.P_TAGS.tag.discovered)
 assert(#G.P_LOCKED == 1 and not demo.unlocked and not demo.discovered)

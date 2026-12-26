@@ -56,6 +56,28 @@ of downloads on first use. Original APKs are read only. Test outputs are deleted
 inspection. The tests do not install apps, sign APKs or exercise live services.
 
 For a faster repeat after setup, use `./gradlew :patches:testPatches` with the same
-properties to skip the Python and Lua suites. A filter without fixtures runs catalog
+properties to skip the standalone Python and Lua suites. A filter without fixtures runs catalog
 checks only. Always run the full local matrix before publishing changes to app-specific
 patch logic, and smoke-test UI and service changes on a suitable device.
+
+## Adding a Balatro mod
+
+1. Give the mod a stable ID and add it to a filter. The menu tests discover new entries and exercise each toggle and option cycle through its save callback.
+2. Add a case to [settings.lua](../patches/src/test/lua/balatro/settings.lua). Check the effect with the mod on and off. Use the actual choices supplied to the callback.
+3. Run `bash tools/test-patches.sh`. For changes to injected game code, also run with `-Pfixtures="$HOME/patch-apks" -Ppatch=an1` and repeat for `apkvision`.
+
+For example, the Wheel test checks every offered probability and verifies that disabling it restores the original odds.
+
+```lua
+test('wheel', function(options, menu)
+    for _, odds in ipairs(menu.odds) do
+        options.odds = odds
+        assert(F.morphe_wheel(9) == odds)
+    end
+    options.enabled = false
+    assert(F.morphe_wheel(9) == 9)
+end)
+```
+
+[Catalog tests](../patches/src/test/lua/balatro/catalog.lua) cover interactions and saved runs.
+[APK tests](../patches/src/test/lua/balatro/apk.lua) run the injected expressions and Pokermon settings builders with simulated game services. Register cases that need those environments in the `separate` table in `settings.lua`. Only use trusted local inputs.
