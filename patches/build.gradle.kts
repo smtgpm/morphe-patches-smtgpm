@@ -30,6 +30,7 @@ val patchListGeneratorClasspath = configurations.create("patchListGeneratorClass
 
 dependencies {
     testImplementation(libs.coroutines)
+    testImplementation(libs.junit)
     compileOnly(libs.gson)
     patchListGeneratorClasspath(libs.gson)
 
@@ -121,7 +122,7 @@ tasks.register<JavaExec>("testPatches") {
     group = "verification"
     description = "Check the compiled patch catalog and optionally apply patches to local APKs."
     val bundle = tasks.jar.flatMap { it.archiveFile }
-    dependsOn(tasks.testClasses, "buildAndroid")
+    dependsOn(tasks.test, "buildAndroid")
     classpath = sourceSets.test.get().runtimeClasspath
     mainClass.set("PatchTestsKt")
     maxHeapSize = "4g"

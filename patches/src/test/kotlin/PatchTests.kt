@@ -249,7 +249,6 @@ fun main(args: Array<String>) {
     val (bundle, filter, fixtures) = args
     java.util.logging.Logger.getLogger("").level = java.util.logging.Level.WARNING
     val index = checkBundle(File(bundle))
-    checkModCache()
     val failures = mutableListOf<String>()
     var count = 0
     for ((app, pkg) in apps) {
