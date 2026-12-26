@@ -49,6 +49,9 @@ private val reloadModsPatch = bytecodePatch {
     }
 }
 
+private fun File.ensureWritableDirectory(): Boolean =
+    (isDirectory || mkdirs()) && canWrite()
+
 @Suppress("unused")
 val pokermonPatch = rawResourcePatch(
     name = "Pokermon (experimental)",
@@ -60,13 +63,16 @@ val pokermonPatch = rawResourcePatch(
 
     // Skip intro may execute after this patch. Compile both profiles from the final Lua files.
     finalize {
-        val root = if (System.getProperty("java.vm.name") == "Dalvik") {
-            File(System.getProperty("java.io.tmpdir"))
+        // Manager can run the patcher in a process without a writable java.io.tmpdir.
+        // Keep temporary archives outside the APK resource tree.
+        val preferred = if (System.getProperty("java.vm.name") == "Dalvik") {
+            System.getProperty("java.io.tmpdir")?.let { File(it, "morphe/balatro") }
         } else {
-            File(System.getProperty("user.home"), ".cache")
+            System.getProperty("user.home")?.let { File(it, ".cache/morphe/balatro") }
         }
-        val cache = root.resolve("morphe/balatro")
-        if (!cache.isDirectory && !cache.mkdirs()) throw PatchException("Cannot create Pokermon download cache")
+        val cache = preferred?.takeIf { it.ensureWritableDirectory() }
+            ?: fileWorkspace.resolve("pokermon-cache").takeIf { it.ensureWritableDirectory() }
+            ?: throw PatchException("Cannot write Pokermon downloads to the patch workspace. Check available storage.")
         val main = get("assets/main.lua")
         val assets = main.parentFile
         val original = main.readBytes()
