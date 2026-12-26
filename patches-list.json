@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.13.0-dev.1",
+  "version": "1.13.0-dev.2",
   "patches": [
     {
       "name": "Add link to read full article under paywalls",
@@ -566,7 +566,7 @@
     },
     {
       "name": "In-game mods",
-      "description": "Adds a Mods tab to Settings with independent gameplay, touch and animation controls.",
+      "description": "Adds a Mods tab to Settings with gameplay controls and optional content packs.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -739,6 +739,47 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Pokermon (experimental)",
+      "description": "Loads a local Steamodded and Pokermon build. Use a separate install with In-game mods disabled.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.playstack.balatro.android",
+          "name": "Balatro (AN1 build)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#C0392B",
+          "signatures": [
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.9",
+              "versionCodes": {
+                "ARM64_V8A": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "balatro_1.9-an1.com.apk only."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "overlay",
+          "title": "Compiled Pokermon ZIP",
+          "description": "Absolute path to the ZIP created by tools/pokermon/build.py on this machine.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": null,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Refuse cookies and consent",

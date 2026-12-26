@@ -1,3 +1,15 @@
+## [1.13.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-26)
+
+### ✨ New Features
+
+* **Balatro:** add suit badges, boss reminders, extra slots and a searchable Joker picker ([08ea75e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/08ea75ee2c63fa7a282685ab5495efa79955f313))
+* **Balatro:** compile Pokermon and Steamodded for an offline AN1 build ([dbb7363](https://github.com/smtgpm/morphe-patches-smtgpm/commit/dbb7363197a7158579c62553cc8338401d75e983))
+* **Balatro:** filter the mod catalog and switch Pokermon profiles on Android ([b0db5cc](https://github.com/smtgpm/morphe-patches-smtgpm/commit/b0db5cc7e43531eb26b3b9706cb7a12ff6901d02))
+* **Balatro:** inspect content cards and paginate pack previews ([ba6b01c](https://github.com/smtgpm/morphe-patches-smtgpm/commit/ba6b01c9f66e0f2a0f40936cbca01d48bd01c01c))
+* **Balatro:** move individual unlocks into Cheats and confirm profile-wide unlocks ([8ac687e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8ac687e812d8176facc3be3cec334ec211e74c64))
+* **Balatro:** Register run-specific content packs and add Pocket Grove ([04f7c4d](https://github.com/smtgpm/morphe-patches-smtgpm/commit/04f7c4dc0215d1132e425bd9d07bdef07aa62841))
+* **Balatro:** share the Mods catalog and open Pokermon settings directly ([18537d2](https://github.com/smtgpm/morphe-patches-smtgpm/commit/18537d2512ffaceb6ceb4d9fd891b6422cdc3dc7))
+
 ## [1.13.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.12.0...v1.13.0-dev.1) (2026-12-26)
 
 ### ✨ New Features
