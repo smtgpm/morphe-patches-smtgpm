@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.12.0** (`main`) · **29 patches** across **6 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.13.0-dev.1** (`dev`) · **31 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
@@ -47,6 +47,17 @@
 | **Disable over-the-air updates** | Keeps the app's built-in interface code instead of downloading newer code from Doctolib, so the patched app does not change behind your back. |
 | **Log network requests** | For development: writes the app's requests and responses, which contain your personal and health data, to the system log (tag DoctolibNetwork). |
 | **Refuse cookies and consent** | Refuses all cookies and data sharing purposes automatically, without showing the consent notice. |
+
+---
+
+## French Coinche (com.eryodsoft.android.cards.coinche.lite)
+
+**Supported versions:** `3.3.3`
+
+| Patch | Details |
+|---|---|
+| **Disable analytics and crash reports** | Turns off Firebase Analytics, crash reports and the advertising ID, which the app collects without asking. |
+| **Remove ads** | Removes banners, full-screen ads and reward videos, like the paid version. |
 
 ---
 

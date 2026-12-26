@@ -1,3 +1,9 @@
+## [1.13.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.12.0...v1.13.0-dev.1) (2026-12-26)
+
+### ✨ New Features
+
+* Support French Coinche 3.3.3 with the Tarot ad and privacy patches ([2647193](https://github.com/smtgpm/morphe-patches-smtgpm/commit/2647193c8f0b472c14bd6a6e9e76ddb5d17d6904))
+
 ## [1.12.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.11.0...v1.12.0) (2026-12-24)
 
 ### ✨ New Features

@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-24T09:54:22",
-  "description": "## [1.12.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.11.0...v1.12.0) (2026-12-24)\n\n### ✨ New Features\n\n* **Balatro:** Move scoring fast-forward into a configurable in-game mod catalog ([89d0bd3](https://github.com/smtgpm/morphe-patches-smtgpm/commit/89d0bd3d4bfd17e9deef01a06169b74b798f94c8))\n\n### 🐛 Bug Fixes\n\n* **Balatro:** Return to the mod catalog with the settings Back button ([c4d605f](https://github.com/smtgpm/morphe-patches-smtgpm/commit/c4d605ff64456e966bf059d1b428ccc32c3876de))",
-  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.12.0/patches-1.12.0.mpp",
+  "created_at": "2026-12-26T11:01:35",
+  "description": "## [1.13.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.12.0...v1.13.0-dev.1) (2026-12-26)\n\n### ✨ New Features\n\n* Support French Coinche 3.3.3 with the Tarot ad and privacy patches ([2647193](https://github.com/smtgpm/morphe-patches-smtgpm/commit/2647193c8f0b472c14bd6a6e9e76ddb5d17d6904))",
+  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.13.0-dev.1/patches-1.13.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.12.0"
+  "version": "1.13.0-dev.1"
 }
