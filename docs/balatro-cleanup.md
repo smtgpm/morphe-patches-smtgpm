@@ -4,10 +4,10 @@
 
 **Remove potential malicious code (AN1 or APKVision)** targets two ARM64 builds of `com.playstack.balatro.android` version 1.9, build 48. It runs separately from **Offline sandbox**. Cleanup alone keeps Internet permission.
 
-| Input | APK SHA-256 |
-|---|---|
-| `balatro_1.9-an1.com.apk` | `1069415b3c419eff2593734df2ed4368979ff6c54298c77e12fcdc01edc819df` |
-| `Balatro-v1.9-full-apkvision.apk` | `8638885f61a001484f9a53d48bd214c1db32327ba94c38426182cface5a7a470` |
+| Input | APK SHA-256 | link |
+|---|---|---|
+| `balatro_1.9-an1.com.apk` | `1069415b3c419eff2593734df2ed4368979ff6c54298c77e12fcdc01edc819df` | https://an1.com/7388-balatro-apk.html |
+| `Balatro-v1.9-full-apkvision.apk` | `8638885f61a001484f9a53d48bd214c1db32327ba94c38426182cface5a7a470` | https://apkvision.org/games/strategy/balatro-116978/download/v1.9-apk/ |
 
 The compatibility metadata lists both repack signing certificates. The cleanup patch checks the single DEX digest, the native file list and the hashes of the three retained game libraries and shared string library. These checks do not cover every APK entry. Compare the whole file against the table before testing.
 

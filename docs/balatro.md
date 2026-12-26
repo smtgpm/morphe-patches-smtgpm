@@ -1,6 +1,6 @@
 # Balatro on Android
 
-These patches support **AN1 and APKVision 1.9, build 48 (ARM64)**. The Play Store build is unsupported.
+These patches support **[AN1](https://an1.com/7388-balatro-apk.html) and [APKVision](https://apkvision.org/games/strategy/balatro-116978/download/v1.9-apk/) 1.9, build 48 (ARM64)**. The Play Store build is unsupported.
 Check your file against the [tested APK hashes](balatro-cleanup.md). Cleanup removes known additions but cannot guarantee a third-party APK is safe.
 
 ## Setup
