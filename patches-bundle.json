@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T21:34:50",
-  "description": "## [1.13.0-dev.4](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-26)\n\n### 🐛 Bug Fixes\n\n* **Balatro:** fall back to Morphe workspace for Pokermon downloads ([f21e38e](https://github.com/smtgpm/morphe-patches-smtgpm/commit/f21e38e252fd75fe3400f0dc1b98c0c8524605a6))",
-  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.13.0-dev.4/patches-1.13.0-dev.4.mpp",
+  "created_at": "2026-12-26T22:16:35",
+  "description": "## [1.13.0-dev.5](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.4...v1.13.0-dev.5) (2026-12-26)\n\n### 🔧 Improvements\n\n* **Balatro:** reuse Manager's shared workspace for Pokermon archives ([093ad09](https://github.com/smtgpm/morphe-patches-smtgpm/commit/093ad090f4ccf1c931fb37fd90dc465fd649aead))\n\n### 🐛 Bug Fixes\n\n* **build:** run discoverable Gradle tests before patch list generation ([14e3cdf](https://github.com/smtgpm/morphe-patches-smtgpm/commit/14e3cdfe3f4c7a7940529a93af400790c00d15a2))",
+  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.13.0-dev.5/patches-1.13.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.13.0-dev.4"
+  "version": "1.13.0-dev.5"
 }

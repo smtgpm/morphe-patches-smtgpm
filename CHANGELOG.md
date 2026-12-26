@@ -1,3 +1,13 @@
+## [1.13.0-dev.5](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.4...v1.13.0-dev.5) (2026-12-26)
+
+### 🔧 Improvements
+
+* **Balatro:** reuse Manager's shared workspace for Pokermon archives ([093ad09](https://github.com/smtgpm/morphe-patches-smtgpm/commit/093ad090f4ccf1c931fb37fd90dc465fd649aead))
+
+### 🐛 Bug Fixes
+
+* **build:** run discoverable Gradle tests before patch list generation ([14e3cdf](https://github.com/smtgpm/morphe-patches-smtgpm/commit/14e3cdfe3f4c7a7940529a93af400790c00d15a2))
+
 ## [1.13.0-dev.4](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.3...v1.13.0-dev.4) (2026-12-26)
 
 ### 🐛 Bug Fixes
