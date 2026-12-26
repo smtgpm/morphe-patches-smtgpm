@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.13.0-dev.2",
+  "version": "1.13.0-dev.3",
   "patches": [
     {
       "name": "Add link to read full article under paywalls",
@@ -160,37 +160,6 @@
               "isExperimental": true,
               "minSdk": null,
               "description": "Untested version: patches check every target and stop if one is missing."
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Clear all AN1 Repack additions",
-      "description": "Removes the AN1.com update check, toast and string encryption library.",
-      "default": true,
-      "category": null,
-      "compatiblePackages": [
-        {
-          "packageName": "com.playstack.balatro.android",
-          "name": "Balatro (AN1 build)",
-          "description": null,
-          "apkFileType": "APK",
-          "appIconColor": "#C0392B",
-          "signatures": [
-            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
-          ],
-          "formFactor": "MOBILE",
-          "targets": [
-            {
-              "version": "1.9",
-              "versionCodes": {
-                "ARM64_V8A": 48
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "balatro_1.9-an1.com.apk only."
             }
           ]
         }
@@ -572,12 +541,13 @@
       "compatiblePackages": [
         {
           "packageName": "com.playstack.balatro.android",
-          "name": "Balatro (AN1 build)",
+          "name": "Balatro (AN1 or APKVision)",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#C0392B",
           "signatures": [
-            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98",
+            "a54b28d5675941c1d39d6937b4f8e4c69966dede417aca2785bd8dc840c8d1d8"
           ],
           "formFactor": "MOBILE",
           "targets": [
@@ -588,7 +558,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "balatro_1.9-an1.com.apk only."
+              "description": "AN1 or APKVision repack, build 48."
             }
           ]
         }
@@ -717,12 +687,13 @@
       "compatiblePackages": [
         {
           "packageName": "com.playstack.balatro.android",
-          "name": "Balatro (AN1 build)",
+          "name": "Balatro (AN1 or APKVision)",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#C0392B",
           "signatures": [
-            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98",
+            "a54b28d5675941c1d39d6937b4f8e4c69966dede417aca2785bd8dc840c8d1d8"
           ],
           "formFactor": "MOBILE",
           "targets": [
@@ -733,7 +704,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "balatro_1.9-an1.com.apk only."
+              "description": "AN1 or APKVision repack, build 48."
             }
           ]
         }
@@ -742,18 +713,19 @@
     },
     {
       "name": "Pokermon (experimental)",
-      "description": "Loads a local Steamodded and Pokermon build. Use a separate install with In-game mods disabled.",
+      "description": "Downloads and verifies Pokermon and Steamodded from GitHub (55 MB) for the in-game Mods catalog.",
       "default": false,
       "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.playstack.balatro.android",
-          "name": "Balatro (AN1 build)",
+          "name": "Balatro (AN1 or APKVision)",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#C0392B",
           "signatures": [
-            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98",
+            "a54b28d5675941c1d39d6937b4f8e4c69966dede417aca2785bd8dc840c8d1d8"
           ],
           "formFactor": "MOBILE",
           "targets": [
@@ -764,22 +736,12 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "balatro_1.9-an1.com.apk only."
+              "description": "AN1 or APKVision repack, build 48."
             }
           ]
         }
       ],
-      "options": [
-        {
-          "key": "overlay",
-          "title": "Compiled Pokermon ZIP",
-          "description": "Absolute path to the ZIP created by tools/pokermon/build.py on this machine.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": null,
-          "values": null
-        }
-      ]
+      "options": []
     },
     {
       "name": "Refuse cookies and consent",
@@ -999,6 +961,38 @@
       "options": []
     },
     {
+      "name": "Remove potential malicious code (AN1 or APKVision)",
+      "description": "Removes the AN1 updater and toast or the APKVision startup loader, plus the shared string library.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.playstack.balatro.android",
+          "name": "Balatro (AN1 or APKVision)",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#C0392B",
+          "signatures": [
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98",
+            "a54b28d5675941c1d39d6937b4f8e4c69966dede417aca2785bd8dc840c8d1d8"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.9",
+              "versionCodes": {
+                "ARM64_V8A": 48
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "AN1 or APKVision repack, build 48."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Rotate in both landscape directions",
       "description": "The game turns with the phone when it is held upside down in landscape.",
       "default": true,
@@ -1082,12 +1076,13 @@
       "compatiblePackages": [
         {
           "packageName": "com.playstack.balatro.android",
-          "name": "Balatro (AN1 build)",
+          "name": "Balatro (AN1 or APKVision)",
           "description": null,
           "apkFileType": "APK",
           "appIconColor": "#C0392B",
           "signatures": [
-            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98"
+            "1cbd2d0548bb11026d9ab4dbad4a2c9405ce796235d4003bcf0a0aed8bfe0c98",
+            "a54b28d5675941c1d39d6937b4f8e4c69966dede417aca2785bd8dc840c8d1d8"
           ],
           "formFactor": "MOBILE",
           "targets": [
@@ -1098,7 +1093,7 @@
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "balatro_1.9-an1.com.apk only."
+              "description": "AN1 or APKVision repack, build 48."
             }
           ]
         }

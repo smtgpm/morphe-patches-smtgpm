@@ -1,19 +1,19 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.13.0-dev.2** (`dev`) · **32 patches** across **7 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.13.0-dev.3** (`dev`) · **32 patches** across **7 apps** · back to [README](README.md)
 
 ---
 
-## Balatro (AN1 build) (com.playstack.balatro.android)
+## Balatro (AN1 or APKVision) (com.playstack.balatro.android)
 
 **Supported versions:** `1.9`
 
 | Patch | Details |
 |---|---|
-| **Clear all AN1 Repack additions** | Removes the AN1.com update check, toast and string encryption library. |
 | **In-game mods** | Adds a Mods tab to Settings with gameplay controls and optional content packs. |
 | **Offline sandbox** | Disables Google sign-in, cloud saves, the offline warning, tracking and billing. Removes network access and keeps only vibration and the app’s private receiver permission. |
-| **Pokermon (experimental)** | Loads a local Steamodded and Pokermon build. Use a separate install with In-game mods disabled.<br><sub>Options: Compiled Pokermon ZIP</sub> |
+| **Pokermon (experimental)** | Downloads and verifies Pokermon and Steamodded from GitHub (55 MB) for the in-game Mods catalog. |
+| **Remove potential malicious code (AN1 or APKVision)** | Removes the AN1 updater and toast or the APKVision startup loader, plus the shared string library. |
 | **Skip intro animation** | Opens the main menu directly at launch, without the animated logo and the menu's entrance animation. |
 
 ---

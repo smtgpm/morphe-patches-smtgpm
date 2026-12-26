@@ -179,11 +179,11 @@ Details: [docs/balatro.md](docs/balatro.md) · Security audit: [docs/balatro-sec
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.13.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.13.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**32 patches** across **7 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.13.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.13.0-dev.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**32 patches** across **7 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Balatro (AN1 build)**](PATCHES.md#balatro-an1-build-complaystackbalatroandroid) | 5 | `1.9` | [`com.playstack.balatro.android`](https://play.google.com/store/apps/details?id=com.playstack.balatro.android) |
+| 1 | [**Balatro (AN1 or APKVision)**](PATCHES.md#balatro-an1-or-apkvision-complaystackbalatroandroid) | 5 | `1.9` | [`com.playstack.balatro.android`](https://play.google.com/store/apps/details?id=com.playstack.balatro.android) |
 | 2 | [**Belote.com**](PATCHES.md#belotecom-comgameduellmobilebelote) | 9 | `2.12.9` | [`com.gameduell.mobile.belote`](https://play.google.com/store/apps/details?id=com.gameduell.mobile.belote) |
 | 3 | [**Doctolib**](PATCHES.md#doctolib-frdoctolibwww) | 6 | `5.21.0` | [`fr.doctolib.www`](https://play.google.com/store/apps/details?id=fr.doctolib.www) |
 | 4 | [**French Coinche**](PATCHES.md#french-coinche-comeryodsoftandroidcardscoinchelite) | 2 | `3.3.3` | [`com.eryodsoft.android.cards.coinche.lite`](https://play.google.com/store/apps/details?id=com.eryodsoft.android.cards.coinche.lite) |

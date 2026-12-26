@@ -1,3 +1,10 @@
+## [1.13.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.2...v1.13.0-dev.3) (2026-12-26)
+
+### ✨ New Features
+
+* **Balatro:** automatically install verified Pokermon and Steamodded downloads ([ad288a5](https://github.com/smtgpm/morphe-patches-smtgpm/commit/ad288a54719257d064ed96fc1d5238d72f127d09))
+* **Balatro:** clean APKVision and AN1 repacks with a shared verified patch ([558f8e0](https://github.com/smtgpm/morphe-patches-smtgpm/commit/558f8e0ab876670d522eb8c4c0a2ac3f3df5c1a9))
+
 ## [1.13.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.1...v1.13.0-dev.2) (2026-12-26)
 
 ### ✨ New Features
