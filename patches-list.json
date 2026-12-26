@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.12.0",
+  "version": "1.13.0-dev.1",
   "patches": [
     {
       "name": "Add link to read full article under paywalls",
@@ -256,6 +256,35 @@
               "version": "3.3.2",
               "versionCodes": {
                 "ARM64_V8A": 50000036
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Single APK, available on apkpure.com."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Untested version."
+            }
+          ]
+        },
+        {
+          "packageName": "com.eryodsoft.android.cards.coinche.lite",
+          "name": "French Coinche",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": [
+            "36d9f9b1c1043305643e5964c006270693d6a5afe92e26ce0621f7df437d23e2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.3",
+              "versionCodes": {
+                "ARM64_V8A": 50000032
               },
               "isExperimental": false,
               "minSdk": null,
@@ -808,6 +837,35 @@
               "version": "3.3.2",
               "versionCodes": {
                 "ARM64_V8A": 50000036
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Single APK, available on apkpure.com."
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Untested version."
+            }
+          ]
+        },
+        {
+          "packageName": "com.eryodsoft.android.cards.coinche.lite",
+          "name": "French Coinche",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#1B5E20",
+          "signatures": [
+            "36d9f9b1c1043305643e5964c006270693d6a5afe92e26ce0621f7df437d23e2"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.3.3",
+              "versionCodes": {
+                "ARM64_V8A": 50000032
               },
               "isExperimental": false,
               "minSdk": null,
