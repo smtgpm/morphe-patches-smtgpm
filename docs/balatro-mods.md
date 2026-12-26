@@ -74,7 +74,7 @@ Without the Saves tab, the backup is local to the app (`morphe-content-<profile>
 
 ## Pokermon
 
-In a [combined AN1 build](../tools/pokermon/README.md), open **Mods → Cards & packs → Pokermon**.
+After [installing Pokermon](../tools/pokermon/README.md) on AN1 or APKVision 1.9, open **Mods → Cards & packs → Pokermon**.
 Turn on **Enable** and close the menu to reload. During a run, the switch waits until the next launch.
 Normal and Pokermon runs have separate profiles. Switch back to resume a run or import its backup.
 

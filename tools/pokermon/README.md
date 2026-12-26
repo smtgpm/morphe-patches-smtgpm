@@ -1,4 +1,14 @@
-# Pokermon for Balatro AN1 1.9
+# Pokermon for Balatro 1.9
+
+Select **Pokermon (experimental)** in Morphe when patching AN1 or APKVision 1.9.
+Morphe also applies repack cleanup, **Offline sandbox** and **In-game mods**.
+**Skip intro animation** is optional.
+
+The first patch downloads about 55 MB from GitHub. Morphe checks both archives against
+pinned SHA-256 hashes before extracting them. No ZIP selection or Python setup is needed.
+Later builds can use the verified downloads offline while they remain in the patcher's cache.
+If verification fails, patching stops. Check your connection and retry. If GitHub has
+changed the archives, an updated patch may be needed. The game itself stays offline.
 
 ## Settings
 
@@ -13,30 +23,22 @@ The two modes share settings. Each has its own three profiles, collection progre
 Switch back to resume a run in its original mode. Import backups in the mode where they were made.
 Export important saves before testing.
 
-## Build the combined clone
+## Regenerating the edit plan
 
-Use Python 3.11 or newer. Supply trusted copies of Pokermon 3.9.2-1221a and Steamodded 26.1223.0
-as `Pokermon-main.zip` and `smods-26.1223.0.zip` in the same folder.
-The compiler applies the supplied Lovely rules locally. No Linux injector is needed.
-
-Start with an offline AN1 1.9 clone patched with the updated **In-game mods** and
-**Export and import saves** patches from the general Morphe branch. The latter provides the
-Android reload bridge. Enable **Settings → Mods → Cheats → Unlocks** for individual unlock buttons.
-Run the following before final APK alignment and signing.
+Maintainers need Python 3.11 or newer. Put Pokermon 3.9.2-1221a and Steamodded 26.1223.0
+in one directory as `Pokermon-main.zip` and `smods-26.1223.0.zip`. Match the revisions in
+`PokermonSources.kt`. Build two APKs with cleanup, Offline sandbox and In-game mods.
+Leave Pokermon off and enable Skip intro animation only for the second build.
 
 ```sh
-python3 tools/pokermon/build.py /path/to/morphe-clone.apk /path/to/balatroMods /tmp/catalog.apk
+python3 tools/pokermon/plan.py /path/to/balatroMods patches/src/main/resources/balatro/pokermon.plan.gz catalog.apk skip-intro.apk
 python3 -m unittest discover -s tools/pokermon
 (cd tools/pokermon && texlua tests.lua)
 ```
 
-The output is unsigned and preserves the input package ID. Align it and sign it with your clone key.
-Keep builds private because they contain game files and executable mod code. Preserve upstream licenses.
-Once installed, switching modes requires no further patching.
-
-## Standalone overlay
-
-For the separate **Pokermon (experimental)** patch, pass the original AN1 APK as input and a new `.zip` output path instead. Select that ZIP in Morphe and disable **In-game mods** and **Skip intro animation** for this variant. It does not provide catalog switching.
+Regenerate the plan whenever the affected Lua files, adapter or mod versions change.
+The plan stores copy instructions, inserted text and hashes for both input and output.
+Keep the APKs private and preserve upstream licenses.
 
 ## Compatibility
 
