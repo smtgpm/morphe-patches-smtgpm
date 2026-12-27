@@ -78,6 +78,21 @@ def target_path(name):
 
 def prepare(name, source):
     if name == 'card.lua' and 'G.MORPHE_CONTENT' in source:
+        # Steamodded matches the function header and debuff check as a pair.
+        # Move the Grove-only branch past that pair before applying Lovely rules.
+        header = 'function Card:calculate_joker(context)\n'
+        guard = '    if self.debuff then return nil end\n'
+        start = source.index(header) + len(header)
+        end = source.index(guard, start)
+        grove = source[start:end]
+        if not grove.strip().startswith('if G.MORPHE_CONTENT.cards['):
+            raise ValueError('Unexpected Pocket Grove Joker hook')
+        source = source[:start] + guard + grove + source[end + len(guard):]
+
+        # Leave the vanilla Hermit condition intact for the center.can_use hook.
+        source = source.replace("if G.MORPHE_CONTENT.cards[self.config.center_key] or self.ability.name == 'The Hermit'",
+                                "if G.MORPHE_CONTENT.cards[self.config.center_key] then return true end\n"
+                                "        if self.ability.name == 'The Hermit'")
         # Keep the Grove branch ahead of the Steamodded booster factory.
         source = source.replace("elseif self.ability.name:find('Arcana') then",
                                 "end\n        if self.ability.name:find('Arcana') then")
@@ -85,6 +100,17 @@ def prepare(name, source):
         icon = "{n=G.UIT.O, config={object = temp_blind, focus_with_object = true}}"
         source = source.replace("G.UIDEF.morphe_icon(" + icon + ", v, 'blinds')", icon)
     return source
+
+
+def validate_card_hooks(source):
+    for method, call in (
+        ('calculate_joker', 'obj:calculate(self, context)'),
+        ('can_use_consumeable', 'obj:can_use(self)'),
+        ('use_consumeable', 'obj:use(self, area, copier)'),
+    ):
+        body = source.partition('function Card:' + method + '(')[2].partition('\nfunction ')[0]
+        if body.count(call) != 1:
+            raise ValueError(f'Expected one Steamodded {method} hook')
 
 
 def compile_rules(game, mods, dest, report, catalog):
@@ -126,6 +152,10 @@ def compile_rules(game, mods, dest, report, catalog):
                     rule['payload'] = rule['payload'].replace('{{lovely_hack:patch_dir}}', folder)
                     files[target], count = {'pattern': pattern, 'regex': regex}[kind](files[target], rule)
             report.writerow([path, number, kind, target, count, rule.get('times', '')])
+    # Missing optional desktop rules are expected. Missing card dispatch silently
+    # disables every modded Joker or consumable, so never ship such a plan.
+    if catalog:
+        validate_card_hooks(files['card.lua'])
     boot = Path(__file__).with_name('init.lua').read_text()
     for name, path, _ in modules:
         boot += f'package.preload["{name}"] = function(...) return assert(love.filesystem.load("{path}"))(...) end\n'

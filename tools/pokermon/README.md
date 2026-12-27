@@ -25,7 +25,7 @@ Pokermon is experimental. Some card effects and shaders may behave differently o
 <details>
 <summary>Maintainers · Compatibility and build instructions</summary>
 
-The adapter supports a subset of Lovely 0.9. In the combined test build, 61 of 1,147 rules had no matches. One shiny shader used a fallback on the emulator.
+The adapter supports a subset of Lovely 0.9. In the combined test build, 57 of 1,147 rules had no matches. One shiny shader used a fallback on the emulator.
 
 Maintainers need Python 3.11 or newer. Put Pokermon 3.9.2-1221a and Steamodded 26.1223.0
 in one directory as `Pokermon-main.zip` and `smods-26.1223.0.zip`. Match the revisions in

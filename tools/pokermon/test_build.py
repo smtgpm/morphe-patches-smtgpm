@@ -1,9 +1,27 @@
 import unittest
 
-from build import android_asset, pattern, regex, target_path
+from build import android_asset, pattern, prepare, regex, target_path, validate_card_hooks
 
 
 class CompilerTest(unittest.TestCase):
+    def test_grove_preserves_steamodded_anchors(self):
+        header = 'function Card:calculate_joker(context)\n'
+        guard = '    if self.debuff then return nil end\n'
+        grove = '    if G.MORPHE_CONTENT.cards[self.config.center_key] then return end\n'
+        source = (header + grove + guard + 'end\n'
+                  "if G.MORPHE_CONTENT.cards[self.config.center_key] or self.ability.name == 'The Hermit' "
+                  'or self.ability.consumeable.hand_type then')
+        result = prepare('card.lua', source)
+        self.assertIn(header + guard + grove, result)
+        self.assertIn("if self.ability.name == 'The Hermit' or self.ability.consumeable.hand_type", result)
+
+    def test_other_card_effects_cannot_mask_missing_joker_hook(self):
+        source = ('function Card:calculate_enhancement(context)\n'
+                  '    obj:calculate(self, context)\nend\n'
+                  'function Card:calculate_joker(context)\nend')
+        with self.assertRaisesRegex(ValueError, 'calculate_joker'):
+            validate_card_hooks(source)
+
     def test_mobile_profile_has_two_metadata_blocks(self):
         rule = dict(pattern='if * then\nend', match_indent=True, position='after', payload='init()', times=1)
         source = '  if a then\n  end\nif b then\nend\n'

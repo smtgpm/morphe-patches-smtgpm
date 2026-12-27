@@ -148,7 +148,8 @@ private fun checkBundle(bundle: File): Map<Pair<String, String>, Patch> {
 private fun checkModScripts(apk: ZipFile, directory: File, pokermon: Boolean) {
     val root = if (pokermon) "morphe-poke/" else ""
     val scripts = mutableListOf("${root}game", "${root}card", "${root}functions/UI_definitions")
-    if (pokermon) scripts += listOf("Mods/Pokermon/config", "Mods/Pokermon/pokeui")
+    scripts += "${root}functions/common_events"
+    if (pokermon) scripts += listOf("Mods/Pokermon/config", "Mods/Pokermon/pokeui", "Mods/Pokermon/pokemon/pokejokers_01")
     for (script in scripts) {
         val target = directory.resolve(script.substringAfterLast('/') + ".lua")
         apk.getInputStream(requireNotNull(apk.getEntry("assets/$script.lua"))).use { input ->

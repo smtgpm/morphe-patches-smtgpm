@@ -55,7 +55,68 @@ for mask = 0, 15 do
     assert(instant == mods.planets.enabled)
 end
 print('PASS patched seed, cash out, planet and Hermit behavior')
+-- Test the compiled card dispatch, including both the loader and Pocket Grove.
+local function noop() end
+local methods = {can_calculate = function(self) return not self.debuff end}
+env.Card, env.localize, env.type, env.ipairs, env.next = methods, localize, type, ipairs, next
+env.stop_use = noop
+env.SMODS = {
+    custom_debuff_handling = {}, Sticker = {obj_buffer = {}}, optional_features = {},
+    get_card_areas = function() return {G.jokers} end,
+    calculate_retriggers = function() return {} end
+}
+hook('calculate_joker', card:match('(function Card:calculate_joker.-)\nfunction Card:is_suit'))()
+hook('consumables', card:match('(function Card:use_consumeable.-)\nfunction Card:check_use'))()
+hook('eval_card', read('common_events'):match('(function eval_card.-\nend)'))()
+
+G.jokers = {cards = {}}
+G.GAME.used_jokers, G.GAME.round = {}, 1
+G.SETTINGS.morphe_mods.pocket_grove = {enabled = true}
+G.MORPHE_CONTENT.start(G.GAME, false)
+assert(G.MORPHE_CONTENT.shop_pack(2) == 'p_morphe_grove')
+local function make(center, key)
+    return setmetatable({
+        area = G.jokers, config = {center_key = key, center = center},
+        ability = {set = center.set or 'Joker', name = center.name, mult = center.config.mult or 0, x_mult = 1,
+            t_mult = 0, t_chips = 0,
+            extra = center.config.extra, consumeable = center.consumeable and {}},
+        set_sprites = noop, set_cost = noop, juice_up = noop
+    }, {__index = methods})
+end
+local function score(joker, key, expected)
+    local context = {cardarea = G.jokers, scoring_hand = {}, joker_main = true}
+    local result = env.eval_card(joker, context)
+    assert(result.jokers and result.jokers[key] == expected, joker.config.center_key)
+    joker.debuff = true
+    assert(not env.eval_card(joker, context).jokers)
+    joker.debuff = false
+end
+
+local moss = make(G.P_CENTERS.j_morphe_mossling, 'j_morphe_mossling')
+G.jokers.cards[1] = moss
+score(moss, 'mult_mod', 4)
+local dew = make(G.P_CENTERS.c_morphe_sun_dew, 'c_morphe_sun_dew')
+assert(dew:can_use_consumeable(true, true))
+dew:use_consumeable(nil, dew)
+assert(moss.config.center_key == 'j_morphe_bloomhorn')
+score(moss, 'mult_mod', 12)
+print('PASS Pocket Grove Joker scoring and Sun Dew evolution')
 if arg[2] ~= 'pokermon' then return end
+
+local pokemon = read('pokejokers_01')
+local function basic(name)
+    local definition = assert(pokemon:match('local ' .. name .. '%s*=%s*({.-\n})'))
+    local center = hook(name, 'return ' .. definition)()
+    return make(center, 'j_poke_' .. name)
+end
+score(basic('caterpie'), 'mult_mod', 3)
+score(basic('weedle'), 'chip_mod', 20)
+local allowed = false
+local item = make({consumeable = true, config = {}, can_use = function() return allowed end}, 'test')
+assert(not item:can_use_consumeable(true, true))
+allowed = true
+assert(item:can_use_consumeable(true, true))
+print('PASS Pokermon Joker scoring and consumable eligibility')
 
 -- Run the upstream settings builders with the same config table used by the adapter.
 local config = assert(load(read('config'), 'config', 't', {}))()
