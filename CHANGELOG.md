@@ -1,3 +1,9 @@
+## [1.13.0-dev.6](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.5...v1.13.0-dev.6) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Balatro:** restore Pokermon card effects alongside Pocket Grove ([70fa47c](https://github.com/smtgpm/morphe-patches-smtgpm/commit/70fa47c5438a1f3851df1235f495672b93de32f7))
+
 ## [1.13.0-dev.5](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0-dev.4...v1.13.0-dev.5) (2026-12-26)
 
 ### 🔧 Improvements
