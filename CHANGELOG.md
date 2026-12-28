@@ -1,3 +1,10 @@
+## [1.14.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0...v1.14.0-dev.1) (2026-12-28)
+
+### ✨ New Features
+
+* **Exoty Belote:** automate rewards and add ad, privacy and Unity patches ([baff749](https://github.com/smtgpm/morphe-patches-smtgpm/commit/baff7497b7ab559597126045fd8529909c719b31))
+* **Le Monde:** Support 9.31.1 (910020242) ([ec82cbe](https://github.com/smtgpm/morphe-patches-smtgpm/commit/ec82cbe0c8b715f2dfa4781cbe3e30d71d695489))
+
 ## [1.13.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.12.0...v1.13.0) (2026-12-27)
 
 ### ✨ New Features
