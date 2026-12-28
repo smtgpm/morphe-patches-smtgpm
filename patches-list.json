@@ -20,9 +20,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "9.30",
+              "version": "9.31.1",
               "versionCodes": {
-                "ARM64_V8A": 910020240
+                "ARM64_V8A": 910020242
               },
               "isExperimental": false,
               "minSdk": null,
@@ -365,9 +365,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "9.30",
+              "version": "9.31.1",
               "versionCodes": {
-                "ARM64_V8A": 910020240
+                "ARM64_V8A": 910020242
               },
               "isExperimental": false,
               "minSdk": null,
@@ -439,9 +439,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "9.30",
+              "version": "9.31.1",
               "versionCodes": {
-                "ARM64_V8A": 910020240
+                "ARM64_V8A": 910020242
               },
               "isExperimental": false,
               "minSdk": null,
@@ -799,9 +799,9 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "9.30",
+              "version": "9.31.1",
               "versionCodes": {
-                "ARM64_V8A": 910020240
+                "ARM64_V8A": 910020242
               },
               "isExperimental": false,
               "minSdk": null,

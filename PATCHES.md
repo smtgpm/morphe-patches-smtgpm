@@ -75,7 +75,7 @@
 
 ## Le Monde (com.lemonde.androidapp)
 
-**Supported versions:** `9.30`
+**Supported versions:** `9.31.1`
 
 | Patch | Details |
 |---|---|
