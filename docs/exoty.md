@@ -27,7 +27,7 @@ sessions still need testing on Android. Back up guest progress before reinstalli
   background** reuse the Unity patches. The latter runs a foreground service
   for up to five minutes. The server can still time out a table.
 
-**MicroG-RE support** is optional. Enable it only if using MicroG-RE.
+**MicroG support** is optional. Choose MicroG-Morphe 8+ (default) or MicroG-RE 7.6 under **MicroG provider** before patching.
 There is no port of Belote.com's trick browser or seat statistics. Exoty uses
 different table views. No purchases, video completions or rescue actions are automated.
 

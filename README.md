@@ -42,9 +42,9 @@ Some apps also accept newer versions as experimental. Balatro requires one of th
 | Keep the game connection in the background | Switching to another app for a few minutes, e.g. to read a message, no longer drops you from the table. |
 | Disable analytics and tracking | Turns off Firebase Analytics, Adjust, Braze and the Facebook SDK's tracking, and hides the advertising ID. |
 | Rotate in both landscape directions | Turns with the phone when it is held upside down. |
-| MicroG-RE support | Allows Google sign-in through MicroG-RE. |
+| MicroG support | Allows Google sign-in through MicroG-Morphe 8+ or MicroG-RE 7.6. |
 
-Link your progress to Google or Facebook before uninstalling. For Google sign-in, install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases) and sign in there first.
+Link your progress to Google or Facebook before uninstalling. For Google sign-in, install [MicroG](https://github.com/MorpheApp/MicroG-RE/releases) and sign in there first. Both card games default to MicroG-Morphe 8+ when the patch is enabled. For MicroG-RE 7.6, select it under **MicroG provider** before patching.
 
 To build an APKM from your phone, use the paths printed by the first command in the two `adb pull` commands.
 
@@ -71,7 +71,7 @@ zip -0 belote-2.12.9.apkm base.apk split_config.arm64_v8a.apk
 | Disable analytics and tracking | Limits Adjust, GameAnalytics, Firebase and Facebook tracking and removes advertising ID permissions. |
 | Rotate in both landscape directions | Lets the game follow the phone in landscape. |
 | Keep the game connection in the background | Runs a foreground service for up to five minutes while you switch apps. |
-| MicroG-RE support | Optionally enables Google sign-in through MicroG-RE. |
+| MicroG support | Optionally enables Google sign-in through MicroG-Morphe 8+ or MicroG-RE 7.6. |
 
 Use the full ARM64 XAPK from APKPure. Tested with the patcher only.
 

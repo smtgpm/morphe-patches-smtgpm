@@ -47,7 +47,7 @@ private val catalog = mapOf(
         Case("Speed up reward animations", 0, dex = false, native = true),
         Case("Rotate in both landscape directions", 0),
         Case("Keep the game connection in the background", 1, manifest = true),
-        Case("MicroG-RE support", 1, manifest = true, enabled = false),
+        Case("MicroG support", 1, manifest = true, enabled = false),
         Case("Claim daily login automatically", 0, dex = false, native = true),
         Case("Claim completed quests automatically", 0, dex = false, native = true),
         Case("Remove full-screen ads", 0, dex = false, native = true),
@@ -65,7 +65,7 @@ private val catalog = mapOf(
         Case("Claim rewards automatically", 2, native = true),
         tracking,
         Case("Keep the game connection in the background", 2, manifest = true),
-        Case("MicroG-RE support", 2, manifest = true),
+        Case("MicroG support", 2, manifest = true),
         Case("Remove full-screen ads", 2, native = true),
         Case("Rotate in both landscape directions", 1),
         Case("Show win rates at the table", 2, native = true),
@@ -147,6 +147,10 @@ private fun checkBundle(bundle: File): Map<Pair<String, String>, Patch> {
                 val option = patch.options.values.single()
                 check(option.key == "allowedCertificates" && option.required)
                 check(option.default.toString().matches(Regex("[a-f0-9]{64}")))
+            } else if (name == "MicroG support") {
+                val option = patch.options.values.single()
+                check(option.key == "microGProvider" && option.required && option.default == "app.morphe")
+                check(option.values?.values?.toSet() == setOf("app.morphe", "app.revanced"))
             } else check(patch.options.values.isEmpty()) { "$name: unexpected options" }
         }
     }
@@ -255,6 +259,23 @@ private fun verifyOutput(input: File, output: File, cases: List<Case>, pkg: Stri
     }
 }
 
+private fun verifyMicroG(output: File, vendor: String) {
+    ZipFile(output).use { apk ->
+        val manifest = apk.getInputStream(apk.getEntry(MANIFEST)).use { it.readBytes() }
+        fun contains(value: String) = listOf(Charsets.UTF_8, Charsets.UTF_16LE).any { value in manifest.toString(it) }
+        val gms = "$vendor.android.gms"
+        check(contains("$gms.SPOOFED_PACKAGE_NAME") && contains("$gms.SPOOFED_PACKAGE_SIGNATURE"))
+        check(contains("app.revanced.MICROG_PACKAGE_NAME") == (vendor == "app.revanced"))
+        val strings = apk.entries().asSequence().filter { it.name.matches(Regex("classes[0-9]*[.]dex")) }
+            .flatMap { entry ->
+                val bytes = apk.getInputStream(entry).use { it.readBytes() }
+                DexBackedDexFile(null, java.nio.ByteBuffer.wrap(bytes)).stringReferences.asSequence().map { it.string }
+            }.filter { it.startsWith("app.morphe") || it.startsWith("app.revanced") }.toSet()
+        check(vendor in strings && gms in strings && strings.any { it.startsWith("$gms.") && it.endsWith(".START") })
+        check(strings.none { it.endsWith(".android.gms") && it != gms })
+    }
+}
+
 private fun exercise(input: File, pkg: String, patches: Set<Patch>, cases: List<Case>) {
     val temp = Files.createTempDirectory("patch-test").toFile()
     try {
@@ -283,6 +304,9 @@ private fun exercise(input: File, pkg: String, patches: Set<Patch>, cases: List<
             patcher.get().applyTo(output)
         }
         verifyOutput(input, output, cases, pkg)
+        patches.singleOrNull { it.name == "MicroG support" }?.let {
+            verifyMicroG(output, it.options["microGProvider"].value as String)
+        }
     } finally {
         temp.deleteRecursively()
     }
@@ -318,7 +342,18 @@ fun main(args: Array<String>) {
             try {
                 val elapsed = measureTimeMillis {
                     val patches = group.map { index.getValue(pkg to it.name) }.toSet()
-                    exercise(File(fixtures, "$app.apk"), pkg, patches, group)
+                    val input = File(fixtures, "$app.apk")
+                    exercise(input, pkg, patches, group)
+                    if (group.singleOrNull()?.name == "MicroG support") {
+                        val options = patches.single().options
+                        check(options["microGProvider"].value == "app.morphe")
+                        try {
+                            options["microGProvider"] = "app.revanced"
+                            exercise(input, pkg, patches, group)
+                        } finally {
+                            options["microGProvider"] = "app.morphe"
+                        }
+                    }
                 }
                 println("PASS $label (${elapsed}ms)")
             } catch (e: Exception) {
