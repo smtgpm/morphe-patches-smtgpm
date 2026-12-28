@@ -186,14 +186,14 @@ Use the APKMirror `.apkm`. Breaking news alerts still work. Subscriber-only arti
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.14.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.14.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**41 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.14.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/releases/tag/v1.14.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**43 patches** across **8 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**Balatro (AN1 or APKVision)**](PATCHES.md#balatro-an1-or-apkvision-complaystackbalatroandroid) | 5 | `1.9` | [`com.playstack.balatro.android`](https://play.google.com/store/apps/details?id=com.playstack.balatro.android) |
 | 2 | [**Belote.com**](PATCHES.md#belotecom-comgameduellmobilebelote) | 9 | `2.12.9` | [`com.gameduell.mobile.belote`](https://play.google.com/store/apps/details?id=com.gameduell.mobile.belote) |
 | 3 | [**Doctolib**](PATCHES.md#doctolib-frdoctolibwww) | 6 | `5.21.0` | [`fr.doctolib.www`](https://play.google.com/store/apps/details?id=fr.doctolib.www) |
-| 4 | [**Exoty Belote**](PATCHES.md#exoty-belote-comgamparkbelote) | 9 | `7.6.0` | [`com.gampark.belote`](https://play.google.com/store/apps/details?id=com.gampark.belote) |
+| 4 | [**Exoty Belote**](PATCHES.md#exoty-belote-comgamparkbelote) | 11 | `7.6.0` | [`com.gampark.belote`](https://play.google.com/store/apps/details?id=com.gampark.belote) |
 | 5 | [**French Coinche**](PATCHES.md#french-coinche-comeryodsoftandroidcardscoinchelite) | 2 | `3.3.3` | [`com.eryodsoft.android.cards.coinche.lite`](https://play.google.com/store/apps/details?id=com.eryodsoft.android.cards.coinche.lite) |
 | 6 | [**French Tarot**](PATCHES.md#french-tarot-comeryodsoftandroidcardstarotlite) | 2 | `3.3.2` | [`com.eryodsoft.android.cards.tarot.lite`](https://play.google.com/store/apps/details?id=com.eryodsoft.android.cards.tarot.lite) |
 | 7 | [**Le Monde**](PATCHES.md#le-monde-comlemondeandroidapp) | 4 | `9.31.1` | [`com.lemonde.androidapp`](https://play.google.com/store/apps/details?id=com.lemonde.androidapp) |

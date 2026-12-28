@@ -1,3 +1,10 @@
+## [1.14.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.14.0-dev.1...v1.14.0-dev.2) (2026-12-28)
+
+### ✨ New Features
+
+* **Exoty Belote:** skip onboarding and hide purchase promotions ([8432579](https://github.com/smtgpm/morphe-patches-smtgpm/commit/843257937754b665021cec5e17d032c519029f0a))
+* support Morphe MicroG 8 and legacy MicroG-RE in both Belote games ([573a16c](https://github.com/smtgpm/morphe-patches-smtgpm/commit/573a16c507eab831fd2caa3ffa200d6b892fbf72))
+
 ## [1.14.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0...v1.14.0-dev.1) (2026-12-28)
 
 ### ✨ New Features

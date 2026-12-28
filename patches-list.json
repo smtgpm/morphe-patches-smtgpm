@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.14.0-dev.1",
+  "version": "1.14.0-dev.2",
   "patches": [
     {
       "name": "Add link to read full article under paywalls",
@@ -686,6 +686,44 @@
       "options": []
     },
     {
+      "name": "Hide purchase promotions",
+      "description": "Hide automatic offers, post-game promotions, lobby sales widgets and the shop promotion badge.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.gampark.belote",
+          "name": "Exoty Belote",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1B5E20",
+          "signatures": [
+            "c1b4eeac87db4fe1fda1c42820084af623f954ce85e09a36dbb6182d2dd4b4bf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 7823
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "APKPure arm64-v8a"
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Untested version. Requires arm64-v8a."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "In-game mods",
       "description": "Adds a Mods tab to Settings with gameplay controls and optional content packs.",
       "default": true,
@@ -832,8 +870,8 @@
       "options": []
     },
     {
-      "name": "MicroG-RE support",
-      "description": "Allows Google sign-in through MicroG-RE (needed after patching).",
+      "name": "MicroG support",
+      "description": "Allows Google sign-in through MicroG-Morphe 8+ or MicroG-RE 7.6.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -867,11 +905,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGProvider",
+          "title": "MicroG provider",
+          "description": "Choose the version installed on the device. Changing providers requires patching again.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "app.morphe",
+          "values": {
+            "MicroG-Morphe 8+": "app.morphe",
+            "MicroG-RE 7.6": "app.revanced"
+          }
+        }
+      ]
     },
     {
-      "name": "MicroG-RE support",
-      "description": "Allows Google sign-in through MicroG-RE (needed after patching).",
+      "name": "MicroG support",
+      "description": "Allows Google sign-in through MicroG-Morphe 8+ or MicroG-RE 7.6.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -905,7 +956,20 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "microGProvider",
+          "title": "MicroG provider",
+          "description": "Choose the version installed on the device. Changing providers requires patching again.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "app.morphe",
+          "values": {
+            "MicroG-Morphe 8+": "app.morphe",
+            "MicroG-RE 7.6": "app.revanced"
+          }
+        }
+      ]
     },
     {
       "name": "Offline sandbox",
@@ -1366,6 +1430,44 @@
               "isExperimental": true,
               "minSdk": null,
               "description": "Untested version: patches check every target and stop if one is missing."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip first-run tutorial",
+      "description": "Go straight to the lobby without the welcome cinematic or guided first game.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.gampark.belote",
+          "name": "Exoty Belote",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#1B5E20",
+          "signatures": [
+            "c1b4eeac87db4fe1fda1c42820084af623f954ce85e09a36dbb6182d2dd4b4bf"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "7.6.0",
+              "versionCodes": {
+                "ARM64_V8A": 7823
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "APKPure arm64-v8a"
+            },
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": null,
+              "description": "Untested version. Requires arm64-v8a."
             }
           ]
         }
