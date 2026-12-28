@@ -59,6 +59,27 @@ zip -0 belote-2.12.9.apkm base.apk split_config.arm64_v8a.apk
 </details>
 
 <details>
+<summary><img src=".github/assets/icons/exoty.png" alt="" height="36" align="center">&nbsp; <b>Exoty Belote</b> · 9 patches</summary>
+
+| Patch | What it does |
+|---|---|
+| Claim daily login automatically | Collects the standard daily reward when available, before you can choose a video multiplier. |
+| Claim completed quests automatically | Requests the standard reward when the game reports a newly completed quest. |
+| Speed up reward animations | Shortens two reward counters to a quarter second. |
+| Remove full-screen ads | Blocks interstitial ads while keeping optional videos available. |
+| Disable rewarded videos | Optionally blocks video ads and their bonuses. |
+| Disable analytics and tracking | Limits Adjust, GameAnalytics, Firebase and Facebook tracking and removes advertising ID permissions. |
+| Rotate in both landscape directions | Lets the game follow the phone in landscape. |
+| Keep the game connection in the background | Runs a foreground service for up to five minutes while you switch apps. |
+| MicroG-RE support | Optionally enables Google sign-in through MicroG-RE. |
+
+Use the full ARM64 XAPK from APKPure. Tested with the patcher only.
+
+[Patch details and update checks](docs/exoty.md)
+
+</details>
+
+<details>
 <summary><img src=".github/assets/icons/tarot.png" alt="" height="36" align="center">&nbsp; <b>French Tarot</b> · 2 patches</summary>
 
 | Patch | What it does |
