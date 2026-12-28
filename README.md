@@ -19,6 +19,7 @@ Patches for card games, Doctolib, WeatherPro and Le Monde, for use with [Morphe]
 | App | Package | Tested version | Input |
 |---|---|---|---|
 | **Belote.com** (GameDuell) | `com.gameduell.mobile.belote` | 2.12.9 (arm64-v8a) | APKMirror `.apkm` |
+| [**Exoty Belote**](docs/exoty.md) | `com.gampark.belote` | 7.6.0 (arm64-v8a, patcher tests only) | APKPure `.xapk` |
 | **French Tarot** (Eryod Soft) | `com.eryodsoft.android.cards.tarot.lite` | 3.3.2 (arm64-v8a) | [APKPure](https://apkpure.com/french-tarot/com.eryodsoft.android.cards.tarot.lite) |
 | **French Coinche** (Eryod Soft) | `com.eryodsoft.android.cards.coinche.lite` | 3.3.3 (arm64-v8a) | APKPure `.apk` |
 | **Doctolib** | `fr.doctolib.www` | 5.21.0 | [APKMirror](https://www.apkmirror.com/apk/doctolib/doctolib-prise-de-rendez-vous-en-ligne/doctolib-your-health-partner-5-21-0-release/) `.apkm` |

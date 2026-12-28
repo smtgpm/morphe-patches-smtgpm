@@ -10,6 +10,8 @@ import app.morphe.patcher.PatcherConfig
 import app.morphe.patcher.apk.ApkUtils.applyTo
 import app.morphe.patcher.patch.Patch
 import app.morphe.patcher.patch.loadPatchesFromJar
+import app.smtgpm.patches.belote.shared.il2cpp.Arm64
+import app.smtgpm.patches.belote.shared.il2cpp.Il2Cpp
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
 import kotlinx.coroutines.runBlocking
 import java.io.File
@@ -40,6 +42,17 @@ private val cards = listOf(
 )
 private val tracking = Case("Disable analytics and tracking", 2, manifest = true)
 private val catalog = mapOf(
+    "com.gampark.belote" to listOf(
+        Case("Disable rewarded videos", 0, dex = false, native = true, enabled = false),
+        Case("Speed up reward animations", 0, dex = false, native = true),
+        Case("Rotate in both landscape directions", 0),
+        Case("Keep the game connection in the background", 1, manifest = true),
+        Case("MicroG-RE support", 1, manifest = true, enabled = false),
+        Case("Claim daily login automatically", 0, dex = false, native = true),
+        Case("Claim completed quests automatically", 0, dex = false, native = true),
+        Case("Remove full-screen ads", 0, dex = false, native = true),
+        Case("Disable analytics and tracking", 1, dex = false, manifest = true, native = true),
+    ),
     BALATRO to listOf(
         Case("In-game mods", 0, dex = false),
         Case("Offline sandbox", 2, manifest = true),
@@ -83,6 +96,7 @@ private val catalog = mapOf(
 )
 
 private val apps = mapOf(
+    "exoty" to "com.gampark.belote",
     "an1" to BALATRO,
     "apkvision" to BALATRO,
     "belote" to "com.gameduell.mobile.belote",
@@ -165,9 +179,36 @@ private fun checkModScripts(apk: ZipFile, directory: File, pokermon: Boolean) {
     check(process.waitFor() == 0) { "Patched Lua checks failed" }
 }
 
-private fun verifyOutput(input: File, output: File, cases: List<Case>) {
+/** Verify the emitted ARM64 paths independently of the patcher's edit list. */
+private fun verifyExotyClaims(apk: ZipFile, cases: List<Case>) {
+    fun bytes(path: String) = apk.getInputStream(apk.getEntry(path)).use { it.readBytes() }
+    val game = Il2Cpp(bytes(LIBRARY), bytes("assets/bin/Data/Managed/Metadata/global-metadata.dat"))
+    fun branch(pc: Long, target: Long) = game.elf.word(pc) == Arm64.encodeB(pc, target)
+    if (cases.any { it.name == "Claim daily login automatically" }) {
+        val manager = "Com.Exoty.WebService.DailyLogin.DailyLoginManager"
+        val stub = game.method(manager, "TrackReceiveReward", 0) + 4
+        check(game.code(game.method(manager, "OnLoad", 1)).count { branch(it.first, stub) } == 1)
+        for (pc in listOf(stub + 4, stub + 12)) {
+            check(Arm64.conditionalTarget(game.elf.word(pc), pc) == stub + 20)
+        }
+        check(branch(stub + 16, game.method(manager, "Receive", 0)))
+        check(branch(stub + 20, game.method(manager, "PushDefaultNotification", 0)))
+    }
+    if (cases.any { it.name == "Claim completed quests automatically" }) {
+        val manager = "Com.Exoty.WebService.Quest.QuestManager"
+        val stub = game.method("GameLogic.Quest.QuestController", "TrackClaimQuest", 2) + 4
+        val loop = game.code(game.method(manager, "CheckQuestComplete", 1))
+        val site = loop.single { branch(it.first, stub) }.first
+        check(Arm64.blTarget(game.elf.word(site - 4), site - 4) == game.method(manager, "OnComplete", 1))
+        check(Arm64.blTarget(game.elf.word(stub + 12), stub + 12) == game.method(manager, "ClaimReward", 1))
+        check(loop.any { it.first < site && branch(stub + 16, it.first) })
+    }
+}
+
+private fun verifyOutput(input: File, output: File, cases: List<Case>, pkg: String) {
     ZipFile(input).use { before ->
         ZipFile(output).use { after ->
+            if (pkg == "com.gampark.belote" && cases.any { it.name.startsWith("Claim ") }) verifyExotyClaims(after, cases)
             val names = after.entries().asSequence().filterNot { it.isDirectory }.map { it.name }.toSet()
             val changes = names.filter { before.getEntry(it)?.crc != after.getEntry(it).crc }.toSet()
             check(MANIFEST in names && "classes.dex" in names)
@@ -224,6 +265,7 @@ private fun exercise(input: File, pkg: String, patches: Set<Patch>, cases: List<
             for (patch in patches) {
                 val target = patch.compatibility!!.single { it.packageName == pkg }
                 check(target.targets.any { version ->
+                    if (pkg == "com.gampark.belote" && version.isExperimental && version.version == null) return@any true
                     version.version != null && version.version == metadata.versionName &&
                         version.versionCodes?.values?.any { it.toString() == metadata.versionCode } != false
                 }) { "Unsupported $pkg ${metadata.versionName} build ${metadata.versionCode}" }
@@ -240,7 +282,7 @@ private fun exercise(input: File, pkg: String, patches: Set<Patch>, cases: List<
             input.copyTo(output)
             patcher.get().applyTo(output)
         }
-        verifyOutput(input, output, cases)
+        verifyOutput(input, output, cases, pkg)
     } finally {
         temp.deleteRecursively()
     }

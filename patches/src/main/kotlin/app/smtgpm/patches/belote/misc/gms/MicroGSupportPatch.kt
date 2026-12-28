@@ -10,6 +10,7 @@ package app.smtgpm.patches.belote.misc.gms
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
@@ -57,19 +58,19 @@ private fun transform(string: String): String? = when {
     else -> null
 }
 
-private val microGManifestPatch = resourcePatch {
+private fun microGManifestPatch(packageName: String, signerSha1: String) = resourcePatch {
     execute {
         document("AndroidManifest.xml").use { document ->
             val manifest = document.documentElement
-            if (manifest.getAttribute("package") != PACKAGE_NAME) {
+            if (manifest.getAttribute("package") != packageName) {
                 throw PatchException("Unexpected package ${manifest.getAttribute("package")}")
             }
 
             // MicroG-RE reports the original package and signature to Google.
             val application = document.getElementsByTagName("application").item(0) as Element
             mapOf(
-                "$MICROG.SPOOFED_PACKAGE_NAME" to PACKAGE_NAME,
-                "$MICROG.SPOOFED_PACKAGE_SIGNATURE" to SIGNER_SHA1,
+                "$MICROG.SPOOFED_PACKAGE_NAME" to packageName,
+                "$MICROG.SPOOFED_PACKAGE_SIGNATURE" to signerSha1,
                 "$GMS_CORE_VENDOR_GROUP_ID.MICROG_PACKAGE_NAME" to MICROG,
             ).forEach { (name, value) ->
                 application.appendChild(
@@ -91,14 +92,17 @@ private val microGManifestPatch = resourcePatch {
 }
 
 @Suppress("unused")
-val microGSupportPatch = bytecodePatch(
+val microGSupportPatch = microGSupport(COMPATIBILITY_BELOTE, PACKAGE_NAME, SIGNER_SHA1)
+
+internal fun microGSupport(target: Compatibility, packageName: String, signerSha1: String) = bytecodePatch(
     name = "MicroG-RE support",
     description = "Allows Google sign-in through MicroG-RE (needed after patching).",
-    default = true,
+    default = target == COMPATIBILITY_BELOTE,
 ) {
-    compatibleWith(COMPATIBILITY_BELOTE)
+    compatibleWith(target)
 
-    dependsOn(microGManifestPatch, resignFixPatch)
+    dependsOn(microGManifestPatch(packageName, signerSha1))
+    if (target == COMPATIBILITY_BELOTE) dependsOn(resignFixPatch)
 
     execute {
         // MicroG-RE is not signed by Google: report Play Services as available. Patched first,
