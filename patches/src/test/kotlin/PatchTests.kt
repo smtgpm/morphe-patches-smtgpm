@@ -44,6 +44,8 @@ private val tracking = Case("Disable analytics and tracking", 2, manifest = true
 private val catalog = mapOf(
     "com.gampark.belote" to listOf(
         Case("Disable rewarded videos", 0, dex = false, native = true, enabled = false),
+        Case("Hide purchase promotions", 0, dex = false, native = true),
+        Case("Skip first-run tutorial", 0, dex = false, native = true),
         Case("Speed up reward animations", 0, dex = false, native = true),
         Case("Rotate in both landscape directions", 0),
         Case("Keep the game connection in the background", 1, manifest = true),
@@ -184,10 +186,28 @@ private fun checkModScripts(apk: ZipFile, directory: File, pokermon: Boolean) {
 }
 
 /** Verify the emitted ARM64 paths independently of the patcher's edit list. */
-private fun verifyExotyClaims(apk: ZipFile, cases: List<Case>) {
+private fun verifyExotyBranches(apk: ZipFile, cases: List<Case>) {
     fun bytes(path: String) = apk.getInputStream(apk.getEntry(path)).use { it.readBytes() }
     val game = Il2Cpp(bytes(LIBRARY), bytes("assets/bin/Data/Managed/Metadata/global-metadata.dat"))
     fun branch(pc: Long, target: Long) = game.elf.word(pc) == Arm64.encodeB(pc, target)
+    if (cases.any { it.name == "Hide purchase promotions" }) {
+        val postGame = "GameLogic.Popup.PostGamePopupController"
+        for (args in 1..2) check(game.elf.word(game.method(postGame, "OnShowPopup", args)) == 0xd65f03c0.toInt())
+        for (widget in listOf("PromotionWidget", "StarterPackWidget", "SpecialPromotionWidget",
+            "ProgressivePromotionWidget", "MiniProgressivePromotionWidget", "PiggyBankWidget")) {
+            val type = "GameLogic.View.$widget"
+            val refresh = if (widget == "PiggyBankWidget") "UpdateData" else "CheckPromotion"
+            check(branch(game.method(type, refresh, 0), game.method(type, "Hide", 0)))
+        }
+    }
+    if (cases.any { it.name == "Skip first-run tutorial" }) {
+        val type = "GameLogic.Tutorial.TutorialController"
+        val skip = game.method(type, "SkipTutorial", 0)
+        val stub = game.method(type, "get_IsEligible", 0) + 8
+        check(game.code(game.method(type, ".ctor", 0)).count { branch(it.first, stub) } == 1)
+        check(game.elf.q(stub) == game.elf.q(skip))
+        check(branch(stub + 8, game.method("UnityGameDK.Runtime.GameDKController", ".ctor", 0)))
+    }
     if (cases.any { it.name == "Claim daily login automatically" }) {
         val manager = "Com.Exoty.WebService.DailyLogin.DailyLoginManager"
         val stub = game.method(manager, "TrackReceiveReward", 0) + 4
@@ -212,7 +232,7 @@ private fun verifyExotyClaims(apk: ZipFile, cases: List<Case>) {
 private fun verifyOutput(input: File, output: File, cases: List<Case>, pkg: String) {
     ZipFile(input).use { before ->
         ZipFile(output).use { after ->
-            if (pkg == "com.gampark.belote" && cases.any { it.name.startsWith("Claim ") }) verifyExotyClaims(after, cases)
+            if (pkg == "com.gampark.belote" && cases.any { it.native }) verifyExotyBranches(after, cases)
             val names = after.entries().asSequence().filterNot { it.isDirectory }.map { it.name }.toSet()
             val changes = names.filter { before.getEntry(it)?.crc != after.getEntry(it).crc }.toSet()
             check(MANIFEST in names && "classes.dex" in names)

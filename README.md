@@ -59,10 +59,12 @@ zip -0 belote-2.12.9.apkm base.apk split_config.arm64_v8a.apk
 </details>
 
 <details>
-<summary><img src=".github/assets/icons/exoty.png" alt="" height="36" align="center">&nbsp; <b>Exoty Belote</b> · 9 patches</summary>
+<summary><img src=".github/assets/icons/exoty.png" alt="" height="36" align="center">&nbsp; <b>Exoty Belote</b> · 11 patches</summary>
 
 | Patch | What it does |
 |---|---|
+| Hide purchase promotions | Hides automatic sales popups, post-game offers, six lobby widgets and the shop promotion badge. |
+| Skip first-run tutorial | Skips the welcome cinematic and guided game to open the lobby. |
 | Claim daily login automatically | Collects the standard daily reward when available, before you can choose a video multiplier. |
 | Claim completed quests automatically | Requests the standard reward when the game reports a newly completed quest. |
 | Speed up reward animations | Shortens two reward counters to a quarter second. |

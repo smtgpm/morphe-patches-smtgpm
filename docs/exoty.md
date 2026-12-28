@@ -7,6 +7,15 @@ sessions still need testing on Android. Back up guest progress before reinstalli
 
 ## Defaults
 
+- **Hide purchase promotions** suppresses automatic starter packs and sales,
+  post-game ad, slot and scratch card prompts, and the unseen promotion count.
+  The lobby hides regular, special, progressive and mini progressive promotions,
+  starter packs and the piggy bank. Opening the shop manually, redeeming codes
+  and confirming purchases still use the original paths.
+- **Skip first-run tutorial** sets the local SkippedTutorial flag during
+  TutorialController construction. The welcome panel and guided game use
+  the existing skip path. Account setup and game counters stay unchanged.
+
 - **Claim daily login automatically** checks the current login info after a successful
   load. When CanReceive is true it calls Receive instead of scheduling the default
   reminder. Otherwise the game keeps its reminder path. This selects the standard

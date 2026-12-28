@@ -252,3 +252,76 @@ val exotyMicroGSupportPatch = microGSupport(exoty, PACKAGE, "935b026ff6cfdeace25
 
 @Suppress("unused")
 val exotyRotateLandscapePatch = rotateLandscape(exoty, "Lcom/google/firebase/MessagingUnityPlayerActivity;")
+
+@Suppress("unused")
+val skipTutorialPatch = rawResourcePatch(
+    name = "Skip first-run tutorial",
+    description = "Go straight to the lobby without the welcome cinematic or guided first game.",
+    default = true,
+) {
+    compatibleWith(exoty)
+    execute {
+        edit {
+            val type = "GameLogic.Tutorial.TutorialController"
+            val skip = game.method(type, "SkipTutorial", 0)
+            val getter = game.method(type, "get_SkippedTutorial", 0)
+            val flag = Arm64.ldrb(game.elf.word(getter))
+            val store = game.elf.word(skip + 4)
+            // Confirm the game's Skip button sets this exact flag, including inlined readers.
+            check(flag != null && flag.first == 0 && game.elf.word(skip) == 0x52800028 &&
+                store == (0x39000008 or (flag.second shl 10)) && game.elf.word(skip + 8) == RET
+            ) { "TutorialController.SkipTutorial changed" }
+            val eligible = game.method(type, "get_IsEligible", 0)
+            val available = game.method("GameLogic.Tutorial.Validate.TutorialValidateController", "get_IsAvailable", 0)
+            for (method in listOf(eligible, available, game.method(type, "get_Stage", 0), game.method(type, "get_IsNew", 0))) {
+                check(game.code(method).any { Arm64.ldrb(it.second)?.second == flag.second }) {
+                    "Tutorial eligibility no longer checks SkippedTutorial"
+                }
+            }
+
+            // Preserve all constructor work and the tail call to the base class. The unused
+            // getter body holds the two original SkipTutorial instructions and a tail branch.
+            val base = game.method("UnityGameDK.Runtime.GameDKController", ".ctor", 0)
+            val tail = game.code(game.method(type, ".ctor", 0)).singleOrNull { (pc, word) ->
+                word == Arm64.encodeB(pc, base)
+            }?.first ?: throw PatchException("TutorialController constructor changed")
+            check(game.methodEnd(eligible) >= eligible + 20) { "Tutorial eligibility getter is too short" }
+            write(eligible, FALSE, RET, game.elf.word(skip), store, Arm64.encodeB(eligible + 16, base))
+            write(tail, Arm64.encodeB(tail, eligible + 8))
+        }
+    }
+}
+
+@Suppress("unused")
+val promotionsPatch = rawResourcePatch(
+    name = "Hide purchase promotions",
+    description = "Hide automatic offers, post-game promotions, lobby sales widgets and the shop promotion badge.",
+    default = true,
+) {
+    compatibleWith(exoty)
+    execute {
+        edit {
+            val promotions = "Com.Exoty.WebService.Promotion.PromotionManager"
+            replace(promotions, "ShowPromotionPopup")
+            replace(promotions, "GetUnseenShopPromotion", 0, FALSE, RET)
+            replace("GameLogic.StarterPack.StarterPackController", "ShowPopup", 1)
+
+            // The one-argument overload rotates ads, scratch cards and slots. The event
+            // handler opens a sale. Leave the generic popup dispatcher and shop untouched.
+            for (args in 1..2) replace("GameLogic.Popup.PostGamePopupController", "OnShowPopup", args)
+
+            // Use each widget's own Hide path so the initial layout and later refreshes agree.
+            for (widget in listOf(
+                "PromotionWidget", "SpecialPromotionWidget", "StarterPackWidget",
+                "MiniProgressivePromotionWidget", "ProgressivePromotionWidget", "PiggyBankWidget",
+            )) {
+                val type = "GameLogic.View.$widget"
+                val refresh = if (widget == "PiggyBankWidget") "UpdateData" else "CheckPromotion"
+                val start = game.method(type, refresh, 0)
+                val hide = game.method(type, "Hide", 0)
+                check(start != hide) { "$widget refresh and Hide share code" }
+                write(start, Arm64.encodeB(start, hide))
+            }
+        }
+    }
+}
