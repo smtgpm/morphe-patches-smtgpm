@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "Add link to read full article under paywalls",
-      "description": "Adds a button under the paywall of articles for subscribers that opens the article on archive.is.",
+      "description": "Adds a button under the paywall of articles that opens the full article on archive.is.",
       "default": true,
       "category": null,
       "compatiblePackages": [

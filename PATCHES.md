@@ -99,7 +99,7 @@
 
 | Patch | Details |
 |---|---|
-| **Add link to read full article under paywalls** | Adds a button under the paywall of articles for subscribers that opens the article on archive.is. |
+| **Add link to read full article under paywalls** | Adds a button under the paywall of articles that opens the full article on archive.is. |
 | **Disable analytics and tracking** | Turns off Amplitude, AppsFlyer, Piano, Firebase Analytics and Le Monde's own tracking, in the app and in the articles, and hides the advertising ID. |
 | **Disable cookie notice** | Never shows the cookie and consent notice. |
 | **Remove ads** | Removes the ads and sponsored content from the home page, the sections and the articles, and the full screen ad at launch. |
