@@ -1,3 +1,13 @@
+## [1.15.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.14.0...v1.15.0-dev.1) (2026-12-30)
+
+### ✨ New Features
+
+* **Balatro:** Undo the last play or discard after drawing a new hand ([e81ea47](https://github.com/smtgpm/morphe-patches-smtgpm/commit/e81ea470d5a801640ade5d40b2baa23c98c13f7b))
+
+### 🐛 Bug Fixes
+
+* **Balatro:** Restore Pokermon collection flags before saving progress ([05b0f33](https://github.com/smtgpm/morphe-patches-smtgpm/commit/05b0f337a4fdfb378bc792ec23caf710fce1ecb3))
+
 ## [1.14.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.13.0...v1.14.0) (2026-12-28)
 
 ### ✨ New Features
