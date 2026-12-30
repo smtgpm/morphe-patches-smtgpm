@@ -17,7 +17,7 @@ Tap **Mods** on the title screen or **Options → Settings → Mods** during a r
 Choose a category, tap a mod and turn on **Enable**. Green means on. Blue means off.
 **Back** returns to the same category. You can combine mods and change them without patching again.
 
-[All 16 mods and their settings](balatro-mods.md#individual-mods) · [Screenshots](balatro-mods.md#screenshots)
+[All 17 mods and their settings](balatro-mods.md#individual-mods) · [Screenshots](balatro-mods.md#screenshots)
 
 ![Balatro Mods menu with category filters](balatro/catalog.png)
 

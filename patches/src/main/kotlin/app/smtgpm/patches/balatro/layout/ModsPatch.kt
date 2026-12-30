@@ -229,7 +229,7 @@ val modsPatch = rawResourcePatch(
         val main = file("main.lua")
         val scripts = listOf(
             "content.lua", "grove_art.lua", "grove.lua", "mods.lua", "gameplay.lua", "fast_forward.lua",
-            "hints.lua", "unlocks.lua"
+            "hints.lua", "unlocks.lua", "undo.lua"
         ).joinToString("\n") { name ->
             "do\n" + resource(name).bufferedReader().use { it.readText() } + "\nend"
         }
