@@ -212,9 +212,19 @@ def android_asset(name, data):
         anchor = b'    gameMainMenuRef(self, change_context)'
         data = data.replace(anchor, anchor + b'\n    if not G.title_top then return end\n    love.filesystem.remove("morphe-pokermon.loading")')
     if name == 'assets/Mods/Steamodded/src/utils.lua':
-        start = data.index(b'    if not love.filesystem.getInfo(G.SETTINGS.profile')
-        end = data.index(b'    meta.unlocked', start)
-        data = data[:start] + b"    local meta = G.FILES[G.SETTINGS.profile .. '/meta.jkr'] or {}\n" + data[end:]
+        # Android save_progress updates G.FILES in place. Saving fresh prototypes before
+        # reading their flags would erase discoveries on every mod injection.
+        start = data.index(b'function SMODS.SAVE_UNLOCKS()')
+        end = data.index(b'\nend\n', start)
+        restore = data[start:end]
+        save = b'    G:save_progress()'
+        if restore.count(save) != 1:
+            raise ValueError('Expected one save in SMODS.SAVE_UNLOCKS')
+        restore = restore.replace(save + b'\n', b'')
+        first = restore.index(b'    if not love.filesystem.getInfo(G.SETTINGS.profile')
+        last = restore.index(b'    meta.unlocked', first)
+        read = b"    local meta = G.FILES[G.SETTINGS.profile .. '/meta.jkr'] or {}\n"
+        data = data[:start] + restore[:first] + read + restore[last:] + b'\n' + save + data[end:]
     if name == 'assets/Mods/Pokermon/manifest.json':
         # Thunderstore metadata. Steamodded reads Pokermon.json.
         return None

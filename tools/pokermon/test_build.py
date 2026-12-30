@@ -22,6 +22,27 @@ class CompilerTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'calculate_joker'):
             validate_card_hooks(source)
 
+    def test_collection_restored_before_mobile_save(self):
+        source = b"""function SMODS.SAVE_UNLOCKS()
+    G:save_progress()
+    if not love.filesystem.getInfo(G.SETTINGS.profile .. '') then end
+    meta.unlocked = meta.unlocked or {}
+    restore_collection(meta)
+end
+function unrelated()
+    G:save_progress()
+end
+"""
+        path = 'assets/Mods/Steamodded/src/utils.lua'
+        result = android_asset(path, source)
+        restore, unrelated = result.split(b'function unrelated')
+        self.assertIn(b"G.FILES[G.SETTINGS.profile .. '/meta.jkr']", restore)
+        self.assertEqual(restore.count(b'G:save_progress()'), 1)
+        self.assertIn(b'restore_collection(meta)\n    G:save_progress()\nend', restore)
+        self.assertEqual(unrelated, source.split(b'function unrelated')[1])
+        with self.assertRaisesRegex(ValueError, 'Expected one save'):
+            android_asset(path, source.replace(b'G:save_progress()', b''))
+
     def test_mobile_profile_has_two_metadata_blocks(self):
         rule = dict(pattern='if * then\nend', match_indent=True, position='after', payload='init()', times=1)
         source = '  if a then\n  end\nif b then\nend\n'

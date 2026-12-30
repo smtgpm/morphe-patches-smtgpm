@@ -38,6 +38,11 @@ python3 -m unittest discover -s tools/pokermon
 (cd tools/pokermon && texlua tests.lua)
 ```
 
+After rebuilding, apply Pokermon to both variants and run
+`texlua tools/pokermon/test_progress.lua /path/to/patched.apk` on each trusted local build.
+This executes Lua from the APK. It exercises collection restoration and the save and load workers
+with in-memory storage and compression disabled. It checks all three slots across two reloads.
+
 Regenerate the plan whenever the affected Lua files, adapter or mod versions change.
 The plan stores copy instructions, inserted text and hashes for both input and output.
 Keep the APKs private and preserve upstream licenses.
