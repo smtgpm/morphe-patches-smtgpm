@@ -38,6 +38,13 @@ python3 -m unittest discover -s tools/pokermon
 (cd tools/pokermon && texlua tests.lua)
 ```
 
+For the [Play Store experiment](../../docs/balatro.md#play-store-experiment), build the same
+two variants using only the Play Store catalog and optional intro patch. Generate
+`patches/src/main/resources/balatro/pokermon-play.plan.gz` separately from those two APKs.
+The Play Store plan retains the offline warning and omits the native reload command.
+For fixture checks, put the original base APK in the fixture directory as `playstore.apk`
+and use `-Ppatch=playstore`.
+
 After rebuilding, apply Pokermon to both variants and run
 `texlua tools/pokermon/test_progress.lua /path/to/patched.apk` on each trusted local build.
 This executes Lua from the APK. It exercises collection restoration and the save and load workers

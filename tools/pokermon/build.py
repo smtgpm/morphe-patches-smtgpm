@@ -178,7 +178,8 @@ def compile_rules(game, mods, dest, report, catalog):
         return Path(__file__).with_name(name + '.lua').read_text()
 
     profile = script('profile')
-    switch = script('switch')
+    # Only the offline sandbox build has the native reload handler.
+    switch = script('switch') if 'Morphe: no offline warning' in files['game.lua'] else ''
     files['engine/load_manager.lua'] = game.read('assets/engine/load_manager.lua').decode()
     for name in ['engine/load_manager.lua', 'engine/save_manager.lua', 'main.lua']:
         anchor = 'require "engine/string_packer"'
@@ -306,9 +307,6 @@ end
     if name == 'assets/game.lua':
         data = data.replace(b'self.SETTINGS.GRAPHICS.texture_scaling = self.SETTINGS.GRAPHICS.texture_scaling or 2',
                             b'self.SETTINGS.GRAPHICS.texture_scaling = 1')
-        # Applying the overlay replaces game.lua, so retain the sandbox's offline behavior.
-        data = data.replace(b'if not G.offline_warned and love.platform and love.platform.isOffline then',
-                            b'if false then -- Morphe: no offline warning')
         data = data.replace(b"if G.SETTINGS.skip_splash == 'Yes' then", b'if true then -- Morphe: skip intro')
         # Mobile reuses tables on profile refresh. Build fresh vanilla pools before reinjection.
         for key in (b'SEALS', b'TAGS', b'STAKES', b'BLINDS', b'CARDS', b'CENTERS'):
