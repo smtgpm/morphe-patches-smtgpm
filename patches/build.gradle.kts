@@ -32,6 +32,7 @@ dependencies {
     testImplementation(libs.coroutines)
     testImplementation(libs.junit)
     compileOnly(libs.gson)
+    compileOnly("com.github.MorpheApp:ARSCLib:50418a07a8") { isTransitive = false }
     patchListGeneratorClasspath(libs.gson)
 
     // Android API level 26 is the minimum API the patches are compiled for (see buildAndroid).

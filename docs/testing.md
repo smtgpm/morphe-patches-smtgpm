@@ -41,7 +41,6 @@ Use the [tested versions](../README.md#-patched-apps). For split packages, extra
 |---|---|
 | `an1.apk` | Balatro AN1 |
 | `apkvision.apk` | Balatro APKVision |
-| `playstore.apk` | Balatro 1.8 build 47, original Play Store base APK (patch execution only) |
 | `belote.apk` | Belote.com with ARM64 libraries |
 | `coinche.apk` | French Coinche |
 | `tarot.apk` | French Tarot |
@@ -53,7 +52,8 @@ Each case checks the app ID and version, applies the patch with its dependencies
 Morphe validation enabled, writes a temporary APK and checks the expected changes.
 The full run checks the defaults and all patches together. Apps with optional patches
 get a separate defaults-only build. Pokermon needs a verified cache or about 55 MB
-of downloads on first use. Original APKs are read only. Test outputs are deleted after
+of downloads on first use. The Steamodded loader fixture downloads a pinned CFJoker
+archive into the patch cache. It checks packaging without running downloaded Lua. Original APKs are read only. Test outputs are deleted after
 inspection. The tests do not install apps, sign APKs or exercise live services.
 
 For a faster repeat after setup, use `./gradlew :patches:testPatches` with the same

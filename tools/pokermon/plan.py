@@ -52,10 +52,10 @@ def instructions(source, manifests, manifest_index, result):
     yield pack('>i', 0)
 
 
-def generate(games, folder, output):
+def generate(games, folder, output, steam_only=False):
     with TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        stage(folder, tmp / 'mods.zip')
+        stage(folder, tmp / 'mods.zip', steam_only)
         edits = {}
         with ZipFile(tmp / 'mods.zip') as mods:
             manifests = b''.join(mods.read(n) for n in sorted(mods.namelist())
@@ -65,7 +65,7 @@ def generate(games, folder, output):
             for game_path in games:
                 with ZipFile(game_path) as game, (tmp / 'rules.csv').open('w') as report:
                     if b'morphe-pokermon.enabled' not in game.read('assets/main.lua'):
-                        raise ValueError('Apply In-game mods for the selected build before generating the plan')
+                        raise ValueError('Apply In-game mods and Offline sandbox before generating the plan')
                     with ZipFile(tmp / 'compiled.zip', 'w') as dest:
                         compile_rules(game, mods, dest, csv.writer(report), True)
                     with ZipFile(game_path) as original, ZipFile(tmp / 'compiled.zip') as compiled:
@@ -98,6 +98,7 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path, help='Directory with both upstream archives')
     parser.add_argument('output', type=Path)
     parser.add_argument('games', nargs='+', type=Path, help='Catalog APKs with and without Skip intro')
+    parser.add_argument('--steam-only', action='store_true', help='Build the standalone Steamodded plan')
     args = parser.parse_args()
     with args.output.open('wb') as stream:
-        generate(args.games, args.folder, stream)
+        generate(args.games, args.folder, stream, args.steam_only)

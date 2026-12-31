@@ -15,7 +15,7 @@ import java.security.MessageDigest
 import java.util.zip.GZIPInputStream
 
 /** Replay the reviewed Lovely edits without shipping a patched game or a desktop compiler. */
-internal class PokermonPlan(private val assets: File, private val playStore: Boolean) {
+internal class PokermonPlan(private val assets: File, private val plan: String) {
     private val sha = MessageDigest.getInstance("SHA-256")
 
     // Keep this order identical to tools/pokermon/plan.py. Read before editing any mod files.
@@ -30,7 +30,6 @@ internal class PokermonPlan(private val assets: File, private val playStore: Boo
     }.toByteArray()
 
     fun apply(readGame: (String) -> ByteArray) {
-        val plan = if (playStore) "pokermon-play" else "pokermon"
         val resource = javaClass.getResourceAsStream("/balatro/$plan.plan.gz")
             ?: throw PatchException("Missing Pokermon installation plan")
         DataInputStream(GZIPInputStream(resource)).use { input ->

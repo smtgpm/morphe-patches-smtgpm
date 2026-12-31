@@ -9,11 +9,11 @@ package app.smtgpm.patches.balatro.layout
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.rawResourcePatch
 import app.smtgpm.patches.balatro.misc.an1.removeRepackPatch
 import app.smtgpm.patches.balatro.misc.sandbox.sandboxPatch
-import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_PLAY
 import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_REPACK
 import java.io.File
 
@@ -53,40 +53,51 @@ private val reloadModsPatch = bytecodePatch {
 private fun File.ensureWritableDirectory(): Boolean =
     (isDirectory || mkdirs()) && canWrite()
 
-@Suppress("unused")
-val pokermonPatch = createPokermonPatch(playStore = false)
+internal fun ResourcePatchContext.modCache(): File {
+    val desktop = if (System.getProperty("java.vm.name") != "Dalvik") {
+        System.getProperty("user.home")?.let { File(it, ".cache/morphe/balatro") }
+    } else null
+    return desktop?.takeIf { it.ensureWritableDirectory() }
+        ?: fileWorkspace.resolve("pokermon-cache").takeIf { it.ensureWritableDirectory() }
+        ?: throw PatchException("Cannot write the mod download cache")
+}
+
+// All selected content patches stage their files during execute. Replay one plan after Lua edits.
+internal val steamRuntime = rawResourcePatch {
+    dependsOn(removeRepackPatch, sandboxPatch, modsPatch, reloadModsPatch)
+    finalize {
+        val assets = get("assets/main.lua").parentFile
+        val pokemon = assets.resolve("Mods/Pokermon").isDirectory
+        steamoddedSource.install(modCache(), assets.resolve("Mods"))
+        applyPlan(if (pokemon) "pokermon" else "steamodded")
+        val request = assets.resolve("community.request")
+        if (request.isFile) {
+            val installer = CommunityInstaller(assets)
+            installer.install(request.readText(), modCache())
+            if (!request.delete()) throw PatchException("Could not clear the mod request")
+            installer.finish(pokemon)
+            installCommunityMenu(assets, pokemon)
+        }
+    }
+}
+
+private fun ResourcePatchContext.applyPlan(plan: String) {
+    val main = get("assets/main.lua")
+    val original = main.readBytes()
+    PokermonPlan(main.parentFile, plan).apply { name ->
+        if (name == "main.lua") original else get("assets/$name").readBytes()
+    }
+}
 
 @Suppress("unused")
-val playPokermonPatch = createPokermonPatch(playStore = true)
-
-private fun createPokermonPatch(playStore: Boolean) = rawResourcePatch(
-    name = if (playStore) "Pokermon (Play Store)" else "Pokermon",
+val pokermonPatch = rawResourcePatch(
+    name = "Pokermon",
     description = "Downloads and verifies Pokermon and Steamodded from GitHub (55 MB) for the in-game Mods catalog.",
     default = false,
 ) {
-    compatibleWith(if (playStore) COMPATIBILITY_BALATRO_PLAY else COMPATIBILITY_BALATRO_REPACK)
-    if (playStore) {
-        dependsOn(playModsPatch)
-    } else {
-        dependsOn(removeRepackPatch, sandboxPatch, modsPatch, reloadModsPatch)
-    }
-
-    // Skip intro may execute after this patch. Compile both profiles from the final Lua files.
-    finalize {
-        // Manager shares fileWorkspace across patch runs, but clears its temporary directory.
-        // On desktop the default workspace is temporary, so prefer the user's cache there.
-        val desktopCache = if (System.getProperty("java.vm.name") != "Dalvik") {
-            System.getProperty("user.home")?.let { File(it, ".cache/morphe/balatro") }
-        } else null
-        val cache = desktopCache?.takeIf { it.ensureWritableDirectory() }
-            ?: fileWorkspace.resolve("pokermon-cache").takeIf { it.ensureWritableDirectory() }
-            ?: throw PatchException("Cannot write Pokermon downloads to the patch workspace. Check available storage.")
-        val main = get("assets/main.lua")
-        val assets = main.parentFile
-        val original = main.readBytes()
-        for (source in pokermonSources) source.install(cache, assets.resolve("Mods"))
-        PokermonPlan(assets, playStore).apply { name ->
-            if (name == "main.lua") original else get("assets/$name").readBytes()
-        }
+    compatibleWith(COMPATIBILITY_BALATRO_REPACK)
+    dependsOn(steamRuntime)
+    execute {
+        pokermonSource.install(modCache(), get("assets/main.lua").parentFile.resolve("Mods"))
     }
 }

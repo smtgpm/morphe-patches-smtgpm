@@ -9,7 +9,6 @@ package app.smtgpm.patches.balatro.layout
 
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.rawResourcePatch
-import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_PLAY
 import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_REPACK
 
 private fun String.edit(anchor: String, replacement: String): String {
@@ -23,17 +22,12 @@ private fun String.edit(anchor: String, replacement: String): String {
 }
 
 @Suppress("unused")
-val modsPatch = createModsPatch(playStore = false)
-
-@Suppress("unused")
-val playModsPatch = createModsPatch(playStore = true)
-
-private fun createModsPatch(playStore: Boolean) = rawResourcePatch(
-    name = if (playStore) "In-game mods (Play Store)" else "In-game mods",
+val modsPatch = rawResourcePatch(
+    name = "In-game mods",
     description = "Adds a Mods tab to Settings with gameplay controls and optional content packs.",
-    default = !playStore,
+    default = true,
 ) {
-    compatibleWith(if (playStore) COMPATIBILITY_BALATRO_PLAY else COMPATIBILITY_BALATRO_REPACK)
+    compatibleWith(COMPATIBILITY_BALATRO_REPACK)
 
     execute {
         fun file(path: String) = get("assets/$path")

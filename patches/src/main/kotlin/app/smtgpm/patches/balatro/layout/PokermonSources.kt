@@ -18,15 +18,14 @@ import java.util.zip.ZipFile
 
 private val logger = Logger.getLogger("BalatroPatches")
 
-internal val pokermonSources = listOf(
-    ModSource(
-        "Steamodded", "Steamodded/smods", "980e5264ca22200bc219856d082e51656c1230be",
-        "f9271d7647588ac5adee1ac79aca4904008773c088bfd77fd75a36b44b77b9d0", 2 * 1024 * 1024,
-    ),
-    ModSource(
-        "Pokermon", "InertSteak/Pokermon", "f3529af49abedfae2dfc64b674508d47e5699113",
-        "a2d7cb864bfe026f52ff136e21a5c51dd10acd5f11fcdba78b8bfe233d12ef1c", 64 * 1024 * 1024,
-    ),
+internal val steamoddedSource = ModSource(
+    "Steamodded", "Steamodded/smods", "980e5264ca22200bc219856d082e51656c1230be",
+    "f9271d7647588ac5adee1ac79aca4904008773c088bfd77fd75a36b44b77b9d0", 2 * 1024 * 1024,
+)
+
+internal val pokermonSource = ModSource(
+    "Pokermon", "InertSteak/Pokermon", "f3529af49abedfae2dfc64b674508d47e5699113",
+    "a2d7cb864bfe026f52ff136e21a5c51dd10acd5f11fcdba78b8bfe233d12ef1c", 64 * 1024 * 1024,
 )
 
 internal class ModSource(
@@ -38,8 +37,8 @@ internal class ModSource(
 ) {
     private val url = URI("https://codeload.github.com/$repository/zip/$commit").toURL()
 
-    private fun verified(file: File): Boolean {
-        if (!file.isFile || file.length() !in 1L..maxBytes.toLong()) return false
+    private fun digest(file: File): String {
+        if (!file.isFile || file.length() !in 1L..maxBytes.toLong()) return ""
         val digest = MessageDigest.getInstance("SHA-256")
         file.inputStream().use { input ->
             val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
@@ -49,7 +48,7 @@ internal class ModSource(
                 digest.update(buffer, 0, count)
             }
         }
-        return digest.digest().joinToString("") { "%02x".format(it) } == sha256
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
     private fun download(file: File) {
@@ -81,22 +80,27 @@ internal class ModSource(
         }
     }
 
-    fun install(cache: File, mods: File) {
+    fun install(cache: File, mods: File) = archive(cache) { file, _ -> extract(file, mods.resolve(name)) }
+
+    fun <T> archive(cache: File, consume: (File, String) -> T): T {
         val file = cache.resolve("$commit.zip")
         try {
-            if (!verified(file)) {
+            if (sha256.isEmpty() || digest(file) != sha256) {
                 val temp = File.createTempFile(name, ".part", cache)
                 try {
                     download(temp)
-                    if (!verified(temp)) throw PatchException("$name download failed SHA-256 verification")
-                    if (!temp.renameTo(file) && !verified(file)) throw IOException("Cannot update the cache")
+                    val actual = digest(temp)
+                    if (actual.isEmpty()) throw PatchException("Empty download for $name")
+                    if (sha256.isEmpty()) return consume(temp, actual)
+                    if (actual != sha256) throw PatchException("$name download failed SHA-256 verification")
+                    if (!temp.renameTo(file) && digest(file) != sha256) throw IOException("Cannot update the cache")
                 } finally {
                     temp.delete()
                 }
             } else {
                 logger.info("Using verified $name cache")
             }
-            extract(file, mods.resolve(name))
+            return consume(file, sha256)
         } catch (e: IOException) {
             throw PatchException("Could not install $name from GitHub. Check network and storage, then retry. ${e.message}")
         }

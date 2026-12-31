@@ -34,16 +34,17 @@ Leave Pokermon off and enable Skip intro animation only for the second build.
 
 ```sh
 python3 tools/pokermon/plan.py /path/to/balatroMods patches/src/main/resources/balatro/pokermon.plan.gz catalog.apk skip-intro.apk
+python3 tools/pokermon/plan.py --steam-only /path/to/balatroMods patches/src/main/resources/balatro/steamodded.plan.gz catalog.apk skip-intro.apk
 python3 -m unittest discover -s tools/pokermon
 (cd tools/pokermon && texlua tests.lua)
 ```
 
-For the [Play Store experiment](../../docs/balatro.md#play-store-experiment), build the same
-two variants using only the Play Store catalog and optional intro patch. Generate
-`patches/src/main/resources/balatro/pokermon-play.plan.gz` separately from those two APKs.
-The Play Store plan retains the offline warning and omits the native reload command.
-For fixture checks, put the original base APK in the fixture directory as `playstore.apk`
-and use `-Ppatch=playstore`.
+The standalone [Steamodded loader](../../docs/balatro.md#community-mods) uses the same catalog inputs
+but excludes Pokermon and its Lovely manifests. When both patches are selected the adapter replays
+the Pokermon plan once, then adds the Community menu and mod discovery filter.
+
+Run `texlua tools/pokermon/test_community.lua /path/to/patched.apk` on a trusted loader build
+to check its entry points, enabled folders and startup recovery without running imported mods.
 
 After rebuilding, apply Pokermon to both variants and run
 `texlua tools/pokermon/test_progress.lua /path/to/patched.apk` on each trusted local build.
