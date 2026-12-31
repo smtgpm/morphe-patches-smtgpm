@@ -164,7 +164,7 @@ Use the APKMirror `.apkm`. Breaking news alerts still work. Subscriber-only arti
 </details>
 
 <details>
-<summary><img src=".github/assets/icons/balatro.png" alt="" height="36" align="center">&nbsp; <b>Balatro</b> (AN1 or APKVision) · 6 patches</summary>
+<summary><img src=".github/assets/icons/balatro.png" alt="" height="36" align="center">&nbsp; <b>Balatro</b> (AN1 or APKVision) · 5 patches</summary>
 
 `com.playstack.balatro.android` · [Setup guide](docs/balatro.md)
 
@@ -176,7 +176,6 @@ Use the APKMirror `.apkm`. Breaking news alerts still work. Subscriber-only arti
 | Offline sandbox | Blocks network access, Google sign-in and cloud saves. Progress stays on your device. |
 | Skip intro animation | Takes you straight to the main menu. |
 | In-game mods | Adds **Mods** to the title screen and settings. Includes Undo, fast-forward scoring and Pocket Grove. |
-| [Steamodded Mod Loader](docs/balatro.md#community-mods) | Package Lua mods from GitHub. Choose which ones to enable under **Mods → Community**. Works with or without Pokermon. |
 | Pokermon | Adds Pokermon to the catalog. Morphe downloads about 55 MB the first time you patch. |
 
 [Setup and saves](docs/balatro.md) · [Mod settings and screenshots](docs/balatro-mods.md) · [Pokermon](tools/pokermon/README.md) · [Cleanup findings](docs/balatro-cleanup.md)

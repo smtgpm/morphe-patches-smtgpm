@@ -320,14 +320,12 @@ end
     return data
 
 
-def stage(directory, target, steam_only=False):
+def stage(directory, target):
     with ZipFile(target, 'w') as bundle:
         for folder, filename, root in [
             ('Steamodded', 'smods-26.1223.0.zip', 'smods-26.1223.0/'),
             ('Pokermon', 'Pokermon-main.zip', 'Pokermon-main/'),
         ]:
-            if steam_only and folder == 'Pokermon':
-                continue
             with ZipFile(directory / filename) as src:
                 for name in src.namelist():
                     if name.endswith('/') or not name.startswith(root):

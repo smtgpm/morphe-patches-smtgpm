@@ -52,10 +52,10 @@ def instructions(source, manifests, manifest_index, result):
     yield pack('>i', 0)
 
 
-def generate(games, folder, output, steam_only=False):
+def generate(games, folder, output):
     with TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        stage(folder, tmp / 'mods.zip', steam_only)
+        stage(folder, tmp / 'mods.zip')
         edits = {}
         with ZipFile(tmp / 'mods.zip') as mods:
             manifests = b''.join(mods.read(n) for n in sorted(mods.namelist())
@@ -98,7 +98,6 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path, help='Directory with both upstream archives')
     parser.add_argument('output', type=Path)
     parser.add_argument('games', nargs='+', type=Path, help='Catalog APKs with and without Skip intro')
-    parser.add_argument('--steam-only', action='store_true', help='Build the standalone Steamodded plan')
     args = parser.parse_args()
     with args.output.open('wb') as stream:
-        generate(args.games, args.folder, stream, args.steam_only)
+        generate(args.games, args.folder, stream)

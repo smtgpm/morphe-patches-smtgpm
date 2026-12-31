@@ -9,7 +9,7 @@ local function asset(path)
 end
 
 local function noop() end
-local disk = {['morphe-community.active'] = 'morphe-community-test'}
+local disk = {}
 local fs = {
     createDirectory = function() return true end,
     getInfo = function(path) return disk[path] end,

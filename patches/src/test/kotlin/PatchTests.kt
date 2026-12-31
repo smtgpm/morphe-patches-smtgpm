@@ -21,9 +21,6 @@ import java.util.zip.ZipFile
 import kotlin.system.measureTimeMillis
 
 private const val BALATRO = "com.playstack.balatro.android"
-private const val LOADER = "Steamodded Mod Loader"
-private const val CF_JOKER = "Balatro-Mods/CFJoker@027bca2ad3407aa8d1ff20836441f6d81b227238#" +
-    "ba263f659aae22f5b346a529b42f37f22a28daab6317dd367a49f0b312b4e31d"
 private const val LIBRARY = "lib/arm64-v8a/libil2cpp.so"
 private const val MANIFEST = "AndroidManifest.xml"
 private const val MENU_TIMING = "change_context == 'game' and 1.2 or 0.05) -- Morphe: skip intro"
@@ -61,8 +58,7 @@ private val catalog = mapOf(
     BALATRO to listOf(
         Case("In-game mods", 0, dex = false),
         Case("Offline sandbox", 2, manifest = true),
-        Case(LOADER, 1, manifest = true, enabled = false),
-        Case("Pokermon", 1, manifest = true, enabled = false),
+        Case("Pokermon", 4, manifest = true, enabled = false),
         Case("Remove potential malicious code (AN1 or APKVision)", 1),
         Case("Skip intro animation", 0, dex = false),
     ),
@@ -149,10 +145,7 @@ private fun checkBundle(bundle: File): Map<Pair<String, String>, Patch> {
             check(patch.default == case.enabled && patch.dependencies.size == case.dependencies) {
                 "$pkg / $name: unexpected defaults or dependencies"
             }
-            if (name == LOADER) {
-                val option = patch.options.values.single()
-                check(option.key == "repositories" && option.required)
-            } else if (name == "Allow Doctolib assistant") {
+            if (name == "Allow Doctolib assistant") {
                 val option = patch.options.values.single()
                 check(option.key == "allowedCertificates" && option.required)
                 check(option.default.toString().matches(Regex("[a-f0-9]{64}")))
@@ -258,14 +251,6 @@ private fun verifyOutput(input: File, output: File, cases: List<Case>, pkg: Stri
                 if (case.manifest) check(MANIFEST in changes) { "Unchanged manifest" }
                 if (case.native) check(LIBRARY in changes) { "Unchanged Unity library" }
                 when (case.name) {
-                    LOADER -> {
-                        check("assets/Mods/community_cfjoker/main.lua" in changes)
-                        check(CF_JOKER in text("assets/community.tsv"))
-                        check("assets/Mods/Steamodded/version.lua" in changes)
-                        check("MORPHE_HAS_POKERMON = $pokermon" in text(MAIN))
-                        check("MORPHE_COMMUNITY.filter(nfs)" in text("assets/morphe-poke/main.lua"))
-                        check("Morphe: no offline warning" in text(GAME))
-                    }
                     "Speed up the game" -> check("assets/aa/settings.json" in changes)
                     "Skip intro animation" -> check(MENU_TIMING in text(GAME))
                     "In-game mods" -> {
@@ -377,7 +362,6 @@ fun main(args: Array<String>) {
             try {
                 val elapsed = measureTimeMillis {
                     val patches = group.map { index.getValue(pkg to it.name) }.toSet()
-                    patches.singleOrNull { it.name == LOADER }?.options?.set("repositories", CF_JOKER)
                     val input = File(fixtures, "$app.apk")
                     exercise(input, pkg, patches, group)
                     if (group.singleOrNull()?.name == "MicroG support") {
