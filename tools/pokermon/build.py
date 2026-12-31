@@ -107,6 +107,7 @@ def validate_card_hooks(source):
         ('calculate_joker', 'obj:calculate(self, context)'),
         ('can_use_consumeable', 'obj:can_use(self)'),
         ('use_consumeable', 'obj:use(self, area, copier)'),
+        ('get_chip_mult', 'self.ability.perma_mult'),
     ):
         body = source.partition('function Card:' + method + '(')[2].partition('\nfunction ')[0]
         if body.count(call) != 1:
@@ -130,6 +131,12 @@ def compile_rules(game, mods, dest, report, catalog):
                     entry['pattern']['times'] = 1
         for number, item in enumerate(rules, 1):
             kind, rule = next(iter(item.items()))
+            # The probability rules already rewrote Lucky Card before perma_bonus runs.
+            # Match that condition while retaining the upstream permanent Mult payload.
+            if path.endswith('/lovely/perma_bonus.toml') and '-- TARGET: get_chip_mult' in rule['payload']:
+                rule['pattern'] = rule['pattern'].replace(
+                    "pseudorandom('lucky_mult') < G.GAME.probabilities.normal/5",
+                    "SMODS.pseudorandom_probability(self, 'lucky_mult', 1, 5)")
             if rule.get('pattern', '').startswith('self.b_undiscovered = {'):
                 rule['pattern'] = rule['pattern'].replace('= {', '= self.b_undiscovered or {', 1)
             count = 1
@@ -204,6 +211,9 @@ def write_assets(files, mods, dest, game_prefix):
 
 def android_asset(name, data):
     """Adapt desktop initialization, persistence and menu structure to AN1 1.9."""
+    if name == 'assets/Mods/Steamodded/localization/en-us.lua':
+        # SMODS.signed already supplies the sign for card_extra_mult.
+        data = data.replace(b'"{C:mult}#1#{} extra Mult"', b'"{C:mult}#1#{} Mult"')
     if name == "assets/Mods/Steamodded/config.lua":
         data = data.replace(b"return {", b"return {\n    vanilla_run_select = true,", 1)
     if name == 'assets/Mods/Steamodded/src/ui.lua':

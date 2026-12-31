@@ -22,6 +22,24 @@ class CompilerTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'calculate_joker'):
             validate_card_hooks(source)
 
+    def test_missing_permanent_mult_rejects_plan(self):
+        source = """function Card:calculate_joker(context)
+    return obj:calculate(self, context)
+end
+function Card:can_use_consumeable()
+    return obj:can_use(self)
+end
+function Card:use_consumeable(area, copier)
+    obj:use(self, area, copier)
+end
+function Card:get_chip_mult()
+    return self.ability.mult
+end"""
+        with self.assertRaisesRegex(ValueError, 'get_chip_mult'):
+            validate_card_hooks(source)
+        validate_card_hooks(source.replace('return self.ability.mult',
+                                           'return self.ability.mult + self.ability.perma_mult'))
+
     def test_collection_restored_before_mobile_save(self):
         source = b"""function SMODS.SAVE_UNLOCKS()
     G:save_progress()
