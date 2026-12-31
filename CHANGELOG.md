@@ -1,3 +1,13 @@
+## [1.15.0-dev.4](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.3...v1.15.0-dev.4) (2026-12-31)
+
+### ✨ New Features
+
+* **Balatro:** Load community Steamodded mods and retire the Play Store experiment ([187a63c](https://github.com/smtgpm/morphe-patches-smtgpm/commit/187a63cfdbb3bd1105599a6616ee36003cb436d6))
+
+### 🐛 Bug Fixes
+
+* **Balatro:** Restore the working AN1 and APKVision patch set ([c831b32](https://github.com/smtgpm/morphe-patches-smtgpm/commit/c831b323268c566c0bf35da462ccf174366d491b))
+
 ## [1.15.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-31)
 
 ### ✨ New Features
