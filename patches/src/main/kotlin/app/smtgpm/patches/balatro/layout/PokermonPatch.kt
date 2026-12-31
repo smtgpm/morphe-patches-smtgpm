@@ -54,7 +54,7 @@ private fun File.ensureWritableDirectory(): Boolean =
 
 @Suppress("unused")
 val pokermonPatch = rawResourcePatch(
-    name = "Pokermon (experimental)",
+    name = "Pokermon",
     description = "Downloads and verifies Pokermon and Steamodded from GitHub (55 MB) for the in-game Mods catalog.",
     default = false,
 ) {

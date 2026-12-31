@@ -8,7 +8,7 @@ Check your file against the [tested APK hashes](balatro-cleanup.md). Cleanup rem
 1. Back up your progress before replacing an installation. Uninstalling can erase local saves.
 2. In [Morphe Manager](../README.md), select your APK. Keep **Remove potential malicious code (AN1 or APKVision)** and **Offline sandbox** enabled. Cleanup alone leaves internet access on.
 3. Select **In-game mods**. Leave **Skip intro animation** on if you want to go straight to the menu.
-4. For Pokémon cards, also select **Pokermon (experimental)**. Morphe downloads and verifies about 55 MB the first time. No ZIP selection is needed.
+4. For Pokémon cards, also select **Pokermon**. Morphe downloads and verifies about 55 MB the first time. No ZIP selection is needed.
 5. Patch and install. All catalog entries start switched off.
 
 ## In-game mods

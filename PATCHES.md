@@ -12,7 +12,7 @@
 |---|---|
 | **In-game mods** | Adds a Mods tab to Settings with gameplay controls and optional content packs. |
 | **Offline sandbox** | Disables Google sign-in, cloud saves, the offline warning, tracking and billing. Removes network access and keeps only vibration and the app’s private receiver permission. |
-| **Pokermon (experimental)** | Downloads and verifies Pokermon and Steamodded from GitHub (55 MB) for the in-game Mods catalog. |
+| **Pokermon** | Downloads and verifies Pokermon and Steamodded from GitHub (55 MB) for the in-game Mods catalog. |
 | **Remove potential malicious code (AN1 or APKVision)** | Removes the AN1 updater and toast or the APKVision startup loader, plus the shared string library. |
 | **Skip intro animation** | Opens the main menu directly at launch, without the animated logo and the menu's entrance animation. |
 

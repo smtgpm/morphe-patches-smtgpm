@@ -1,6 +1,6 @@
 # Pokermon for Balatro 1.9
 
-1. In Morphe Manager, select a [supported Balatro APK](../../docs/balatro.md) and enable **Pokermon (experimental)**. If the patch is hidden, check **Settings → Expert mode**.
+1. In Morphe Manager, select a [supported Balatro APK](../../docs/balatro.md) and enable **Pokermon**. If the patch is hidden, check **Settings → Expert mode**.
 2. Patch and install. Morphe applies cleanup, **Offline sandbox** and **In-game mods** automatically. **Skip intro animation** is optional.
 3. On the title screen, open **Mods → Cards & packs → Pokermon**. Turn on **Enable**, then close the menu to reload.
 4. Reopen Pokermon for [all six settings groups and screenshots](../../docs/balatro-mods.md#pokermon).

@@ -74,7 +74,7 @@ Changing the switch creates a local backup. This bundle has no in-game restore b
 
 ## Pokermon
 
-Select [Pokermon (experimental)](../tools/pokermon/README.md) when patching. Then open **Mods → Cards & packs → Pokermon**, turn on **Enable** and close the menu. Reopen Pokermon after the reload to see all six groups.
+Select [Pokermon](../tools/pokermon/README.md) when patching. Then open **Mods → Cards & packs → Pokermon**, turn on **Enable** and close the menu. Reopen Pokermon after the reload to see all six groups.
 
 Normal and Pokermon modes have separate profiles. Switch back to resume your previous run. **Back** saves settings. Changes that need a reload take effect when you close the menu from the title screen or next launch the game.
 

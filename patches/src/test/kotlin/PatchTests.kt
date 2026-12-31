@@ -58,7 +58,7 @@ private val catalog = mapOf(
     BALATRO to listOf(
         Case("In-game mods", 0, dex = false),
         Case("Offline sandbox", 2, manifest = true),
-        Case("Pokermon (experimental)", 4, manifest = true, enabled = false),
+        Case("Pokermon", 4, manifest = true, enabled = false),
         Case("Remove potential malicious code (AN1 or APKVision)", 1),
         Case("Skip intro animation", 0, dex = false),
     ),
@@ -239,7 +239,7 @@ private fun verifyOutput(input: File, output: File, cases: List<Case>, pkg: Stri
             check(changes.isNotEmpty()) { "No changes" }
             check(names.none { "pokermon-cache/" in it || it.endsWith(".part") })
             fun text(path: String) = after.getInputStream(after.getEntry(path)).bufferedReader().use { it.readText() }
-            val pokermon = cases.any { it.name == "Pokermon (experimental)" }
+            val pokermon = cases.any { it.name == "Pokermon" }
             if (pokermon || cases.any { it.name == "In-game mods" }) {
                 checkModScripts(after, output.parentFile, pokermon)
             }
@@ -263,7 +263,7 @@ private fun verifyOutput(input: File, output: File, cases: List<Case>, pkg: Stri
                         check(names.filter { it.endsWith(".so") }.toSet() == libs.toSet())
                         check("assets/AVConfig.json" !in names)
                     }
-                    "Pokermon (experimental)" -> {
+                    "Pokermon" -> {
                         check("assets/Mods/Pokermon/Pokermon.json" in changes)
                         check("assets/Mods/Steamodded/version.lua" in changes)
                         check("assets/morphe-poke/main.lua" in changes)
