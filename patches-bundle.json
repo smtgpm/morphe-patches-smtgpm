@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T08:49:21",
-  "description": "## [1.15.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.1...v1.15.0-dev.2) (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* **Balatro:** Apply Houndoom permanent Mult when scoring cards in Pokermon ([b1031ca](https://github.com/smtgpm/morphe-patches-smtgpm/commit/b1031ca6e143918d94a3f9d35c0bdb992a689e7f))\n* **Balatro:** Shorten the patch name to Pokermon ([632a5c1](https://github.com/smtgpm/morphe-patches-smtgpm/commit/632a5c121b3070cf7ce93a00411ea0006559bc38))",
-  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.15.0-dev.2/patches-1.15.0-dev.2.mpp",
+  "created_at": "2026-12-31T09:26:41",
+  "description": "## [1.15.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-31)\n\n### ✨ New Features\n\n* **Balatro:** Add opt-in Play Store 1.8 patching experiment ([07c115f](https://github.com/smtgpm/morphe-patches-smtgpm/commit/07c115f11e6ac9a29d0ee52c84fe7d17a5a50525))",
+  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.15.0-dev.3/patches-1.15.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.15.0-dev.2"
+  "version": "1.15.0-dev.3"
 }

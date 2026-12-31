@@ -1,3 +1,9 @@
+## [1.15.0-dev.3](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.2...v1.15.0-dev.3) (2026-12-31)
+
+### ✨ New Features
+
+* **Balatro:** Add opt-in Play Store 1.8 patching experiment ([07c115f](https://github.com/smtgpm/morphe-patches-smtgpm/commit/07c115f11e6ac9a29d0ee52c84fe7d17a5a50525))
+
 ## [1.15.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.1...v1.15.0-dev.2) (2026-12-31)
 
 ### 🐛 Bug Fixes
