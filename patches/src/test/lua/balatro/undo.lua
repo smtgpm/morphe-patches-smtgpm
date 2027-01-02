@@ -30,6 +30,7 @@ function save_run()
     G.FILE_HANDLER.run = true
     if failed then error('save failed') end
     G.ARGS.save_run = copy_table{GAME = G.GAME, STATE = G.STATE, cardAreas = {hand = G.hand, deck = G.deck}}
+    if G.GAME.viewed_back then G.ARGS.save_run.GAME.viewed_back = '"MANUAL_REPLACE"' end
 end
 F.morphe_enabled = function(id) return enabled and id == 'undo' end
 F.start_run = function(_, args) restored = args.savetext end
@@ -87,4 +88,23 @@ failed = true
 F.discard_cards_from_highlighted()
 check(false)
 assert(G.GAME.current_round.discards_used == 5)
+-- A deck preview is a runtime object. save_run replaces it with a string,
+-- which Steamodded would prefer over the rebuilt selected_back when drawing.
+failed = false
+for i = 1, 2 do
+    local chips = G.GAME.chips
+    G.GAME.viewed_back = i == 2 and {effect = {center = {}}} or nil
+    G.GAME.selected_back = {effect = {center = {sprite_args = 'deck'}}}
+    F.play_cards_from_highlighted()
+    G.GAME.chips = chips + 100
+    G.GAME.current_round.hands_played = G.GAME.current_round.hands_played + 1
+    G.STATE = 1
+    check(true)
+    undo()
+    G.GAME = restored.GAME
+    assert(G.GAME.chips == chips)
+    local back = G.GAME.viewed_back or G.GAME.selected_back
+    assert(back.effect.center.sprite_args == 'deck')
+    assert(G.ARGS.save_run.GAME.viewed_back == nil)
+end
 print('Undo scoring, redraw, discard, input, round and profile isolation passed')

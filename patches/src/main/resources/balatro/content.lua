@@ -49,6 +49,9 @@ function content.atlas(pack)
 end
 
 function content.start(game, saved)
+    -- Older checkpoints may still contain a serialized deck preview. The game
+    -- rebuilds selected_back from BACK before it loads the cards.
+    if saved then game.viewed_back = nil end
     content.clear(G.P_CENTERS)
     for id, pack in pairs(content.packs) do
         if not saved and G.FUNCS.morphe_enabled(id) then

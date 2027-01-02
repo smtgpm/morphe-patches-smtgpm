@@ -150,7 +150,9 @@ assert(content.choice(pack.booster, 2) == 'c_morphe_sun_dew')
 
 -- Changing settings must not strand a saved run or add content to a vanilla checkpoint.
 options.pocket_grove.enabled = false
+game.viewed_back = '"MANUAL_REPLACE"'
 content.start(game, true)
+assert(game.viewed_back == nil)
 assert(G.P_CENTERS.j_morphe_mossling)
 local function mossling()
     return {config = {center_key = 'j_morphe_mossling'}, ability = {mult = 4, eternal = true},
