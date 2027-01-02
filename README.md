@@ -116,10 +116,10 @@ Use the single APK from APKPure (version code 50000032). Both patches share the
 | Refuse cookies and consent | Refuses all cookies and data sharing purposes automatically, without showing the consent notice. |
 | Disable AI features | Hides the AI assistant chat, its suggestions and its consent screen. |
 | Disable over-the-air updates | Keeps the app's built-in interface code instead of downloading newer code from Doctolib, so the patched app does not change behind your back. |
-| Allow Doctolib assistant | Lets the [Doctolib assistant](https://github.com/smtgpm/doctolib-alerts) app search for appointments and watch for free slots through Doctolib, even while it is closed, and notify you. Does nothing until that app is installed. |
+| Allow Doctolib assistant | Lets the [Doctolib assistant](https://github.com/smtgpm/doctolib-assistant) app search for appointments and watch for free slots through Doctolib, even while it is closed, and notify you. Does nothing until that app is installed. |
 | Log network requests (off by default) | Writes requests and responses to the system log. These can contain personal and health data. |
 
-For appointment alerts, keep **Allow Doctolib assistant** enabled and [install the companion app](https://github.com/smtgpm/doctolib-alerts#installation). It checks availability through your Doctolib session. Leave **Log network requests** off during normal use.
+For appointment alerts, keep **Allow Doctolib assistant** enabled and [install the companion app](https://github.com/smtgpm/doctolib-assistant#installation). It checks availability through your Doctolib session. Leave **Log network requests** off during normal use.
 
 Use the APKMirror `.apkm`. To update, patch a newer version. The Play Store cannot update the patched app.
 
