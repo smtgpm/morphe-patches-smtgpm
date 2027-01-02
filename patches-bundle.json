@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T15:18:33",
-  "description": "## [1.16.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* **Balatro:** Clear stale deck previews when undoing hands and loading checkpoints ([1fa5953](https://github.com/smtgpm/morphe-patches-smtgpm/commit/1fa5953d8dac437668bc1178491223f16cfaeb32))",
-  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.16.0-dev.2/patches-1.16.0-dev.2.mpp",
+  "created_at": "2027-01-02T15:27:08",
+  "description": "## [1.16.1-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.16.0...v1.16.1-dev.1) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* **Balatro:** Clear stale deck previews when undoing hands and loading checkpoints ([1fa5953](https://github.com/smtgpm/morphe-patches-smtgpm/commit/1fa5953d8dac437668bc1178491223f16cfaeb32))",
+  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.16.1-dev.1/patches-1.16.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.16.0-dev.2"
+  "version": "1.16.1-dev.1"
 }
