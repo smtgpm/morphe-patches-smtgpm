@@ -216,6 +216,15 @@ def android_asset(name, data):
         data = data.replace(b'"{C:mult}#1#{} extra Mult"', b'"{C:mult}#1#{} Mult"')
     if name == "assets/Mods/Steamodded/config.lua":
         data = data.replace(b"return {", b"return {\n    vanilla_run_select = true,", 1)
+    if name == 'assets/Mods/Steamodded/src/card_draw.lua':
+        # Steamodded replaces Card:draw. The controller checks the draw list in reverse,
+        # and a UIBox only registers once per frame, so defer Unlock past its parent.
+        children = b'if not v.custom_draw and not SMODS.draw_ignore_keys[k] then'
+        card = b'add_to_drawhash(self)'
+        if data.count(children) != 1 or data.count(card) != 1:
+            raise ValueError('Unexpected Steamodded card draw steps')
+        data = data.replace(children, b"if k ~= 'morphe_unlock' and not v.custom_draw and not SMODS.draw_ignore_keys[k] then")
+        data = data.replace(card, card + b'\n        if self.children.morphe_unlock then self.children.morphe_unlock:draw() end')
     if name == 'assets/Mods/Steamodded/src/ui.lua':
         data = data.replace(b'menu.nodes[1].nodes[1]', b'menu.nodes[1].nodes[2]')
         data = data.replace(b'button = "mods_button",', b'button = "morphe_open_mods",', 1)

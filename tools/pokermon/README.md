@@ -43,6 +43,9 @@ After rebuilding, apply Pokermon to both variants and run
 This executes Lua from the APK. It exercises collection restoration and the save and load workers
 with in-memory storage and compression disabled. It checks all three slots across two reloads.
 
+Run `texlua tools/pokermon/test_unlock.lua /path/to/patched.apk` on both builds to verify that
+Steamodded registers the collection Unlock button above its card for touch input.
+
 Run `texlua tools/pokermon/test_mult.lua /path/to/patched.apk` on both trusted builds too.
 It checks Houndoom’s permanent Mult through the card evaluator and scoring parameter,
 including repeated discards, Lucky Cards, the scoring popup and the English tooltip.
