@@ -1,3 +1,9 @@
+## [1.16.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* **Balatro:** Clear stale deck previews when undoing hands and loading checkpoints ([1fa5953](https://github.com/smtgpm/morphe-patches-smtgpm/commit/1fa5953d8dac437668bc1178491223f16cfaeb32))
+
 ## [1.16.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0...v1.16.0-dev.1) (2027-01-02)
 
 ### ✨ New Features

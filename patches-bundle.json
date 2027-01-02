@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T14:34:55",
-  "description": "## [1.16.0-dev.1](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0...v1.16.0-dev.1) (2027-01-02)\n\n### ✨ New Features\n\n* **Balatro:** Load community Steamodded mods and retire the Play Store experiment ([187a63c](https://github.com/smtgpm/morphe-patches-smtgpm/commit/187a63cfdbb3bd1105599a6616ee36003cb436d6))\n\n### 🐛 Bug Fixes\n\n* **Balatro:** Give Pokermon collection Unlock buttons touch priority over cards ([8bd8bcd](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8bd8bcd49cf634b70f81e1ecff7e7ef0b0b2f7cc))\n* **Balatro:** Restore the working AN1 and APKVision patch set ([c831b32](https://github.com/smtgpm/morphe-patches-smtgpm/commit/c831b323268c566c0bf35da462ccf174366d491b))",
-  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.16.0-dev.1/patches-1.16.0-dev.1.mpp",
+  "created_at": "2027-01-02T15:18:33",
+  "description": "## [1.16.0-dev.2](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.16.0-dev.1...v1.16.0-dev.2) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* **Balatro:** Clear stale deck previews when undoing hands and loading checkpoints ([1fa5953](https://github.com/smtgpm/morphe-patches-smtgpm/commit/1fa5953d8dac437668bc1178491223f16cfaeb32))",
+  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.16.0-dev.2/patches-1.16.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.16.0-dev.1"
+  "version": "1.16.0-dev.2"
 }
