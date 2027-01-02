@@ -178,8 +178,7 @@ def compile_rules(game, mods, dest, report, catalog):
         return Path(__file__).with_name(name + '.lua').read_text()
 
     profile = script('profile')
-    # Only the offline sandbox build has the native reload handler.
-    switch = script('switch') if 'Morphe: no offline warning' in files['game.lua'] else ''
+    switch = script('switch')
     files['engine/load_manager.lua'] = game.read('assets/engine/load_manager.lua').decode()
     for name in ['engine/load_manager.lua', 'engine/save_manager.lua', 'main.lua']:
         anchor = 'require "engine/string_packer"'
@@ -217,6 +216,15 @@ def android_asset(name, data):
         data = data.replace(b'"{C:mult}#1#{} extra Mult"', b'"{C:mult}#1#{} Mult"')
     if name == "assets/Mods/Steamodded/config.lua":
         data = data.replace(b"return {", b"return {\n    vanilla_run_select = true,", 1)
+    if name == 'assets/Mods/Steamodded/src/card_draw.lua':
+        # Steamodded replaces Card:draw. The controller checks the draw list in reverse,
+        # and a UIBox only registers once per frame, so defer Unlock past its parent.
+        children = b'if not v.custom_draw and not SMODS.draw_ignore_keys[k] then'
+        card = b'add_to_drawhash(self)'
+        if data.count(children) != 1 or data.count(card) != 1:
+            raise ValueError('Unexpected Steamodded card draw steps')
+        data = data.replace(children, b"if k ~= 'morphe_unlock' and not v.custom_draw and not SMODS.draw_ignore_keys[k] then")
+        data = data.replace(card, card + b'\n        if self.children.morphe_unlock then self.children.morphe_unlock:draw() end')
     if name == 'assets/Mods/Steamodded/src/ui.lua':
         data = data.replace(b'menu.nodes[1].nodes[1]', b'menu.nodes[1].nodes[2]')
         data = data.replace(b'button = "mods_button",', b'button = "morphe_open_mods",', 1)
@@ -307,6 +315,9 @@ end
     if name == 'assets/game.lua':
         data = data.replace(b'self.SETTINGS.GRAPHICS.texture_scaling = self.SETTINGS.GRAPHICS.texture_scaling or 2',
                             b'self.SETTINGS.GRAPHICS.texture_scaling = 1')
+        # Applying the overlay replaces game.lua, so retain the sandbox's offline behavior.
+        data = data.replace(b'if not G.offline_warned and love.platform and love.platform.isOffline then',
+                            b'if false then -- Morphe: no offline warning')
         data = data.replace(b"if G.SETTINGS.skip_splash == 'Yes' then", b'if true then -- Morphe: skip intro')
         # Mobile reuses tables on profile refresh. Build fresh vanilla pools before reinjection.
         for key in (b'SEALS', b'TAGS', b'STAKES', b'BLINDS', b'CARDS', b'CENTERS'):

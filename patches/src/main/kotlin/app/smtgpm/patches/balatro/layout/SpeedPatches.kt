@@ -10,7 +10,6 @@ package app.smtgpm.patches.balatro.layout
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.patcher.patch.rawResourcePatch
-import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_PLAY
 import app.smtgpm.patches.balatro.shared.Constants.COMPATIBILITY_BALATRO_REPACK
 import app.smtgpm.patches.balatro.shared.Constants.PACKAGE_NAME
 
@@ -50,18 +49,13 @@ private val MENU_ENTRANCE_TIMINGS = listOf(
  * The menu entrance after a finished run (context "game") keeps its timing.
  */
 @Suppress("unused")
-val skipIntroPatch = createSkipIntroPatch(playStore = false)
-
-@Suppress("unused")
-val playSkipIntroPatch = createSkipIntroPatch(playStore = true)
-
-private fun createSkipIntroPatch(playStore: Boolean) = rawResourcePatch(
-    name = if (playStore) "Skip intro animation (Play Store)" else "Skip intro animation",
+val skipIntroPatch = rawResourcePatch(
+    name = "Skip intro animation",
     description = "Opens the main menu directly at launch, without the animated logo and the menu's " +
         "entrance animation.",
-    default = !playStore,
+    default = true,
 ) {
-    compatibleWith(if (playStore) COMPATIBILITY_BALATRO_PLAY else COMPATIBILITY_BALATRO_REPACK)
+    compatibleWith(COMPATIBILITY_BALATRO_REPACK)
 
     execute {
         editLua(
