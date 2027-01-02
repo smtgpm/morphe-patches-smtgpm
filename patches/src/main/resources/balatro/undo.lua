@@ -15,6 +15,9 @@ local function capture()
     local data = G.ARGS.save_run
     G.ARGS.save_run, G.culled_table, G.FILE_HANDLER = pending, culled, handler
     if ok and data and not data.ACTION then
+        -- The deck preview becomes a MANUAL_REPLACE string during serialization.
+        -- Keep it out of both the pending save and the in-memory restore.
+        data.GAME.viewed_back = nil
         return {run = G.GAME, round = G.GAME.round, profile = G.SETTINGS.profile, data = data}
     end
 end
