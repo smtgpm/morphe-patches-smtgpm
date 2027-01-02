@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T13:17:25",
-  "description": "## [1.15.0-dev.5](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.4...v1.15.0-dev.5) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* **Balatro:** Give Pokermon collection Unlock buttons touch priority over cards ([8bd8bcd](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8bd8bcd49cf634b70f81e1ecff7e7ef0b0b2f7cc))",
-  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.15.0-dev.5/patches-1.15.0-dev.5.mpp",
+  "created_at": "2027-01-02T14:35:52",
+  "description": "## [1.16.0](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0...v1.16.0) (2027-01-02)\n\n### ✨ New Features\n\n* **Balatro:** Load community Steamodded mods and retire the Play Store experiment ([187a63c](https://github.com/smtgpm/morphe-patches-smtgpm/commit/187a63cfdbb3bd1105599a6616ee36003cb436d6))\n\n### 🐛 Bug Fixes\n\n* **Balatro:** Give Pokermon collection Unlock buttons touch priority over cards ([8bd8bcd](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8bd8bcd49cf634b70f81e1ecff7e7ef0b0b2f7cc))\n* **Balatro:** Restore the working AN1 and APKVision patch set ([c831b32](https://github.com/smtgpm/morphe-patches-smtgpm/commit/c831b323268c566c0bf35da462ccf174366d491b))",
+  "download_url": "https://github.com/smtgpm/morphe-patches-smtgpm/releases/download/v1.16.0/patches-1.16.0.mpp",
   "signature_download_url": "",
-  "version": "1.15.0-dev.5"
+  "version": "1.16.0"
 }
