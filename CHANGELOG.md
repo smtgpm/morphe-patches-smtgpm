@@ -1,3 +1,9 @@
+## [1.15.0-dev.5](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.4...v1.15.0-dev.5) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* **Balatro:** Give Pokermon collection Unlock buttons touch priority over cards ([8bd8bcd](https://github.com/smtgpm/morphe-patches-smtgpm/commit/8bd8bcd49cf634b70f81e1ecff7e7ef0b0b2f7cc))
+
 ## [1.15.0-dev.4](https://github.com/smtgpm/morphe-patches-smtgpm/compare/v1.15.0-dev.3...v1.15.0-dev.4) (2026-12-31)
 
 ### ✨ New Features
